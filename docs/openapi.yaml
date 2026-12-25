@@ -1,0 +1,739 @@
+openapi: 3.1.0
+info:
+  title: Academic Risk Platform API
+  description: Student-facing personal workload tracking API with HTTP-only session
+    authentication (ADR-005), PostgreSQL Row-Level Security ownership isolation and
+    immutable revision provenance (ADR-006), and honest model_unavailable estimation
+    states (FR-005).
+  version: 0.2.0
+paths:
+  /api/v1/health:
+    get:
+      tags:
+      - System
+      summary: Health
+      operationId: health_api_v1_health_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+  /api/v1/notice:
+    get:
+      tags:
+      - Notice
+      summary: Get Notice
+      operationId: get_notice_api_v1_notice_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NoticeResponse'
+  /api/v1/auth/register:
+    post:
+      tags:
+      - Auth
+      summary: Register
+      operationId: register_api_v1_auth_register_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/auth/login:
+    post:
+      tags:
+      - Auth
+      summary: Login
+      operationId: login_api_v1_auth_login_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/auth/logout:
+    post:
+      tags:
+      - Auth
+      summary: Logout
+      operationId: logout_api_v1_auth_logout_post
+      parameters:
+      - name: arp_session
+        in: cookie
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Arp Session
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/auth/me:
+    get:
+      tags:
+      - Auth
+      summary: Me
+      operationId: me_api_v1_auth_me_get
+      parameters:
+      - name: arp_session
+        in: cookie
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Arp Session
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/observations:
+    post:
+      tags:
+      - Observations
+      summary: Create Observation
+      operationId: create_observation_api_v1_observations_post
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Idempotency-Key
+      - name: arp_session
+        in: cookie
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Arp Session
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ObservationCreateRequest'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ObservationRevisionResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    get:
+      tags:
+      - Observations
+      summary: List Observations
+      description: Return latest revision per owned observation in deterministic reverse-chronological
+        order.
+      operationId: list_observations_api_v1_observations_get
+      parameters:
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 100
+          minimum: 1
+          default: 20
+          title: Limit
+      - name: offset
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+          title: Offset
+      - name: arp_session
+        in: cookie
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Arp Session
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HistoryPageResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/observations/{observation_id}/revisions:
+    post:
+      tags:
+      - Observations
+      summary: Create Observation Revision
+      description: Append a new immutable revision for an owned observation (NFR-003
+        / SC-06).
+      operationId: create_observation_revision_api_v1_observations__observation_id__revisions_post
+      parameters:
+      - name: observation_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Observation Id
+      - name: arp_session
+        in: cookie
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Arp Session
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ObservationRevisionCreateRequest'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ObservationRevisionResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/observations/{observation_id}:
+    get:
+      tags:
+      - Observations
+      summary: Get Observation
+      operationId: get_observation_api_v1_observations__observation_id__get
+      parameters:
+      - name: observation_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Observation Id
+      - name: arp_session
+        in: cookie
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Arp Session
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ObservationRevisionResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/observations/{observation_id}/estimates:
+    post:
+      tags:
+      - Estimates
+      summary: Request Estimate
+      description: Check model availability FIRST before input sufficiency (FR-005
+        / SC-04).
+      operationId: request_estimate_api_v1_observations__observation_id__estimates_post
+      parameters:
+      - name: observation_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Observation Id
+      - name: arp_session
+        in: cookie
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Arp Session
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EstimateResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+components:
+  schemas:
+    AccountResponse:
+      properties:
+        account_id:
+          type: string
+          format: uuid
+          title: Account Id
+        email:
+          type: string
+          title: Email
+        display_name:
+          type: string
+          title: Display Name
+      type: object
+      required:
+      - account_id
+      - email
+      - display_name
+      title: AccountResponse
+    EstimateResponse:
+      properties:
+        estimate_id:
+          type: string
+          format: uuid
+          title: Estimate Id
+        observation_id:
+          type: string
+          format: uuid
+          title: Observation Id
+        revision_id:
+          type: string
+          format: uuid
+          title: Revision Id
+        snapshot_id:
+          anyOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+          title: Snapshot Id
+        result_state:
+          type: string
+          enum:
+          - model_unavailable
+          - insufficient_data
+          - available
+          title: Result State
+        explanation_state:
+          type: string
+          enum:
+          - unavailable
+          - available
+          - failed
+          title: Explanation State
+        numeric_score:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Numeric Score
+        contributions:
+          anyOf:
+          - additionalProperties:
+              type: number
+            type: object
+          - type: 'null'
+          title: Contributions
+        model_manifest_version:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Model Manifest Version
+        message:
+          type: string
+          title: Message
+        non_diagnostic_disclaimer:
+          type: string
+          title: Non Diagnostic Disclaimer
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+      type: object
+      required:
+      - estimate_id
+      - observation_id
+      - revision_id
+      - snapshot_id
+      - result_state
+      - explanation_state
+      - numeric_score
+      - contributions
+      - model_manifest_version
+      - message
+      - non_diagnostic_disclaimer
+      - created_at
+      title: EstimateResponse
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          type: array
+          title: Detail
+      type: object
+      title: HTTPValidationError
+    HealthResponse:
+      properties:
+        status:
+          type: string
+          const: ok
+          title: Status
+        database_role:
+          type: string
+          title: Database Role
+        rls_enforced:
+          type: boolean
+          title: Rls Enforced
+        model_manifest_enabled:
+          type: boolean
+          title: Model Manifest Enabled
+      type: object
+      required:
+      - status
+      - database_role
+      - rls_enforced
+      - model_manifest_enabled
+      title: HealthResponse
+    HistoryPageResponse:
+      properties:
+        items:
+          items:
+            $ref: '#/components/schemas/ObservationRevisionResponse'
+          type: array
+          title: Items
+        total_count:
+          type: integer
+          title: Total Count
+        limit:
+          type: integer
+          title: Limit
+        offset:
+          type: integer
+          title: Offset
+        has_more:
+          type: boolean
+          title: Has More
+        empty_state_message:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Empty State Message
+      type: object
+      required:
+      - items
+      - total_count
+      - limit
+      - offset
+      - has_more
+      title: HistoryPageResponse
+    LoginRequest:
+      properties:
+        email:
+          type: string
+          maxLength: 254
+          minLength: 5
+          title: Email
+        password:
+          type: string
+          maxLength: 128
+          minLength: 1
+          title: Password
+      additionalProperties: false
+      type: object
+      required:
+      - email
+      - password
+      title: LoginRequest
+    NoticeResponse:
+      properties:
+        notice_version:
+          type: string
+          title: Notice Version
+        title:
+          type: string
+          title: Title
+        summary:
+          type: string
+          title: Summary
+        non_diagnostic_statement:
+          type: string
+          title: Non Diagnostic Statement
+        collected_fields:
+          items:
+            type: string
+          type: array
+          title: Collected Fields
+        voluntary_participation:
+          type: string
+          title: Voluntary Participation
+      type: object
+      required:
+      - notice_version
+      - title
+      - summary
+      - non_diagnostic_statement
+      - collected_fields
+      - voluntary_participation
+      title: NoticeResponse
+    ObservationCreateRequest:
+      properties:
+        schema_version:
+          type: string
+          title: Schema Version
+          description: Supported observation schema version (e.g. 1.0).
+        notice_version:
+          type: string
+          title: Notice Version
+          description: Version of the purpose and non-diagnostic notice acknowledged
+            by the student.
+        observation_date:
+          type: string
+          format: date
+          title: Observation Date
+          description: ISO-8601 date of the workload observation.
+        study_hours_7d:
+          anyOf:
+          - type: number
+            maximum: 168.0
+            minimum: 0.0
+          - type: string
+          - type: 'null'
+          title: Study Hours 7D
+          description: Optional study hours over past 7 days (0 to 168). Null means
+            Not provided, distinct from 0.
+        deadlines_14d:
+          anyOf:
+          - type: integer
+            maximum: 100.0
+            minimum: 0.0
+          - type: 'null'
+          title: Deadlines 14D
+          description: Optional known upcoming deadlines over next 14 days (0 to 100,
+            whole number). Null means Not provided.
+      additionalProperties: false
+      type: object
+      required:
+      - schema_version
+      - notice_version
+      - observation_date
+      title: ObservationCreateRequest
+    ObservationRevisionCreateRequest:
+      properties:
+        schema_version:
+          type: string
+          title: Schema Version
+          description: Supported observation schema version.
+        notice_version:
+          type: string
+          title: Notice Version
+          description: Acknowledged notice version.
+        observation_date:
+          type: string
+          format: date
+          title: Observation Date
+        study_hours_7d:
+          anyOf:
+          - type: number
+            maximum: 168.0
+            minimum: 0.0
+          - type: string
+          - type: 'null'
+          title: Study Hours 7D
+        deadlines_14d:
+          anyOf:
+          - type: integer
+            maximum: 100.0
+            minimum: 0.0
+          - type: 'null'
+          title: Deadlines 14D
+      additionalProperties: false
+      type: object
+      required:
+      - schema_version
+      - notice_version
+      - observation_date
+      title: ObservationRevisionCreateRequest
+    ObservationRevisionResponse:
+      properties:
+        observation_id:
+          type: string
+          format: uuid
+          title: Observation Id
+        revision_id:
+          type: string
+          format: uuid
+          title: Revision Id
+        revision_number:
+          type: integer
+          title: Revision Number
+        owner_account_id:
+          type: string
+          format: uuid
+          title: Owner Account Id
+        schema_version:
+          type: string
+          title: Schema Version
+        notice_version:
+          type: string
+          title: Notice Version
+        observation_date:
+          type: string
+          format: date
+          title: Observation Date
+        study_hours_7d:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Study Hours 7D
+        deadlines_14d:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Deadlines 14D
+        recorded_at:
+          type: string
+          format: date-time
+          title: Recorded At
+        available_at:
+          type: string
+          format: date-time
+          title: Available At
+        idempotent_replay:
+          type: boolean
+          title: Idempotent Replay
+          default: false
+      type: object
+      required:
+      - observation_id
+      - revision_id
+      - revision_number
+      - owner_account_id
+      - schema_version
+      - notice_version
+      - observation_date
+      - study_hours_7d
+      - deadlines_14d
+      - recorded_at
+      - available_at
+      title: ObservationRevisionResponse
+    RegisterRequest:
+      properties:
+        email:
+          type: string
+          maxLength: 254
+          minLength: 5
+          title: Email
+        password:
+          type: string
+          maxLength: 128
+          minLength: 10
+          title: Password
+        display_name:
+          type: string
+          maxLength: 120
+          minLength: 1
+          title: Display Name
+      additionalProperties: false
+      type: object
+      required:
+      - email
+      - password
+      - display_name
+      title: RegisterRequest
+    ValidationError:
+      properties:
+        loc:
+          items:
+            anyOf:
+            - type: string
+            - type: integer
+          type: array
+          title: Location
+        msg:
+          type: string
+          title: Message
+        type:
+          type: string
+          title: Error Type
+        input:
+          title: Input
+        ctx:
+          type: object
+          title: Context
+      type: object
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError

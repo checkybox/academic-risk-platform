@@ -1,0 +1,32 @@
+[project]
+name = "academic-risk-backend"
+version = "0.2.0"
+description = "Academic Risk Platform — FastAPI backend, PostgreSQL RLS PoC, and thin vertical slice"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0,<1.0.0",
+    "uvicorn[standard]>=0.32.0,<1.0.0",
+    "psycopg[binary,pool]>=3.2.0,<4.0.0",
+    "pydantic>=2.9.0,<3.0.0",
+    "argon2-cffi>=23.1.0,<26.0.0",
+    "pyyaml>=6.0.2,<7.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0,<9.0.0",
+    "httpx>=0.27.0,<1.0.0",
+    "ruff>=0.8.0,<1.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["../../tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]

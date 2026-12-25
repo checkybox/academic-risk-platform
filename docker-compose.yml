@@ -1,0 +1,36 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres_local_dev
+      POSTGRES_DB: academic_risk_poc
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d academic_risk_poc"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    volumes:
+      - arp_pgdata:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: ./src/backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ARP_ADMIN_DATABASE_URL: postgresql://postgres:postgres_local_dev@postgres:5432/postgres
+      ARP_DATABASE_URL: postgresql://arp_app:arp_app_local_dev@postgres:5432/academic_risk_poc
+      ARP_CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+      ARP_COOKIE_SECURE: "false"
+      ARP_MODEL_MANIFEST_ENABLED: "false"
+    ports:
+      - "8000:8000"
+    command: >
+      sh -c "python scripts/init_db.py && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+
+volumes:
+  arp_pgdata:

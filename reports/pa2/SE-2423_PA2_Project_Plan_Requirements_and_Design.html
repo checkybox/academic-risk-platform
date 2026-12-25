@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>SE-2423 PA2 Report</title><style>
+@page {
+  size: A4;
+  margin: 15mm 14mm 15mm 14mm;
+}
+body {
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: 10.5pt;
+  line-height: 1.42;
+  color: #111827;
+  margin: 0;
+}
+.cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 252mm;
+  text-align: center;
+  page-break-after: always;
+}
+.cover-top { font-size: 12pt; letter-spacing: 0.4px; color: #1a4b8c; font-weight: 700; margin-top: 12mm; }
+.cover-mid { margin: 28mm 0; }
+.cover-mid h1 { font-size: 20pt; color: #111827; margin: 0 0 10px 0; line-height: 1.25; }
+.cover-mid h2 { font-size: 13.5pt; color: #1a4b8c; font-weight: 700; margin: 0 0 18px 0; }
+.cover-meta { text-align: left; margin: 18mm auto 0; max-width: 145mm; border-top: 1.5px solid #1a4b8c; padding-top: 10px; font-size: 10.5pt; }
+.cover-meta table { border: none; margin: 0; }
+.cover-meta td { border: none; padding: 3px 8px; }
+.cover-bottom { font-size: 11pt; color: #374151; margin-bottom: 6mm; }
+
+h1 { font-size: 15pt; color: #1a4b8c; border-bottom: 1.5px solid #1a4b8c; padding-bottom: 3px; margin: 16px 0 8px 0; page-break-after: avoid; }
+h2 { font-size: 12pt; color: #1e3a5f; margin: 12px 0 6px 0; page-break-after: avoid; }
+h3 { font-size: 10.8pt; color: #111827; margin: 9px 0 4px 0; page-break-after: avoid; }
+p { margin: 0 0 7px 0; text-align: justify; }
+ul, ol { margin: 4px 0 8px 18px; padding: 0; }
+li { margin-bottom: 3px; }
+code { font-family: Consolas, "Courier New", monospace; font-size: 8.8pt; background: #f1f5f9; padding: 1px 3px; border-radius: 3px; }
+pre { font-family: Consolas, "Courier New", monospace; font-size: 8.4pt; background: #f8fafc; border: 1px solid #cbd5e1; padding: 8px 10px; border-radius: 4px; overflow-x: auto; line-height: 1.35; page-break-inside: avoid; }
+table { width: 100%; border-collapse: collapse; margin: 7px 0 11px 0; font-size: 8.8pt; }
+thead { display: table-header-group; }
+tr { page-break-inside: avoid; }
+th, td { border: 1px solid #cbd5e1; padding: 3.8px 5.5px; vertical-align: top; text-align: left; }
+th { background: #e8eef7; color: #111827; font-weight: 700; }
+.callout { background: #f0f5fc; border-left: 3.5px solid #1a4b8c; padding: 7px 10px; margin: 8px 0 10px; font-size: 9.6pt; page-break-inside: avoid; }
+.warn { background: #fffbeb; border-left: 3.5px solid #d97706; padding: 7px 10px; margin: 8px 0 10px; font-size: 9.6pt; page-break-inside: avoid; }
+.fig { margin: 10px 0 12px 0; text-align: center; page-break-inside: avoid; }
+.fig svg { width: 100%; height: auto; border: 1px solid #e2e8f0; border-radius: 5px; }
+.fig-cap { font-size: 9pt; color: #4b5563; margin-top: 4px; font-style: italic; }
+.page-break { page-break-before: always; }
+.toc a { text-decoration: none; color: #1a4b8c; }
+.badge-pass { color: #065f46; font-weight: 700; }
+.badge-crit { color: #991b1b; font-weight: 700; }
+</style></head>
+<body>
+<section class="cover">
+  <div class="cover-top">ASTANA IT UNIVERSITY · SCHOOL OF SOFTWARE ENGINEERING<br/>CAPSTONE PROJECT (SE-2423 · TRIMESTER 8)</div>
+  <div class="cover-mid">
+    <h2>Practical Assignment 2: Project Plan, Requirements and Design</h2>
+    <h1>Development of an Explainable Machine Learning-Based Platform for Early Prediction of Academic Overload and Burnout Risk Among University Students</h1>
+    <div class="cover-meta">
+      <table>
+        <tr><td><strong>Team Members:</strong></td><td>Aruzhan Kartam (Lead, Research &amp; Evaluation)<br/>Vitaliy Golubenko (Architecture, Backend, DB &amp; QA)<br/>Saniya Yerzhan (UX, Measurement &amp; Frontend)</td></tr>
+        <tr><td><strong>Supervisor:</strong></td><td>Akbota Rakym</td></tr>
+        <tr><td><strong>Working Fork / Branch:</strong></td><td><code>https://github.com/checkybox/academic-risk-platform</code> (branch <code>feat/pa2-design-poc-slice</code>)</td></tr>
+        <tr><td><strong>Upstream &amp; Prior Baseline:</strong></td><td><code>https://github.com/aruzhanimm/academic-risk-platform</code> (prior work pinned at <code>0e96922</code>, tag <code>prob-period-1</code>)</td></tr>
+        <tr><td><strong>YouTrack Board:</strong></td><td><code>https://academic-risk-platform.youtrack.cloud/issues/ARP</code></td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="cover-bottom">Astana · December 2026</div>
+</section>
+
+<h1>Table of Contents</h1>
+<ol class="toc">
+  <li>Objective, Continuity &amp; Justified Changes Since PA1</li>
+  <li>Software Requirements Specification (SRS), Product Backlog &amp; Traceability</li>
+  <li>Quantitative Risk Register, Evaluation Protocol &amp; Critical Contingency</li>
+  <li>Software Architecture Views, Design ADRs (ADR-005 &amp; ADR-006) &amp; OpenAPI Contract</li>
+  <li>Standards &amp; National Requirements Applicability (ISO 29148, ISO 42010, Kazakhstan)</li>
+  <li>Executable Proof of Concept (PoC) Results &amp; Thin End-to-End Implementation Status</li>
+  <li>Project Plan (Weeks 5–10), Effort Estimates &amp; Week 5 Midterm Sprint Plan</li>
+  <li>Repository Evidence, Individual Contributions, AI Use Statement &amp; References</li>
+</ol>
+
+<h1>1. Objective, Continuity &amp; Justified Changes Since PA1</h1>
+<p>This report delivers the implementation-ready requirements, risk management plan, architecture, design decisions, executable Proof of Concept (PoC), thin end-to-end vertical slice, and project schedule for Practical Assignment 2 (PA2). In accordance with Assignment 2 continuity rules, the problem definition, objectives (O1–O5), five-source literature/system comparison (S1–S5), dual-track baseline, technology stack comparison (FastAPI, PostgreSQL, OpenAPI, React), MVP scope, and measurable success criteria (SC-01 to SC-10) established in PA1 (<code>SE-2423_PA1_Problem_Definition_and_Related_Work.pdf</code>, 19 Dec 2026) are referenced as inputs rather than duplicated. Prior-work material from October 2026 remains strictly pinned to commit <code>0e96922</code> (tag <code>prob-period-1</code>); only new course work on branch <code>feat/pa2-design-poc-slice</code> is claimed for assessment.</p>
+<div class="callout">
+  <strong>Justified design refinements introduced in PA2 (no major scope changes from PA1 defense):</strong>
+  <ol>
+    <li><strong>Explicit Authentication &amp; Session Requirement (FR-007 / ADR-005):</strong> Formalized Argon2id password hashing and server-side opaque sessions over <code>HttpOnly; SameSite=Lax</code> cookies with immediate DB revocation on sign-out.</li>
+    <li><strong>Mandatory Forced PostgreSQL RLS (SEC-01/SEC-02 / ADR-006):</strong> Promoted PostgreSQL Row-Level Security from optional (PA1) to mandatory defense-in-depth under a least-privilege <code>arp_app</code> role (<code>NOBYPASSRLS</code>), validated in our Week 4 PoC.</li>
+    <li><strong>Idempotency Keys &amp; Append-Only Immutability (BR-04/BR-05 / ADR-006):</strong> Added <code>Idempotency-Key</code> replay/conflict semantics (<code>200</code>/<code>409</code>) and DB <code>BEFORE UPDATE</code> triggers preventing retroactive mutation of historical observations and input snapshots.</li>
+  </ol>
+</div>
+
+<h1>2. Software Requirements Specification (SRS), Backlog &amp; Traceability</h1>
+<h2>2.1 Functional Requirements (FR-001 to FR-007)</h2>
+<table>
+  <thead><tr><th style="width:9%">ID</th><th style="width:33%">Requirement Statement</th><th style="width:11%">Priority</th><th style="width:39%">Measurable Acceptance Criteria</th><th style="width:8%">PA1</th></tr></thead>
+  <tbody>
+    <tr><td><strong>FR-001</strong></td><td>Display a reopenable purpose, voluntary-participation, fields, and non-diagnostic notice before saving and record the acknowledged version.</td><td>Must</td><td>100% of saves store <code>notice_version = "2026-12-v1"</code>; cancel creates 0 rows; stale/missing version returns HTTP <code>422</code>.</td><td>SC-01</td></tr>
+    <tr><td><strong>FR-002</strong></td><td>Validate and save workload observations with missing distinct from zero and idempotent retry deduplication.</td><td>Must</td><td>Validates <code>schema_version="1.0"</code>, ISO date, <code>study_hours_7d ∈ [0,168] ∪ {null}</code>, <code>deadlines_14d ∈ [0,100] ∩ Z ∪ {null}</code>. Forged owner/invalid input returns <code>422</code> (0 writes); identical retry returns <code>200</code> (0 dupes); modified key reuse returns <code>409</code>.</td><td>SC-02</td></tr>
+    <tr><td><strong>FR-003</strong></td><td>Display the student's own chronological observation history with deterministic pagination and explicit empty state.</td><td>Must</td><td>Empty account returns <code>items: []</code> + empty message; sorted <code>observation_date DESC, recorded_at DESC, observation_id DESC</code>; <code>null</code> labelled <em>Not provided</em>; 0 omitted/duplicated rows across pages.</td><td>SC-03</td></tr>
+    <tr><td><strong>FR-004</strong></td><td>When an evaluated, approved model manifest is enabled, present computed estimate &amp; non-causal explanation limits.</td><td>Conditional (O2/O4)</td><td>Identifies task, outcome, <code>snapshot_id</code>, model/schema version, horizon <code>h</code>, and explanation status; never frames contributions as causes or diagnoses.</td><td>SC-09, SC-10</td></tr>
+    <tr><td><strong>FR-005</strong></td><td>Distinguish <code>model_unavailable</code>, <code>insufficient_data</code>, and errors, checking model availability first.</td><td>Must</td><td>Default <code>model_manifest_enabled=false</code> returns <code>model_unavailable</code> with <code>numeric_score=null</code> and <code>contributions=null</code>; DB <code>CHECK</code> constraint prohibits numeric scores in uncomputed states.</td><td>SC-04</td></tr>
+    <tr><td><strong>FR-006</strong></td><td>Allow students to request and track export or deletion of own records with <code>pending</code> distinct from <code>completed</code>.</td><td>Must (Wk 7)</td><td>Scope preview before submit; real processing states; owner-only download of unexpired export; deletion covers observations, revisions, snapshots, estimates.</td><td>SC-06</td></tr>
+    <tr><td><strong>FR-007</strong></td><td>Authenticate students via Argon2id passwords and server-side opaque <code>HttpOnly</code> cookie sessions with immediate revocation.</td><td>Must</td><td>Min 10-char password; SHA-256 session hash in DB; <code>HttpOnly; SameSite=Lax</code> + <code>Cache-Control: no-store</code>; logout sets <code>revoked_at</code> and blocks cookie replay (<code>401</code>).</td><td>SC-05</td></tr>
+  </tbody>
+</table>
+
+<h2>2.2 Non-Functional Requirements, Business Rules &amp; Security Constraints</h2>
+<table>
+  <thead><tr><th style="width:10%">ID</th><th style="width:18%">Attribute</th><th style="width:48%">Requirement &amp; Measurable Target</th><th style="width:11%">Priority</th><th style="width:13%">Link</th></tr></thead>
+  <tbody>
+    <tr><td><strong>NFR-001</strong></td><td>Security &amp; Isolation</td><td>0 cross-user or anonymous reads, writes, revisions, estimates, exports, or deletes across API and raw SQL under <code>arp_app</code> (<code>NOBYPASSRLS</code>, forced RLS).</td><td>Must</td><td>SC-05, SEC-01/02</td></tr>
+    <tr><td><strong>NFR-002</strong></td><td>Privacy &amp; Minimization</td><td>0 secrets, passwords, or raw student answers in Git history, logs, or API error payloads; synthetic fixtures only until governance sign-off.</td><td>Must</td><td>SC-05, SEC-06</td></tr>
+    <tr><td><strong>NFR-003</strong></td><td>Provenance Integrity</td><td>Append-only revisions &amp; snapshots: DB <code>BEFORE UPDATE</code> trigger blocks mutations; all predictors satisfy <code>available_at &lt;= prediction_at</code>.</td><td>Must</td><td>SC-06, BR-04/06</td></tr>
+    <tr><td><strong>NFR-004</strong></td><td>Accessibility &amp; UX</td><td>Keyboard navigable, visible focus ring, explicit labels, textual errors, usable at <code>360 CSS px</code> without colour-only cues; 3–5 walkthroughs (<code>ARP-11</code>).</td><td>Must</td><td>SC-07, SC-08</td></tr>
+    <tr><td><strong>NFR-005</strong></td><td>Latency (Provisional)</td><td>Server monotonic <code>p95 &lt;= 2.0 s</code> for save &amp; history under 10 concurrent sessions, 1,000 initial rows, 100 warm-up + 1,000 measured ops, 0 5xx errors (Wk 8).</td><td>Should</td><td>SC-07</td></tr>
+    <tr><td><strong>NFR-006</strong></td><td>Safe Failure &amp; Hygiene</td><td>Atomic DB transactions (0 partial writes), <code>Cache-Control: no-store</code>, client state cleared on logout, server-configured model artifacts only.</td><td>Must</td><td>SC-05, SEC-04</td></tr>
+  </tbody>
+</table>
+<p><strong>Key Business Rules &amp; Security Constraints:</strong> <code>BR-01</code> (non-diagnostic boundary), <code>BR-02</code> (<code>NULL</code> ≠ <code>0</code>), <code>BR-03</code> (availability checked before sufficiency), <code>BR-04</code> (append-only revisions), <code>BR-05</code> (<code>Idempotency-Key</code> 200/409), <code>BR-06</code> (<code>available_at &lt;= prediction_at</code>), <code>BR-07</code> (O2 data gate before ML); <code>SEC-01</code> (non-owner <code>arp_app</code>), <code>SEC-02</code> (fail-closed forced RLS), <code>SEC-03</code> (<code>extra="forbid"</code> blocks forged owner IDs), <code>SEC-04</code> (<code>HttpOnly</code> hashed sessions), <code>SEC-05</code> (<code>404</code> cross-user existence hiding), <code>SEC-06</code> (KZ Personal Data Law gate).</p>
+
+<h2>2.3 Prioritized Product Backlog (Synced with YouTrack Board ARP)</h2>
+<table>
+  <thead><tr><th style="width:9%">ID</th><th style="width:33%">Actionable Implementation Item</th><th style="width:14%">Linked Reqs</th><th style="width:9%">Priority</th><th style="width:7%">Est. h</th><th style="width:14%">Owner(s)</th><th style="width:14%">Status (Wk 4)</th></tr></thead>
+  <tbody>
+    <tr><td>CAP-04A/B</td><td>PA2 SRS, RTM, quantitative risks, architecture, ADR-005/006, OpenAPI, ISO/KZ mapping</td><td>All FR/NFR</td><td>Critical</td><td>46 h</td><td>Vitaliy, Aruzhan, Saniya</td><td><span class="badge-pass">Done (PA2)</span></td></tr>
+    <tr><td>ARP-17A</td><td>PostgreSQL RLS PoC (<code>001_schema_and_rls.sql</code>, FastAPI API) + 17 <code>pytest</code> checks</td><td>FR-001–003/005/007, NFR-001/003</td><td>Critical</td><td>24 h</td><td>Vitaliy</td><td><span class="badge-pass">Done (17/17)</span></td></tr>
+    <tr><td>ARP-17B</td><td>Thin React vertical slice (Auth, Notice, Input, History, <code>model_unavailable</code>)</td><td>FR-001–003/005/007, NFR-004</td><td>High</td><td>16 h</td><td>Saniya, Vitaliy</td><td><span class="badge-pass">Done (Builds)</span></td></tr>
+    <tr><td>ARP-11</td><td>3–5 follow-up voluntary student walkthroughs with recorded dates &amp; build SHA</td><td>FR-001/005, NFR-004</td><td>High</td><td>12 h</td><td>Saniya</td><td>In Progress</td></tr>
+    <tr><td>ARP-17C</td><td>Week 5 MTR core scenario polish: revision UI, date filters, workload chart, E2E seed</td><td>FR-002/003, NFR-003/004</td><td>Critical</td><td>28 h</td><td>Vitaliy, Saniya</td><td>Sprint 5</td></tr>
+    <tr><td>ARP-16</td><td>O2 Data &amp; Instrument Gate (BAT-S licence/language, horizon <code>h</code>, dataset route)</td><td>FR-004, BR-07</td><td>Critical</td><td>16 h</td><td>Aruzhan, Saniya</td><td>Wk 5 Gate</td></tr>
+    <tr><td>CAP-05</td><td>Week 6 PA3: GitHub Actions CI, Alembic migrations, peer PR reviews, tagged release</td><td>NFR-001/006</td><td>High</td><td>36 h</td><td>Vitaliy, Saniya</td><td>Wk 6</td></tr>
+    <tr><td>ARP-18</td><td>Reproducible permitted-data audit &amp; frozen protocol (or R-01 negative-audit report)</td><td>FR-004, BR-06/07</td><td>Medium</td><td>18 h</td><td>Aruzhan</td><td>Wk 6</td></tr>
+    <tr><td>CAP-06/07</td><td><code>/data-requests</code> export/deletion backend + React Data Control &amp; estimate views</td><td>FR-004–006, NFR-002/004</td><td>High</td><td>58 h</td><td>Vitaliy, Saniya</td><td>Wk 7</td></tr>
+    <tr><td>CAP-08</td><td>Conditional offline ML baselines, Ridge/LASSO + nonlinear, bootstrap CIs &amp; SHAP</td><td>FR-004, SC-09/10</td><td>Medium</td><td>34 h</td><td>Aruzhan</td><td>Gated on O2</td></tr>
+    <tr><td>CAP-09/10</td><td>PA4 full <code>REQ-V01</code>–<code>V12</code>, OWASP/dependency scan, <code>REQ-V11</code> latency benchmark</td><td>All FR/NFR</td><td>High</td><td>48 h</td><td>Vitaliy, Aruzhan, Saniya</td><td>Wk 8</td></tr>
+    <tr><td>CAP-11/12, ARP-13</td><td>Clean-environment deploy check, internal cross-review, final ETR package &amp; defense</td><td>All</td><td>Critical</td><td>64 h</td><td>All</td><td>Wk 9–10</td></tr>
+  </tbody>
+</table>
+
+<h2>2.4 Requirements Traceability Matrix (Req → Design → Backlog → Acceptance Test)</h2>
+<table>
+  <thead><tr><th style="width:9%">Req ID</th><th style="width:22%">Design Component(s)</th><th style="width:10%">Test ID</th><th style="width:45%">Scenario, Input/Conditions &amp; Expected Result (incl. BVA/Equivalence per B3 Ch. 5–6)</th><th style="width:14%">Wk 4 Status</th></tr></thead>
+  <tbody>
+    <tr><td><strong>FR-001</strong></td><td><code>GET /notice</code>, <code>POST /observations</code>, <code>App.jsx</code></td><td><strong>REQ-V01</strong></td><td>Fetch notice; submit stale version (<code>outdated-v0</code> → <code>422</code>, 0 rows); cancel (0 rows); submit active <code>2026-12-v1</code> → <code>201</code> with stored version.</td><td><span class="badge-pass">PASSED</span></td></tr>
+    <tr><td><strong>FR-002</strong></td><td><code>schemas.py</code>, <code>create_observation</code>, <code>idempotency_keys</code></td><td><strong>REQ-V02</strong></td><td>9 BVA/equivalence cases (<code>hours ∈ {-0.01,0,0.25,168,168.01,null}</code>, <code>deadlines ∈ {-1,0,1,2.5,100,101,null}</code>), bad schema (<code>9.9</code>), forged owner (<code>422</code>), same key retry (<code>200</code>, 0 dupes), modified retry (<code>409</code>).</td><td><span class="badge-pass">PASSED (10 tests)</span></td></tr>
+    <tr><td><strong>FR-003</strong></td><td><code>GET /observations</code>, History Table</td><td><strong>REQ-V03</strong></td><td>Empty account → empty state; 5 dated rows (incl. <code>0</code> &amp; <code>null</code>) paged with <code>limit=2</code> → deterministic order, 5 unique IDs, 0 dupes/omissions.</td><td><span class="badge-pass">PASSED</span></td></tr>
+    <tr><td><strong>NFR-001</strong></td><td><code>001_schema_and_rls.sql</code>, <code>db.py</code>, <code>arp_app</code></td><td><strong>REQ-V04</strong></td><td>Anon/User A/User B matrix on list, direct ID, revision, estimate; raw SQL unset/User B sees 0 rows and fails cross-owner INSERT (<code>InsufficientPrivilege</code>); single-conn pool clears context.</td><td><span class="badge-pass">PASSED (PoC 1–2)</span></td></tr>
+    <tr><td><strong>FR-004</strong></td><td><code>estimates</code>, <code>input_snapshots</code>, <code>src/ml/</code></td><td><strong>REQ-V05</strong></td><td>Labelled synthetic estimator fixture verifies provenance, horizon, and non-causal limits.</td><td>Planned Wk 7</td></tr>
+    <tr><td><strong>FR-005</strong></td><td><code>POST /estimates</code>, <code>chk_no_score_...</code></td><td><strong>REQ-V06</strong></td><td>Default disabled model returns <code>model_unavailable</code> with <code>numeric_score=null</code>; DB rejects forced score (<code>CheckViolation</code>).</td><td><span class="badge-pass">PASSED (core)</span></td></tr>
+    <tr><td><strong>FR-006</strong></td><td>Planned <code>/data-requests</code> + Data Control UI</td><td><strong>REQ-V07</strong></td><td>Two-user pending/completed/expired export &amp; deletion scope checks.</td><td>Planned Wk 7</td></tr>
+    <tr><td><strong>NFR-002</strong></td><td><code>.gitignore</code>, <code>security.py</code>, error handlers</td><td><strong>REQ-V08</strong></td><td>Repo, logs, errors inspected for secrets/PII; full OWASP/dependency scan in Wk 7–8.</td><td>Partial (Clean)</td></tr>
+    <tr><td><strong>NFR-003</strong></td><td><code>observation_revisions</code>, immutability trigger</td><td><strong>REQ-V09</strong></td><td>Append revision 2 (<code>revision_number=2</code>); direct SQL <code>UPDATE</code> on rev 1 fails with <code>CheckViolation</code>.</td><td><span class="badge-pass">PASSED</span></td></tr>
+    <tr><td><strong>NFR-004</strong></td><td><code>App.jsx</code>, <code>styles.css</code></td><td><strong>REQ-V10</strong></td><td>Keyboard traversal, focus rings, labels, <code>360px</code> viewport + 3–5 walkthroughs (<code>ARP-11</code>).</td><td>Partial (Wk 5/8)</td></tr>
+    <tr><td><strong>NFR-005</strong></td><td>FastAPI + <code>psycopg_pool</code> + indexes</td><td><strong>REQ-V11</strong></td><td>10 concurrent sessions, 1,000 initial rows, 100 warm-up + 1,000 measured save/history ops (<code>p95 &lt;= 2s</code>).</td><td>Planned Wk 8</td></tr>
+    <tr><td><strong>NFR-006, FR-007</strong></td><td><code>auth/*</code>, <code>sessions</code>, <code>handleLogout</code></td><td><strong>REQ-V12</strong></td><td>Verify <code>HttpOnly; SameSite=Lax</code>, <code>Cache-Control: no-store</code>, logout revokes DB session and rejects cookie replay (<code>401</code>).</td><td><span class="badge-pass">PASSED (auth)</span></td></tr>
+  </tbody>
+</table>
+
+<h1 class="page-break">3. Quantitative Risk Register, Evaluation Protocol &amp; Contingency</h1>
+<h2>3.1 Quantitative Methodology &amp; Financial Assumptions</h2>
+<p>Following Brewer &amp; Dittman (2022, Ch. 8–9) and Richards &amp; Ford (2020, Ch. 20), risks are assessed on a defined probability scale (<code>0.10–0.85</code>) and impact scale (<code>1–5</code>; rating <code>R = P × I</code>). Expected exposure is calculated as <code>E = P × Impact</code>. Because our course runs on a <strong>0 KZT external cash budget</strong> (open-source stack), direct cash exposure applies only to commercial scale licences (<code>R-02</code>) or fallback paid hosting (<code>R-08</code>). For rework risks, we quantify both exact <strong>rework person-hours</strong> and an imputed opportunity valuation at <strong>3,000 KZT/hour</strong> (±30% uncertainty benchmark) rather than fabricating commercial revenue.</p>
+
+<table>
+  <thead><tr><th style="width:6%">ID</th><th style="width:19%">Risk Event &amp; Cause</th><th style="width:15%">Consequence</th><th style="width:6%">P</th><th style="width:5%">I</th><th style="width:8%">Rating</th><th style="width:13%">Exp. Exposure (P × Impact)</th><th style="width:18%">Owner, Mitigation &amp; Trigger</th><th style="width:10%">Post-PoC</th></tr></thead>
+  <tbody>
+    <tr><td><strong>R-01</strong></td><td><strong>Data/Research:</strong> No permitted longitudinal burnout dataset by Wk 5 (OULAD lacks labels)</td><td>Blocks offline ML forecasting (<code>CAP-08</code>)</td><td>0.70</td><td>5</td><td><span class="badge-crit">3.50 Crit</span></td><td>23.8 h / 71,400 KZT opp.</td><td><strong>Aruzhan:</strong> Verify BAT-S + supervisor data; trigger R-01 contingency if unmet Wk 5 Day 3.</td><td>Open (Crit)</td></tr>
+    <tr><td><strong>R-02</strong></td><td><strong>Financial/Licence:</strong> Burnout scale demands paid fee (e.g. MBI-SS)</td><td>Unexpected direct cash cost (~65,000 KZT)</td><td>0.30</td><td>4</td><td>1.20 Med</td><td>3.6 h / <strong>19,500 KZT cash</strong></td><td><strong>Aruzhan/Saniya:</strong> Avoid paid scales; pick open BAT-S after licence check. Trigger: fee &gt; 0.</td><td>Monitored</td></tr>
+    <tr><td><strong>R-03</strong></td><td><strong>Security:</strong> Cross-user leak via missed filter, RLS bypass, or pool bleed</td><td>Privacy breach (<code>SC-05</code> fail)</td><td>0.15 <em>(was 0.55)</em></td><td>5</td><td>0.75 Low <em>(was 2.75)</em></td><td>4.2 h / 12,600 KZT opp.</td><td><strong>Vitaliy:</strong> Forced RLS + <code>arp_app</code> + transaction-local <code>set_config</code> verified in PoC. Trigger: any <code>REQ-V04</code> fail.</td><td><span class="badge-pass">Mitigated (PoC)</span></td></tr>
+    <tr><td><strong>R-04</strong></td><td><strong>Data Integrity:</strong> Duplicate retry writes or in-place mutation of past rows</td><td>Corrupt history &amp; snapshot leakage</td><td>0.15 <em>(was 0.45)</em></td><td>4</td><td>0.60 Low <em>(was 1.80)</em></td><td>2.4 h / 7,200 KZT opp.</td><td><strong>Vitaliy:</strong> <code>idempotency_keys</code> + <code>BEFORE UPDATE</code> trigger verified in PoC. Trigger: dup/mutation test fail.</td><td><span class="badge-pass">Mitigated (PoC)</span></td></tr>
+    <tr><td><strong>R-05</strong></td><td><strong>Schedule:</strong> Wk 5–7 integration overload across FastAPI/React/CI</td><td>Midterm or PA3 slip (5 days)</td><td>0.45</td><td>4</td><td>1.80 Med</td><td>13.5 h / 40,500 KZT opp.</td><td><strong>Vitaliy/All:</strong> PoC+slice done in Wk 4; lock MTR to core slice; gated ML acts as buffer. Trigger: &gt;20% Wk 5 lag.</td><td>Active</td></tr>
+    <tr><td><strong>R-06</strong></td><td><strong>ML Method:</strong> Temporal/student data leakage in preprocessing/splits</td><td>Invalid ML claim; rerun</td><td>0.35</td><td>4</td><td>1.40 Med</td><td>7.0 h / 21,000 KZT opp.</td><td><strong>Aruzhan:</strong> Student-disjoint + chronological splits; in-fold <code>Pipeline</code>; split manifest review. Trigger: ID/time overlap.</td><td>Cond. (O2)</td></tr>
+    <tr><td><strong>R-07</strong></td><td><strong>UX:</strong> Students misread <code>model_unavailable</code> as low risk or <code>pending</code> as deleted</td><td>Fails <code>SC-08</code> understanding checks</td><td>0.40</td><td>3</td><td>1.20 Med</td><td>4.8 h / 14,400 KZT opp.</td><td><strong>Saniya:</strong> Explicit non-colour badges &amp; disclaimers; test in 3–5 walkthroughs (<code>ARP-11</code>). Trigger: ≥1 confusion.</td><td>Testing</td></tr>
+    <tr><td><strong>R-08</strong></td><td><strong>Financial/Host:</strong> Paid hosting needed if local/Docker demo fails (no WSL2)</td><td>~20,000 KZT hosting or demo fail</td><td>0.25</td><td>3</td><td>0.75 Low</td><td>2.0 h / <strong>5,000 KZT cash</strong></td><td><strong>Vitaliy:</strong> Maintain dual Docker Compose + native Postgres/<code>uv</code> setup (tested Wk 4). Trigger: startup fail.</td><td>Controlled</td></tr>
+    <tr><td><strong>R-09</strong></td><td><strong>Resource:</strong> Uneven contribution or exam-week bottleneck</td><td>Delayed PR review or weak defense</td><td>0.35</td><td>3</td><td>1.05 Med</td><td>5.6 h / 16,800 KZT opp.</td><td><strong>All:</strong> PR cross-reviews (<code>ARP-13</code>), self-documenting READMEs, weekly 20-min sync. Trigger: 7 days idle.</td><td>Active</td></tr>
+    <tr><td><strong>R-10</strong></td><td><strong>Privacy:</strong> Accidental commit of secrets or real PII to public repo</td><td>Academic integrity/policy breach</td><td>0.20</td><td>5</td><td>1.00 Med</td><td>2.0 h / 6,000 KZT opp.</td><td><strong>Vitaliy/All:</strong> Strict <code>.gitignore</code>, <code>.env.example</code> only, CI secret scan in Wk 6. Trigger: secret in diff.</td><td>Controlled</td></tr>
+  </tbody>
+</table>
+<p><strong>Portfolio Exposure:</strong> Total direct cash expected exposure is <strong>24,500 KZT</strong> (mitigated to 0 KZT via open BAT-S + local/Docker demo). Total rework exposure is <strong>68.9 person-hours</strong>. Executing the Week 4 PoC cut <code>R-03</code> from 2.75 (High) → 0.75 (Low) and <code>R-04</code> from 1.80 (Med) → 0.60 (Low).</p>
+
+<h2>3.2 Critical Risk Contingency Plan (R-01: O2 Dataset Gate Fails by Week 5 Day 3)</h2>
+<div class="warn">
+  <strong>Scope:</strong> Pivot the research track from real longitudinal burnout forecasting to (a) full verified four-workflow privacy-preserving workload platform defaulting honestly to <code>model_unavailable</code>, plus (b) a reproducible <strong>negative-audit report</strong> (<code>ARP-18</code>) and leakage-prevention benchmark harness on synthetic longitudinal data / public non-burnout activity logs (explicitly labelled workload proxy, never burnout).<br/>
+  <strong>Architecture:</strong> Zero rework to React/FastAPI/PostgreSQL — estimation stays decoupled behind <code>model_manifest_enabled = false</code>; a dev-only labelled synthetic fixture verifies <code>REQ-V05</code>.<br/>
+  <strong>Schedule &amp; Cost:</strong> Reallocate <code>CAP-08</code>'s <strong>34 h</strong> into <code>ARP-18</code> negative audit &amp; leakage harness (14 h), deeper PA4 OWASP/load testing (12 h), and ETR buffer (8 h) — <strong>0 days milestone slip</strong> and <strong>0 KZT extra cash</strong>.
+</div>
+
+<h2>3.3 Evaluation Protocol (Grounded in PA1 Baseline &amp; SC-01 to SC-10)</h2>
+<ul>
+  <li><strong>Track 1 — Software &amp; Security (SC-01–SC-07):</strong> Baseline is manual fragmented tracking + static in-memory Oct prototype. Automated <code>pytest</code> suite runs against live PostgreSQL under <code>arp_app</code> with synthetic fixtures (17/17 passing in Wk 4; expanded to full <code>REQ-V01</code>–<code>V12</code> + OWASP scan + <code>REQ-V11</code> 10-session 1,000-op latency test in Wk 7–8).</li>
+  <li><strong>Track 2 — Student Walkthroughs (SC-08 / ARP-11):</strong> 3–5 voluntary AITU students execute 4 synthetic tasks on a commit-pinned build; report exact denominators (e.g., understanding of <code>missing ≠ 0</code> and <code>model_unavailable ≠ low risk</code>) with dates and anonymised notes.</li>
+  <li><strong>Track 3 — Conditional Offline ML &amp; SHAP (SC-09–SC-10, Gated on O2):</strong> Fix instrument, language, horizon <code>h</code>, and data provenance before experiments. Enforce <code>feature.available_at &lt;= t</code>, <code>label.available_at &lt;= c</code>, student-disjoint/chronological splits, and in-fold <code>Pipeline</code> preprocessing (no random splits). Compare Regularized Linear + 1 nonlinear candidate against student-weighted constant &amp; persistence baselines on identical eligible records using <strong>student-weighted MAE</strong> (continuous) or <strong>student-weighted AP</strong> (binary) + 2,000 student-cluster bootstrap 95% CIs (fixed seed) and SHAP reproducibility/scale checks. Negative results are reported honestly.</li>
+</ul>
+
+<h1>4. Software Architecture Views, Design ADRs &amp; OpenAPI Contract</h1>
+<p>Architecture follows the modular monolith style justified in PA1 (Richards &amp; Ford, 2020, Ch. 8, 18, 21) and ISO/IEC/IEEE 42010:2022 viewpoint separation. Only views needed to communicate system boundaries, data integrity, runtime flows, and interfaces are included; all match executable code and the auto-exported OpenAPI 3.1.0 contract (<code>docs/openapi.yaml</code>, 11 live endpoints).</p>
+
+<div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 390" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1a4b8c"/>
+    </marker>
+    <marker id="arrow-dash" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6b7280"/>
+    </marker>
+  </defs>
+  <rect width="920" height="390" fill="#ffffff" rx="8"/>
+  <text x="20" y="28" font-size="15" font-weight="700" fill="#111827">Figure 1. C4 Container &amp; Security Boundary (Modular Monolith + Forced PostgreSQL RLS)</text>
+
+  <!-- Browser trust zone -->
+  <rect x="20" y="50" width="215" height="225" rx="8" fill="#f0f5fc" stroke="#1a4b8c" stroke-width="1.5"/>
+  <text x="32" y="72" font-size="12" font-weight="700" fill="#1a4b8c">Student Browser (Client)</text>
+  <rect x="34" y="86" width="187" height="115" rx="6" fill="#ffffff" stroke="#1a4b8c" stroke-width="1.2"/>
+  <text x="127" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#111827">React 18 + Vite SPA</text>
+  <text x="127" y="126" text-anchor="middle" font-size="10.5" fill="#374151">src/frontend/</text>
+  <text x="127" y="145" text-anchor="middle" font-size="10" fill="#4b5563">• Reopenable Notice (FR-001)</text>
+  <text x="127" y="160" text-anchor="middle" font-size="10" fill="#4b5563">• Input &amp; History (FR-002/003)</text>
+  <text x="127" y="175" text-anchor="middle" font-size="10" fill="#4b5563">• model_unavailable (FR-005)</text>
+  <text x="127" y="190" text-anchor="middle" font-size="10" fill="#4b5563">• Clears state on sign-out</text>
+  <rect x="34" y="212" width="187" height="48" rx="6" fill="#fff8e6" stroke="#d4a72c" stroke-width="1"/>
+  <text x="127" y="232" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">HttpOnly Cookie Only</text>
+  <text x="127" y="248" text-anchor="middle" font-size="9.5" fill="#92400e">No JWT in localStorage (ADR-005)</text>
+
+  <!-- Server trust zone -->
+  <rect x="285" y="50" width="615" height="225" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5" stroke-dasharray="6 3"/>
+  <text x="300" y="72" font-size="12" font-weight="700" fill="#334155">Application &amp; Data Trust Boundary (TLS / HTTPS in Deployment · Cache-Control: no-store)</text>
+
+  <!-- FastAPI -->
+  <rect x="305" y="88" width="265" height="170" rx="6" fill="#ffffff" stroke="#1a4b8c" stroke-width="1.6"/>
+  <text x="437" y="109" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a4b8c">FastAPI Modular Monolith</text>
+  <text x="437" y="125" text-anchor="middle" font-size="10" fill="#4b5563">Python 3.12 · OpenAPI 3.1.0 (src/backend/)</text>
+  <rect x="319" y="136" width="112" height="34" rx="4" fill="#e8eef7" stroke="#93b4e0"/>
+  <text x="375" y="157" text-anchor="middle" font-size="10" font-weight="600" fill="#1e3a5f">Auth &amp; Sessions</text>
+  <rect x="443" y="136" width="112" height="34" rx="4" fill="#e8eef7" stroke="#93b4e0"/>
+  <text x="499" y="157" text-anchor="middle" font-size="10" font-weight="600" fill="#1e3a5f">Notice &amp; Validation</text>
+  <rect x="319" y="178" width="112" height="34" rx="4" fill="#e8eef7" stroke="#93b4e0"/>
+  <text x="375" y="199" text-anchor="middle" font-size="10" font-weight="600" fill="#1e3a5f">Observations &amp; Rev</text>
+  <rect x="443" y="178" width="112" height="34" rx="4" fill="#e8eef7" stroke="#93b4e0"/>
+  <text x="499" y="199" text-anchor="middle" font-size="10" font-weight="600" fill="#1e3a5f">Estimate Adapter</text>
+  <rect x="319" y="219" width="236" height="28" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2"/>
+  <text x="437" y="237" text-anchor="middle" font-size="9.5" fill="#475569">Data Requests Router (Scheduled Wk 7 · CAP-06)</text>
+
+  <!-- PostgreSQL -->
+  <rect x="635" y="88" width="248" height="170" rx="6" fill="#ffffff" stroke="#065f46" stroke-width="1.6"/>
+  <text x="759" y="109" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">PostgreSQL 16 / 19</text>
+  <text x="759" y="125" text-anchor="middle" font-size="10" fill="#4b5563">Role: arp_app (NOBYPASSRLS)</text>
+  <text x="649" y="147" font-size="10" fill="#1f2937">• Forced RLS on 6 student tables</text>
+  <text x="649" y="164" font-size="10" fill="#1f2937">• Transaction-local set_config()</text>
+  <text x="649" y="181" font-size="10" fill="#1f2937">• SECURITY DEFINER auth funcs</text>
+  <text x="649" y="198" font-size="10" fill="#1f2937">• BEFORE UPDATE immutability</text>
+  <text x="649" y="215" font-size="10" fill="#1f2937">• Idempotency keys (200 / 409)</text>
+  <text x="649" y="232" font-size="10" fill="#1f2937">• CHECK: score IS NULL if uncomp.</text>
+
+  <!-- Offline ML -->
+  <rect x="285" y="295" width="615" height="75" rx="8" fill="#f9fafb" stroke="#6b7280" stroke-width="1.3" stroke-dasharray="5 3"/>
+  <text x="302" y="317" font-size="12" font-weight="700" fill="#4b5563">Offline Research &amp; Evaluation Boundary (src/ml/ · Conditional on O2 Gate ARP-16)</text>
+  <text x="302" y="336" font-size="10.5" fill="#6b7280">Student-disjoint &amp; temporal splits · 2,000 student-cluster bootstrap CIs · SHAP checks (scikit-learn, offline only)</text>
+  <text x="302" y="354" font-size="10.5" font-weight="600" fill="#92400e">Never writes to live DB · Live runtime remains model_manifest_enabled = false until approved</text>
+
+  <!-- Arrows -->
+  <line x1="235" y1="155" x2="302" y2="155" stroke="#1a4b8c" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="268" y="142" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1a4b8c">JSON + Cookie</text>
+  <text x="268" y="170" text-anchor="middle" font-size="9" fill="#4b5563">Idem-Key</text>
+
+  <line x1="570" y1="168" x2="632" y2="168" stroke="#1a4b8c" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="601" y="155" text-anchor="middle" font-size="9.5" font-weight="600" fill="#065f46">psycopg</text>
+  <text x="601" y="182" text-anchor="middle" font-size="9" fill="#065f46">RLS tx</text>
+
+  <line x1="499" y1="295" x2="499" y2="261" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow-dash)"/>
+  <text x="580" y="284" font-size="9.5" fill="#6b7280">Approved read-only manifest (future)</text>
+</svg><div class="fig-cap">View 1 — C4 Container, Modular Monolith Components, Deployment &amp; Security Trust Boundaries.</div></div>
+<div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="920" height="420" fill="#ffffff" rx="8"/>
+  <text x="20" y="28" font-size="15" font-weight="700" fill="#111827">Figure 2. Relational Data Model with Forced RLS Policies &amp; Immutability Guards (001_schema_and_rls.sql)</text>
+
+  <!-- accounts -->
+  <rect x="20" y="50" width="215" height="122" rx="6" fill="#ffffff" stroke="#1a4b8c" stroke-width="1.5"/>
+  <rect x="20" y="50" width="215" height="26" rx="6" fill="#1a4b8c"/>
+  <text x="30" y="67" font-size="11.5" font-weight="700" fill="#ffffff">accounts  [RLS: self-only]</text>
+  <text x="30" y="92" font-size="10" font-weight="700" fill="#111827">PK account_id UUID</text>
+  <text x="30" y="108" font-size="10" fill="#374151">UNIQUE email TEXT</text>
+  <text x="30" y="124" font-size="10" fill="#374151">password_hash TEXT (Argon2id)</text>
+  <text x="30" y="140" font-size="10" fill="#374151">display_name TEXT</text>
+  <text x="30" y="156" font-size="10" fill="#374151">created_at TIMESTAMPTZ</text>
+
+  <!-- sessions -->
+  <rect x="20" y="210" width="215" height="118" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+  <rect x="20" y="210" width="215" height="26" rx="6" fill="#475569"/>
+  <text x="30" y="227" font-size="11.5" font-weight="700" fill="#ffffff">sessions  [SEC DEFINER]</text>
+  <text x="30" y="252" font-size="10" font-weight="700" fill="#111827">PK session_token_hash BYTEA</text>
+  <text x="30" y="268" font-size="10" fill="#374151">FK account_id → accounts</text>
+  <text x="30" y="284" font-size="10" fill="#374151">created_at TIMESTAMPTZ</text>
+  <text x="30" y="300" font-size="10" fill="#374151">expires_at TIMESTAMPTZ</text>
+  <text x="30" y="316" font-size="10" fill="#374151">revoked_at TIMESTAMPTZ NULL</text>
+
+  <!-- observations -->
+  <rect x="285" y="50" width="230" height="90" rx="6" fill="#ffffff" stroke="#065f46" stroke-width="1.5"/>
+  <rect x="285" y="50" width="230" height="26" rx="6" fill="#065f46"/>
+  <text x="295" y="67" font-size="11.5" font-weight="700" fill="#ffffff">observations  [Forced RLS]</text>
+  <text x="295" y="92" font-size="10" font-weight="700" fill="#111827">PK observation_id UUID</text>
+  <text x="295" y="108" font-size="10" fill="#374151">FK owner_account_id → accounts</text>
+  <text x="295" y="124" font-size="10" fill="#374151">created_at TIMESTAMPTZ</text>
+
+  <!-- observation_revisions -->
+  <rect x="285" y="175" width="265" height="215" rx="6" fill="#ffffff" stroke="#065f46" stroke-width="1.6"/>
+  <rect x="285" y="175" width="265" height="26" rx="6" fill="#065f46"/>
+  <text x="295" y="192" font-size="11" font-weight="700" fill="#ffffff">observation_revisions [RLS · NO UPDATE]</text>
+  <text x="295" y="216" font-size="10" font-weight="700" fill="#111827">PK revision_id UUID</text>
+  <text x="295" y="232" font-size="10" fill="#374151">FK observation_id → observations</text>
+  <text x="295" y="248" font-size="10" fill="#374151">FK owner_account_id → accounts</text>
+  <text x="295" y="264" font-size="10" fill="#374151">UNIQUE(observation_id, revision_number)</text>
+  <text x="295" y="280" font-size="10" fill="#374151">schema_version, notice_version TEXT</text>
+  <text x="295" y="296" font-size="10" fill="#374151">observation_date DATE</text>
+  <text x="295" y="312" font-size="10" fill="#374151">study_hours_7d NUMERIC(5,2) NULL (0..168)</text>
+  <text x="295" y="328" font-size="10" fill="#374151">deadlines_14d INT NULL (0..100)</text>
+  <text x="295" y="344" font-size="10" fill="#374151">recorded_at, available_at TIMESTAMPTZ</text>
+  <rect x="295" y="356" width="245" height="24" rx="4" fill="#fef3c7" stroke="#d97706"/>
+  <text x="417" y="372" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">TRIGGER: prevent_immutable_update()</text>
+
+  <!-- idempotency_keys -->
+  <rect x="595" y="50" width="305" height="106" rx="6" fill="#ffffff" stroke="#065f46" stroke-width="1.5"/>
+  <rect x="595" y="50" width="305" height="26" rx="6" fill="#065f46"/>
+  <text x="605" y="67" font-size="11" font-weight="700" fill="#ffffff">idempotency_keys  [Forced RLS]</text>
+  <text x="605" y="92" font-size="10" font-weight="700" fill="#111827">PK (owner_account_id, idempotency_key)</text>
+  <text x="605" y="108" font-size="10" fill="#374151">request_hash TEXT (SHA-256 fingerprint)</text>
+  <text x="605" y="124" font-size="10" fill="#374151">FK observation_id, revision_id</text>
+  <text x="605" y="140" font-size="10" fill="#374151">response_status INT · created_at TIMESTAMPTZ</text>
+
+  <!-- input_snapshots -->
+  <rect x="595" y="175" width="305" height="90" rx="6" fill="#ffffff" stroke="#065f46" stroke-width="1.5"/>
+  <rect x="595" y="175" width="305" height="26" rx="6" fill="#065f46"/>
+  <text x="605" y="192" font-size="11" font-weight="700" fill="#ffffff">input_snapshots  [RLS · NO UPDATE]</text>
+  <text x="605" y="216" font-size="10" font-weight="700" fill="#111827">PK snapshot_id UUID</text>
+  <text x="605" y="232" font-size="10" fill="#374151">FK owner_account_id, revision_id (RESTRICT)</text>
+  <text x="605" y="248" font-size="10" fill="#374151">prediction_at TIMESTAMPTZ · payload_json JSONB</text>
+
+  <!-- estimates -->
+  <rect x="595" y="282" width="305" height="122" rx="6" fill="#ffffff" stroke="#7c2d12" stroke-width="1.6"/>
+  <rect x="595" y="282" width="305" height="26" rx="6" fill="#7c2d12"/>
+  <text x="605" y="299" font-size="11" font-weight="700" fill="#ffffff">estimates  [Forced RLS · Score CHECK]</text>
+  <text x="605" y="324" font-size="10" font-weight="700" fill="#111827">PK estimate_id UUID</text>
+  <text x="605" y="340" font-size="10" fill="#374151">FK owner_account_id, observation_id, revision_id</text>
+  <text x="605" y="356" font-size="10" fill="#374151">result_state ∈ {model_unavailable, insufficient_data, available}</text>
+  <text x="605" y="372" font-size="10" fill="#374151">explanation_state · numeric_score DOUBLE NULL</text>
+  <text x="605" y="391" font-size="9.5" font-weight="700" fill="#991b1b">CHECK (result_state = 'available' OR numeric_score IS NULL)</text>
+
+  <!-- Relationship lines -->
+  <line x1="127" y1="172" x2="127" y2="210" stroke="#475569" stroke-width="1.5"/>
+  <text x="134" y="195" font-size="9.5" fill="#475569">1 : N</text>
+
+  <line x1="235" y1="95" x2="285" y2="95" stroke="#1a4b8c" stroke-width="1.5"/>
+  <text x="249" y="88" font-size="9.5" fill="#1a4b8c">1 : N</text>
+
+  <line x1="400" y1="140" x2="400" y2="175" stroke="#065f46" stroke-width="1.5"/>
+  <text x="408" y="162" font-size="9.5" fill="#065f46">1 : N</text>
+
+  <line x1="515" y1="95" x2="595" y2="95" stroke="#065f46" stroke-width="1.5"/>
+  <line x1="550" y1="220" x2="595" y2="220" stroke="#065f46" stroke-width="1.5"/>
+  <line x1="550" y1="335" x2="595" y2="335" stroke="#7c2d12" stroke-width="1.5"/>
+  <line x1="747" y1="265" x2="747" y2="282" stroke="#7c2d12" stroke-width="1.4" stroke-dasharray="3 2"/>
+</svg><div class="fig-cap">View 2 — PostgreSQL Relational Data Design with Forced RLS, Immutability Triggers &amp; Score CHECK Invariant.</div></div>
+<div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 390" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="s-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1a4b8c"/>
+    </marker>
+    <marker id="s-ret" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#065f46"/>
+    </marker>
+  </defs>
+  <rect width="920" height="390" fill="#ffffff" rx="8"/>
+  <text x="20" y="28" font-size="15" font-weight="700" fill="#111827">Figure 3. Runtime Sequence — Authenticated Save, Idempotent Retry &amp; model_unavailable Check</text>
+
+  <!-- Lifelines -->
+  <rect x="35" y="48" width="135" height="32" rx="5" fill="#1a4b8c"/>
+  <text x="102" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">React SPA</text>
+  <line x1="102" y1="80" x2="102" y2="372" stroke="#94a3b8" stroke-dasharray="4 3"/>
+
+  <rect x="275" y="48" width="170" height="32" rx="5" fill="#1a4b8c"/>
+  <text x="360" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">FastAPI Backend</text>
+  <line x1="360" y1="80" x2="360" y2="372" stroke="#94a3b8" stroke-dasharray="4 3"/>
+
+  <rect x="545" y="48" width="160" height="32" rx="5" fill="#065f46"/>
+  <text x="625" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">Auth / RLS Layer</text>
+  <line x1="625" y1="80" x2="625" y2="372" stroke="#94a3b8" stroke-dasharray="4 3"/>
+
+  <rect x="760" y="48" width="135" height="32" rx="5" fill="#065f46"/>
+  <text x="827" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">PostgreSQL</text>
+  <line x1="827" y1="80" x2="827" y2="372" stroke="#94a3b8" stroke-dasharray="4 3"/>
+
+  <!-- Step 1 -->
+  <line x1="102" y1="108" x2="355" y2="108" stroke="#1a4b8c" stroke-width="1.6" marker-end="url(#s-arr)"/>
+  <text x="228" y="102" text-anchor="middle" font-size="10" font-weight="600" fill="#111827">1. POST /api/v1/observations (HttpOnly cookie, Idempotency-Key)</text>
+
+  <!-- Step 2 -->
+  <line x1="360" y1="138" x2="620" y2="138" stroke="#1a4b8c" stroke-width="1.6" marker-end="url(#s-arr)"/>
+  <text x="490" y="132" text-anchor="middle" font-size="10" fill="#111827">2. auth_resolve_session(sha256(cookie)) → account_id</text>
+
+  <!-- Step 3 -->
+  <rect x="292" y="152" width="136" height="24" rx="4" fill="#eef4fc" stroke="#93b4e0"/>
+  <text x="360" y="168" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e3a5f">3. StrictModel + Notice Check</text>
+
+  <!-- Step 4 -->
+  <line x1="360" y1="198" x2="822" y2="198" stroke="#1a4b8c" stroke-width="1.6" marker-end="url(#s-arr)"/>
+  <text x="590" y="192" text-anchor="middle" font-size="10" fill="#111827">4. BEGIN; SELECT set_config('app.current_account_id', account_id, true)</text>
+
+  <!-- Step 5 -->
+  <line x1="360" y1="226" x2="822" y2="226" stroke="#1a4b8c" stroke-width="1.6" marker-end="url(#s-arr)"/>
+  <text x="590" y="220" text-anchor="middle" font-size="10" fill="#111827">5. Check idempotency_keys → INSERT observations + rev 1 (RLS WITH CHECK)</text>
+
+  <!-- Step 6 -->
+  <line x1="827" y1="252" x2="108" y2="252" stroke="#065f46" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#s-ret)"/>
+  <text x="468" y="246" text-anchor="middle" font-size="10" font-weight="600" fill="#065f46">6. COMMIT (context auto-cleared) → 201 Created (or 200 Replay / 409 Conflict)</text>
+
+  <!-- Step 7 -->
+  <line x1="102" y1="292" x2="355" y2="292" stroke="#1a4b8c" stroke-width="1.6" marker-end="url(#s-arr)"/>
+  <text x="228" y="286" text-anchor="middle" font-size="10" font-weight="600" fill="#111827">7. POST /api/v1/observations/{id}/estimates</text>
+
+  <!-- Step 8 -->
+  <line x1="360" y1="322" x2="822" y2="322" stroke="#1a4b8c" stroke-width="1.6" marker-end="url(#s-arr)"/>
+  <text x="590" y="316" text-anchor="middle" font-size="10" fill="#111827">8. Check model_manifest_enabled (false) FIRST → INSERT estimates (score = NULL)</text>
+
+  <!-- Step 9 -->
+  <line x1="827" y1="352" x2="108" y2="352" stroke="#065f46" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#s-ret)"/>
+  <text x="468" y="346" text-anchor="middle" font-size="10" font-weight="600" fill="#065f46">9. 201 Created: result_state='model_unavailable', numeric_score=null, disclaimer</text>
+</svg><div class="fig-cap">View 3 — Runtime Sequence for Authenticated Save, Idempotent Retry &amp; model_unavailable Check.</div></div>
+
+<h2>4.1 New Design Architecture Decision Records (ADR-005 &amp; ADR-006)</h2>
+<p>Existing stack records <code>ADR-001</code>–<code>004</code> from prior work are not repeated. Two new design ADRs resolve the open security and data-integrity decisions from PA1 (full markdown files in <code>docs/adr/</code>):</p>
+<table>
+  <thead><tr><th style="width:11%">ADR</th><th style="width:18%">Design Issue &amp; Linked Reqs</th><th style="width:24%">Feasible Alternatives &amp; Criteria</th><th style="width:23%">Selected Design Option</th><th style="width:24%">Trade-Offs &amp; Consequences</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><strong>ADR-005</strong><br/><em>Auth &amp; Sessions</em></td>
+      <td>Prevent XSS token theft, support instant sign-out revocation, and avoid shared-PC cache leaks.<br/><em>Reqs:</em> FR-007, NFR-001/006, SC-05</td>
+      <td>(A) Server-side opaque sessions in <code>HttpOnly; SameSite=Lax</code> cookies;<br/>(B) Stateless JWT in <code>localStorage</code> (XSS risk, no instant revoke);<br/>(C) University OIDC SSO (blocked by IT governance).<br/><em>Criteria:</em> XSS safety, revocation, 10-wk feasibility.</td>
+      <td><strong>Option A:</strong> Argon2id password hashing + 256-bit CSPRNG token stored only as SHA-256 hash in <code>sessions</code> via <code>SECURITY DEFINER</code> functions; <code>HttpOnly; SameSite=Lax</code> cookie + <code>Cache-Control: no-store</code>.</td>
+      <td><strong>(+)</strong> Zero JS token exposure; instant DB logout revocation verified by <code>REQ-V12</code>; 0 external cost.<br/><strong>(-)</strong> 1 indexed DB lookup/request (&lt;1 ms); requires explicit CORS allow-list &amp; <code>Secure=true</code> under HTTPS.</td>
+    </tr>
+    <tr>
+      <td><strong>ADR-006</strong><br/><em>Forced RLS &amp; Provenance</em></td>
+      <td>Eliminate single-point-of-failure ownership bugs, pool context bleed, duplicate saves, and retroactive mutation of past inputs.<br/><em>Reqs:</em> FR-002/003/005, NFR-001/003, SC-02/05/06</td>
+      <td>(A) Forced PG RLS under non-owner <code>arp_app</code> + transaction-local <code>set_config(..., true)</code> + append-only triggers &amp; idempotency keys;<br/>(B) App-layer <code>WHERE</code> filters only + mutable rows;<br/>(C) Session-level <code>SET</code> + soft-delete flags (pool bleed risk).</td>
+      <td><strong>Option A:</strong> Separate migration owner vs. <code>arp_app</code> (<code>NOBYPASSRLS</code>); fail-closed forced RLS on 6 tables; <code>set_config(..., true)</code> auto-clears on commit/rollback; <code>BEFORE UPDATE</code> trigger blocks mutations; <code>idempotency_keys</code> (200/409).</td>
+      <td><strong>(+)</strong> Verified 17/17 in Wk 4 PoC incl. raw-SQL &amp; single-conn pool test; cut <code>R-03</code> (2.75→0.75) &amp; <code>R-04</code> (1.80→0.60).<br/><strong>(-)</strong> Dual DB URLs (admin migrations vs. runtime); Alembic in Wk 6 must preserve role grants.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h1>5. Standards &amp; National Requirements Applicability</h1>
+<table>
+  <thead><tr><th style="width:22%">Standard / Regulation</th><th style="width:28%">Mapped Project Artefacts</th><th style="width:50%">Applicability Rationale &amp; Concrete Evidence (Certification Not Required)</th></tr></thead>
+  <tbody>
+    <tr><td><strong>ISO/IEC/IEEE 29148:2018</strong><br/><em>Requirements Engineering</em></td><td><code>FR-001</code>–<code>007</code>, <code>NFR-001</code>–<code>006</code>, <code>BR-01</code>–<code>07</code>, <code>SEC-01</code>–<code>06</code>, RTM &amp; BVA table</td><td>Individual requirements are uniquely identified, unambiguous, feasible, and verifiable (exact bounds <code>0..168</code>, <code>0..100</code>, <code>p95 &lt;= 2s</code>); bidirectional traceability links every requirement to design, backlog, and acceptance tests.</td></tr>
+    <tr><td><strong>ISO/IEC/IEEE 42010:2022</strong><br/><em>Architecture Description</em></td><td>Views 1–4 (C4/ER/Sequence/OpenAPI), <code>ADR-005</code> &amp; <code>ADR-006</code></td><td>Explicitly ties stakeholder concerns (privacy, non-diagnostic honesty, reproducibility) to tailored views and documented decision rationales; correspondence enforced via FastAPI OpenAPI export and <code>/health</code> RLS checks.</td></tr>
+    <tr><td><strong>Kazakhstan National Law No. 94-V (2013)</strong><br/><em>On Personal Data &amp; Protection</em></td><td><code>FR-001</code> (notice/consent), <code>FR-006</code> (export/deletion), <code>NFR-001/002</code>, <code>SEC-06</code></td><td>Directly governs consent, purpose limitation, security, and deletion if real student data are collected. Enforced via synthetic-only development boundary + architecture readiness; <strong>flagged for final confirmation with supervisor Akbota Rakym</strong> (alongside Law No. 418-V <em>On Informatization</em> and ST RK ISO 29148/27001).</td></tr>
+  </tbody>
+</table>
+
+<h1>6. Executable PoC Results &amp; Thin End-to-End Implementation</h1>
+<h2>6.1 Proof of Concept (Riskiest Component: PostgreSQL Forced RLS, Sessions &amp; Integrity)</h2>
+<ul>
+  <li><strong>Pre-Defined Technical Question:</strong> Can a FastAPI modular monolith connected as non-privileged <code>arp_app</code> (<code>NOBYPASSRLS</code>) enforce fail-closed per-student row isolation with zero connection-pool bleed, block in-place revision edits, deduplicate retried writes, and guarantee <code>model_unavailable</code> never stores a numeric score?</li>
+  <li><strong>Setup &amp; Synthetic Data:</strong> Windows 11 x64, Python <code>3.12.16</code> (<code>uv 0.14.0</code>), PostgreSQL <code>19.0-4</code>, FastAPI <code>0.168.5</code>, <code>psycopg 3.3.11</code>, <code>psycopg-pool 3.3.4</code>, <code>argon2-cffi 25.1.0</code>, <code>pytest 8.4.2</code>, <code>ruff 0.17.8</code>. Ephemeral synthetic accounts (<code>@stu.example.edu</code>) truncated between tests.</li>
+  <li><strong>Observed Execution Results (Actual Run Logs):</strong></li>
+</ul>
+<table>
+  <thead><tr><th style="width:28%">Verification Suite / Command</th><th style="width:58%">Observed Output &amp; Evidence</th><th style="width:14%">Outcome</th></tr></thead>
+  <tbody>
+    <tr><td><code>uv run python scripts/init_db.py</code></td><td>Bootstrapped <code>academic_risk_poc</code>, role <code>arp_app</code> (<code>NOSUPERUSER NOBYPASSRLS</code>), 7 tables, 2 immutability triggers, 6 forced RLS policies, 5 <code>SECURITY DEFINER</code> auth funcs.</td><td><span class="badge-pass">PASS</span></td></tr>
+    <tr><td><code>uv run pytest -v</code> (<code>tests/test_poc_rls_and_workflow.py</code>)</td><td><strong><code>17 passed</code> in <code>6.19s</code></strong>: PoC-1 (role/forced RLS), PoC-2 (fail-closed SQL, cross-owner <code>InsufficientPrivilege</code>, single-connection pool reuse), PoC-3 (<code>CheckViolation</code> on revision <code>UPDATE</code> &amp; forged <code>model_unavailable</code> score), <code>REQ-V01</code>, <code>REQ-V02</code> (9 BVA cases + forged owner + idempotency 200/409), <code>REQ-V03</code> (empty + pagination), <code>REQ-V04/V06/V09/V12</code>.</td><td><span class="badge-pass">17/17 PASS</span></td></tr>
+    <tr><td><code>uv run python scripts/export_openapi.py</code></td><td>Exported live OpenAPI <code>3.1.0</code> schema (11 endpoints) to <code>docs/openapi.yaml</code> and <code>docs/openapi.json</code>.</td><td><span class="badge-pass">PASS</span></td></tr>
+    <tr><td><code>uv run ruff check app scripts ../../tests/...</code></td><td><strong>0 lint errors</strong> across backend application, scripts, and test suite.</td><td><span class="badge-pass">0 ERRORS</span></td></tr>
+    <tr><td><code>npm install &amp;&amp; npm run build</code> (<code>src/frontend/</code>)</td><td>Vite <code>6.4.6</code> production build succeeded in <strong><code>469ms</code></strong> (152.62 kB bundle, 0 npm audit vulnerabilities).</td><td><span class="badge-pass">PASS</span></td></tr>
+  </tbody>
+</table>
+<p><strong>Findings, Limitations &amp; Resulting Decisions:</strong> (1) PostgreSQL utility DDL rejects bind parameters in <code>CREATE ROLE ... PASSWORD %s</code> → resolved via safe <code>psycopg.sql.Identifier</code>/<code>Literal</code> composition; (2) <code>from __future__ import annotations</code> broke FastAPI closure-scoped dependency resolution → resolved with Python 3.12 native annotations; (3) because WSL2/Docker virtualization may be unavailable on student laptops, we maintain dual reproducible workflows (<code>docker-compose.yml</code> AND native PostgreSQL + <code>uv</code>). Remaining limitations (Alembic migrations, CSRF double-submit hardening, load &amp; OWASP testing) are tracked in Weeks 6–8.</p>
+<pre># Reproducible PoC &amp; Thin Slice Commands (from repository root):
+cd src/backend &amp;&amp; uv sync --python 3.12 &amp;&amp; uv run python scripts/init_db.py &amp;&amp; uv run pytest -v
+uv run uvicorn app.main:app --reload --port 8000     # Terminal 1 (or: docker compose up --build)
+cd src/frontend &amp;&amp; npm install &amp;&amp; npm run dev        # Terminal 2 (http://localhost:5173)</pre>
+
+<h2>6.2 Thin End-to-End Implementation Status (Week 4 → Week 5 Midterm)</h2>
+<p>We built a working thin end-to-end vertical slice across <strong>React 18 (<code>src/frontend/</code>) → FastAPI (<code>src/backend/</code>) → PostgreSQL (<code>001_schema_and_rls.sql</code>)</strong> covering registration/login, reopenable notice (<code>v2026-12-v1</code>), validated workload submission (preserving <code>Not provided</code> vs. <code>0</code> with <code>Idempotency-Key</code>), paginated personal history, honest <code>model_unavailable</code> status inspection, and sign-out cache clearing. <strong>Remaining for Week 5 Midterm (<code>ARP-17C</code>):</strong> date-range history filters (<code>date_from</code>/<code>date_to</code>), <code>GET /observations/{id}/revisions</code> + inline React correction drawer, a workload-only study-hours chart, synthetic demo seed script, and 3–5 student walkthroughs (<code>ARP-11</code>).</p>
+
+<h1>7. Project Plan (Weeks 5–10), Effort Estimates &amp; Week 5 Sprint Plan</h1>
+<div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 330" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="920" height="330" fill="#ffffff" rx="8"/>
+  <text x="20" y="28" font-size="15" font-weight="700" fill="#111827">Figure 4. Ten-Week Capstone Schedule, Dependencies &amp; Milestones (450 Team Hours · 150 h / Student)</text>
+
+  <!-- Column headers W1..W10 -->
+  <rect x="20" y="45" width="880" height="26" fill="#f1f5f9"/>
+  <text x="30" y="62" font-size="10.5" font-weight="700" fill="#1e293b">Workstream / Milestone</text>
+  <text x="315" y="62" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">W1</text>
+  <text x="375" y="62" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">W2</text>
+  <text x="435" y="62" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">W3</text>
+  <text x="495" y="62" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">W4</text>
+  <text x="555" y="62" text-anchor="middle" font-size="10" font-weight="700" fill="#1a4b8c">W5 MTR</text>
+  <text x="615" y="62" text-anchor="middle" font-size="10" font-weight="700" fill="#1a4b8c">W6 PA3</text>
+  <text x="675" y="62" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">W7</text>
+  <text x="735" y="62" text-anchor="middle" font-size="10" font-weight="700" fill="#1a4b8c">W8 PA4</text>
+  <text x="795" y="62" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">W9</text>
+  <text x="855" y="62" text-anchor="middle" font-size="10" font-weight="700" fill="#065f46">W10 ETR</text>
+
+  <!-- Grid lines -->
+  <g stroke="#e2e8f0" stroke-width="1">
+    <line x1="285" y1="45" x2="285" y2="295"/>
+    <line x1="345" y1="45" x2="345" y2="295"/>
+    <line x1="405" y1="45" x2="405" y2="295"/>
+    <line x1="465" y1="45" x2="465" y2="295"/>
+    <line x1="525" y1="45" x2="525" y2="295"/>
+    <line x1="585" y1="45" x2="585" y2="295"/>
+    <line x1="645" y1="45" x2="645" y2="295"/>
+    <line x1="705" y1="45" x2="705" y2="295"/>
+    <line x1="765" y1="45" x2="765" y2="295"/>
+    <line x1="825" y1="45" x2="825" y2="295"/>
+    <line x1="885" y1="45" x2="885" y2="295"/>
+  </g>
+
+  <!-- Bars -->
+  <text x="30" y="94" font-size="10.5" fill="#1f2937">PA1 Charter, Literature &amp; Baseline (50 h)</text>
+  <rect x="288" y="80" width="114" height="20" rx="4" fill="#64748b"/>
+  <text x="345" y="94" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="600">Done</text>
+
+  <text x="30" y="124" font-size="10.5" fill="#1f2937">PA2 SRS, Risks, ADRs, PoC &amp; Slice (92 h)</text>
+  <rect x="408" y="110" width="114" height="20" rx="4" fill="#065f46"/>
+  <text x="465" y="124" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="600">Done (17/17)</text>
+
+  <text x="30" y="154" font-size="10.5" fill="#1f2937">Wk 5 MTR Core Scenario + ARP-11 (54 h)</text>
+  <rect x="528" y="140" width="54" height="20" rx="4" fill="#1a4b8c"/>
+  <text x="555" y="154" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="600">Sprint 5</text>
+
+  <text x="30" y="184" font-size="10.5" fill="#1f2937">O2 Gate (ARP-16) &amp; Audit (ARP-18)</text>
+  <rect x="528" y="170" width="114" height="20" rx="4" fill="#d97706"/>
+  <text x="585" y="184" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="600">O2 Gate / R-01</text>
+
+  <text x="30" y="214" font-size="10.5" fill="#1f2937">PA3 CI Pipeline, Alembic &amp; PRs (56 h)</text>
+  <rect x="588" y="200" width="54" height="20" rx="4" fill="#2563eb"/>
+  <text x="615" y="214" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="600">PA3</text>
+
+  <text x="30" y="244" font-size="10.5" fill="#1f2937">MVP Data-Req, Cond. ML &amp; PA4 (110 h)</text>
+  <rect x="648" y="230" width="114" height="20" rx="4" fill="#3b82f6"/>
+  <text x="705" y="244" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="600">CAP-06..10</text>
+
+  <text x="30" y="274" font-size="10.5" fill="#1f2937">Deploy, Cross-Review &amp; ETR (88 h)</text>
+  <rect x="768" y="260" width="114" height="20" rx="4" fill="#0f766e"/>
+  <text x="825" y="274" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="600">CAP-11..12</text>
+
+  <!-- Legend -->
+  <text x="30" y="314" font-size="9.5" fill="#475569">Note: If O2 Gate (Week 5 Day 3) finds no permitted longitudinal dataset, R-01 Contingency reallocates 34 h from CAP-08 into ARP-18 negative-audit &amp; PA4 testing.</text>
+</svg><div class="fig-cap">Course Schedule Aligning PA2, Week 5 MTR, Week 6 PA3, Week 7–8 PA4, and Week 9–10 ETR (450 Team Hours).</div></div>
+
+<table>
+  <thead><tr><th style="width:18%">Phase (Weeks)</th><th style="width:10%">Team h</th><th style="width:10%">Aruzhan</th><th style="width:10%">Vitaliy</th><th style="width:10%">Saniya</th><th style="width:42%">Milestones, Expected Evidence &amp; Now vs. Deferred</th></tr></thead>
+  <tbody>
+    <tr><td>PA1 (Wk 1–2)</td><td>50 h</td><td>17 h</td><td>17 h</td><td>16 h</td><td>Completed: Charter, 5-source matrix, baseline, stack, defense.</td></tr>
+    <tr><td>PA2 (Wk 3–4)</td><td>92 h</td><td>28 h</td><td>36 h</td><td>28 h</td><td><strong>Current:</strong> SRS, RTM, quantitative risks, ADR-005/006, OpenAPI, PoC (17/17), thin slice.</td></tr>
+    <tr><td><strong>MTR (Wk 5)</strong></td><td><strong>54 h</strong></td><td>18 h</td><td>18 h</td><td>18 h</td><td><strong>Core scenario demo</strong> (<code>ARP-17C</code>), <code>O2</code> gate (<code>ARP-16</code>), walkthroughs (<code>ARP-11</code>).</td></tr>
+    <tr><td>PA3 (Wk 6)</td><td>56 h</td><td>18 h</td><td>20 h</td><td>18 h</td><td>Priority features, Alembic, GitHub Actions CI, PR reviews, <code>ARP-18</code> audit, tagged release.</td></tr>
+    <tr><td>MVP &amp; PA4 (Wk 7–8)</td><td>110 h</td><td>38 h</td><td>36 h</td><td>36 h</td><td><code>/data-requests</code>, conditional ML/SHAP (or R-01), full <code>REQ-V01</code>–<code>V12</code>, OWASP, latency test.</td></tr>
+    <tr><td>Deploy &amp; ETR (Wk 9–10)</td><td>88 h</td><td>31 h</td><td>23 h</td><td>34 h</td><td>Clean-environment deploy check, cross-review (<code>ARP-13</code>), ETR package &amp; defense.</td></tr>
+    <tr><td><strong>Total</strong></td><td><strong>450 h</strong></td><td><strong>150 h</strong></td><td><strong>150 h</strong></td><td><strong>150 h</strong></td><td><strong>0 KZT direct budget</strong> (open-source tools, local/Docker + CPU ML). LMS/adviser/clinical deferred post-course.</td></tr>
+  </tbody>
+</table>
+
+<h2>7.1 Detailed Week 5 Sprint Plan (Midterm Working Core Scenario · 54 h)</h2>
+<table>
+  <thead><tr><th style="width:8%">Task</th><th style="width:36%">Sprint 5 Deliverable</th><th style="width:12%">Owner</th><th style="width:7%">Est.</th><th style="width:37%">Acceptance Criteria (Definition of Done)</th></tr></thead>
+  <tbody>
+    <tr><td>S5-01</td><td>Add <code>date_from</code>/<code>date_to</code> filters &amp; <code>GET /observations/{id}/revisions</code> + OpenAPI update</td><td>Vitaliy</td><td>6 h</td><td>RLS-safe date filtering &amp; revision list; updated <code>docs/openapi.yaml</code>.</td></tr>
+    <tr><td>S5-02</td><td>Expand <code>pytest</code> suite (≥22 tests incl. rollback fault check) + <code>seed_demo.py</code></td><td>Vitaliy</td><td>7 h</td><td>≥22 passing tests under <code>arp_app</code>; clean 2-user synthetic demo seeder.</td></tr>
+    <tr><td>S5-03</td><td>Verify clean Docker + native startup &amp; rehearse MTR backend demo</td><td>Vitaliy</td><td>5 h</td><td>Clean start &lt;3 min; <code>/health</code> confirms <code>arp_app</code> + <code>rls_enforced: true</code>.</td></tr>
+    <tr><td>S5-04</td><td>React revision drawer, date filter controls &amp; workload-only hours chart</td><td>Saniya</td><td>10 h</td><td>Revisions preserve v1; chart clearly labelled <em>Workload, not burnout</em>; usable at 360px.</td></tr>
+    <tr><td>S5-05</td><td>Run 3–5 voluntary walkthroughs (<code>ARP-11</code>) on pinned Wk 5 build</td><td>Saniya</td><td>8 h</td><td>Dated anonymised evidence with exact denominators (<code>missing≠0</code>, <code>unavailable≠low risk</code>).</td></tr>
+    <tr><td>S5-06</td><td>Execute <code>O2</code> Data/Instrument Gate (<code>ARP-16</code>) with supervisor</td><td>Aruzhan</td><td>10 h</td><td>Signed-off decision record: confirmed BAT-S/dataset OR formal activation of R-01 contingency.</td></tr>
+    <tr><td>S5-07</td><td>Sync YouTrack board, plan-vs-actual hours/risks &amp; MTR progress report</td><td>Aruzhan</td><td>8 h</td><td>Updated board &amp; MTR review deck ready for individual oral defense.</td></tr>
+  </tbody>
+</table>
+
+<h1>8. Repository Evidence, Contributions, AI Use &amp; References</h1>
+<ul>
+  <li><strong>Fork Repository (PA2 Branch):</strong> <code>https://github.com/checkybox/academic-risk-platform</code> (branch <code>feat/pa2-design-poc-slice</code>; base commit <code>0e96922</code> / <code>prob-period-1</code>).</li>
+  <li><strong>Task Board:</strong> <code>https://academic-risk-platform.youtrack.cloud/issues/ARP</code> (open <code>ARP-11</code>, <code>ARP-13</code>, <code>ARP-16</code>–<code>18</code> + <code>CAP-01</code>–<code>12</code>).</li>
+  <li><strong>Key New Files:</strong> <code>src/backend/</code> (FastAPI + <code>001_schema_and_rls.sql</code> + scripts), <code>src/frontend/</code> (React thin slice), <code>tests/test_poc_rls_and_workflow.py</code>, <code>docker-compose.yml</code>, <code>docs/openapi.yaml</code>, <code>docs/adr/005-*</code>, <code>docs/adr/006-*</code>, <code>docs/pa2/*</code>, <code>diagrams/pa2/*</code>, <code>docs/ai-log.md</code>.</li>
+</ul>
+
+<h2>8.1 Individual Contribution Statements</h2>
+<table>
+  <thead><tr><th style="width:20%">Member</th><th style="width:12%">Wk 3–4 h</th><th style="width:68%">Verified PA2 Contributions &amp; Oral Defense Ownership</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Vitaliy Golubenko</strong></td><td>36 h</td><td>Led architecture views, <code>ADR-005</code>, <code>ADR-006</code>, PostgreSQL schema/RLS/triggers (<code>001_schema_and_rls.sql</code>), FastAPI 11-route backend, OpenAPI 3.1.0 export, 17-test <code>pytest</code> PoC suite, Docker + native setup, and backend/security risk quantification (<code>R-03</code>, <code>R-04</code>, <code>R-08</code>, <code>R-10</code>).</td></tr>
+    <tr><td><strong>Aruzhan Kartam</strong></td><td>28 h</td><td>Led PA1 continuity check, quantitative risk methodology &amp; <code>R-01</code>/<code>R-02</code>/<code>R-06</code> contingency, conditional ML/SHAP evaluation protocol, ISO 29148/42010 &amp; KZ legal applicability framing, YouTrack/effort plan (Weeks 5–10 &amp; Sprint 5), and PA2 report consolidation.</td></tr>
+    <tr><td><strong>Saniya Yerzhan</strong></td><td>28 h</td><td>Led SRS functional/UX acceptance criteria (<code>FR-001</code>–<code>003</code>, <code>NFR-004</code>), BVA/traceability alignment, thin React vertical slice UI (<code>src/frontend/</code>, 360px/keyboard accessibility, missing-vs-zero copy), <code>R-07</code> UX mitigation, and walkthrough preparation (<code>ARP-11</code>).</td></tr>
+  </tbody>
+</table>
+
+<h2>8.2 AI Use Statement</h2>
+<p>Per syllabus academic integrity rules, AI assistance is disclosed in full and key prompts are retained in <code>docs/ai-log.md</code>. <strong>Tool:</strong> Google Antigravity (Gemini). <strong>Purpose &amp; Affected Parts:</strong> Structuring PA2 deliverables against course rubrics and syllabus readings; scaffolding FastAPI/PostgreSQL RLS PoC code, <code>pytest</code> suite, React thin slice, SVG diagrams, markdown specifications, report HTML/PDF, and presentation slides. <strong>Team Verification:</strong> The team executed all PoC scripts and 17 tests live against PostgreSQL 19.0, built the React frontend with Vite, inspected generated OpenAPI 3.1.0 schemas, verified all calculations and citations, and owns every engineering decision for independent oral defense.</p>
+
+<h2>8.3 Assigned Readings &amp; References (Course Syllabus Editions)</h2>
+<ol style="font-size: 9pt;">
+  <li><strong>[B1]</strong> Richards, M., &amp; Ford, N. (2020). <em>Fundamentals of Software Architecture: An Engineering Approach</em> (1st ed.; Ch. 8, 18–21). O'Reilly Media. ISBN 978-1-4920-4345-4.</li>
+  <li><strong>[B2]</strong> Brewer, J. L., &amp; Dittman, K. C. (2022). <em>Methods of IT Project Management</em> (4th ed.; Ch. 5, 6, 8, 9). Purdue University Press.</li>
+  <li><strong>[B3]</strong> Jorgensen, P. C., &amp; DeVries, B. (2021). <em>Software Testing: A Craftsman's Approach</em> (5th ed.; Ch. 5–6). CRC Press.</li>
+  <li><strong>[W1]</strong> Schwaber, K., &amp; Sutherland, J. (2020). <em>The Scrum Guide</em>. https://scrumguides.org/scrum-guide.html</li>
+  <li><strong>[S1]</strong> ISO/IEC/IEEE 29148:2018. <em>Systems and software engineering — Life cycle processes — Requirements engineering</em>. https://www.iso.org/standard/72089.html</li>
+  <li><strong>[S2]</strong> ISO/IEC/IEEE 42010:2022. <em>Software, systems and enterprise — Architecture description</em>. https://www.iso.org/standard/74393.html</li>
+  <li>Law of the Republic of Kazakhstan No. 94-V of 21 May 2013, <em>On Personal Data and Their Protection</em>; Law No. 418-V, <em>On Informatization</em>.</li>
+  <li>Kapoor, S., &amp; Narayanan, A. (2023). Leakage and the reproducibility crisis in machine-learning-based science. <em>Patterns</em>, 4(9), 100804.</li>
+  <li>PostgreSQL Documentation (Row Security Policies &amp; Role Attributes); FastAPI &amp; OpenAPI 3.1.0 Specification; Argon2id OWASP Password Storage Cheat Sheet.</li>
+</ol>
+</body></html>

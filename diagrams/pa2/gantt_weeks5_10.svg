@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 330" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="920" height="330" fill="#ffffff" rx="8"/>
+  <text x="20" y="28" font-size="15" font-weight="700" fill="#111827">Figure 4. Ten-Week Capstone Schedule, Dependencies &amp; Milestones (450 Team Hours · 150 h / Student)</text>
+
+  <!-- Column headers W1..W10 -->
+  <rect x="20" y="45" width="880" height="26" fill="#f1f5f9"/>
+  <text x="30" y="62" font-size="10.5" font-weight="700" fill="#1e293b">Workstream / Milestone</text>
+  <text x="315" y="62" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">W1</text>
+  <text x="375" y="62" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">W2</text>
+  <text x="435" y="62" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">W3</text>
+  <text x="495" y="62" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">W4</text>
+  <text x="555" y="62" text-anchor="middle" font-size="10" font-weight="700" fill="#1a4b8c">W5 MTR</text>
+  <text x="615" y="62" text-anchor="middle" font-size="10" font-weight="700" fill="#1a4b8c">W6 PA3</text>
+  <text x="675" y="62" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">W7</text>
+  <text x="735" y="62" text-anchor="middle" font-size="10" font-weight="700" fill="#1a4b8c">W8 PA4</text>
+  <text x="795" y="62" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">W9</text>
+  <text x="855" y="62" text-anchor="middle" font-size="10" font-weight="700" fill="#065f46">W10 ETR</text>
+
+  <!-- Grid lines -->
+  <g stroke="#e2e8f0" stroke-width="1">
+    <line x1="285" y1="45" x2="285" y2="295"/>
+    <line x1="345" y1="45" x2="345" y2="295"/>
+    <line x1="405" y1="45" x2="405" y2="295"/>
+    <line x1="465" y1="45" x2="465" y2="295"/>
+    <line x1="525" y1="45" x2="525" y2="295"/>
+    <line x1="585" y1="45" x2="585" y2="295"/>
+    <line x1="645" y1="45" x2="645" y2="295"/>
+    <line x1="705" y1="45" x2="705" y2="295"/>
+    <line x1="765" y1="45" x2="765" y2="295"/>
+    <line x1="825" y1="45" x2="825" y2="295"/>
+    <line x1="885" y1="45" x2="885" y2="295"/>
+  </g>
+
+  <!-- Bars -->
+  <text x="30" y="94" font-size="10.5" fill="#1f2937">PA1 Charter, Literature &amp; Baseline (50 h)</text>
+  <rect x="288" y="80" width="114" height="20" rx="4" fill="#64748b"/>
+  <text x="345" y="94" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="600">Done</text>
+
+  <text x="30" y="124" font-size="10.5" fill="#1f2937">PA2 SRS, Risks, ADRs, PoC &amp; Slice (92 h)</text>
+  <rect x="408" y="110" width="114" height="20" rx="4" fill="#065f46"/>
+  <text x="465" y="124" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="600">Done (17/17)</text>
+
+  <text x="30" y="154" font-size="10.5" fill="#1f2937">Wk 5 MTR Core Scenario + ARP-11 (54 h)</text>
+  <rect x="528" y="140" width="54" height="20" rx="4" fill="#1a4b8c"/>
+  <text x="555" y="154" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="600">Sprint 5</text>
+
+  <text x="30" y="184" font-size="10.5" fill="#1f2937">O2 Gate (ARP-16) &amp; Audit (ARP-18)</text>
+  <rect x="528" y="170" width="114" height="20" rx="4" fill="#d97706"/>
+  <text x="585" y="184" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="600">O2 Gate / R-01</text>
+
+  <text x="30" y="214" font-size="10.5" fill="#1f2937">PA3 CI Pipeline, Alembic &amp; PRs (56 h)</text>
+  <rect x="588" y="200" width="54" height="20" rx="4" fill="#2563eb"/>
+  <text x="615" y="214" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="600">PA3</text>
+
+  <text x="30" y="244" font-size="10.5" fill="#1f2937">MVP Data-Req, Cond. ML &amp; PA4 (110 h)</text>
+  <rect x="648" y="230" width="114" height="20" rx="4" fill="#3b82f6"/>
+  <text x="705" y="244" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="600">CAP-06..10</text>
+
+  <text x="30" y="274" font-size="10.5" fill="#1f2937">Deploy, Cross-Review &amp; ETR (88 h)</text>
+  <rect x="768" y="260" width="114" height="20" rx="4" fill="#0f766e"/>
+  <text x="825" y="274" text-anchor="middle" font-size="9.5" fill="#fff" font-weight="600">CAP-11..12</text>
+
+  <!-- Legend -->
+  <text x="30" y="314" font-size="9.5" fill="#475569">Note: If O2 Gate (Week 5 Day 3) finds no permitted longitudinal dataset, R-01 Contingency reallocates 34 h from CAP-08 into ARP-18 negative-audit &amp; PA4 testing.</text>
+</svg>
