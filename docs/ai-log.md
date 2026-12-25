@@ -24,7 +24,7 @@ In accordance with the Capstone Project syllabus (*Section 6: Academic Integrity
 | **Tool** | Google Antigravity (Gemini) |
 | **Purpose** | Structuring PA2 deliverables against Assignment 2 requirements and syllabus readings (`B1`–`B3`, `S1`–`S2`, `W1`); scaffolding the FastAPI + PostgreSQL RLS PoC (`src/backend/`), automated `pytest` suite (`tests/`), minimal React thin vertical slice (`src/frontend/`), architecture SVG diagrams (`diagrams/pa2/`), PA2 markdown documents (`docs/pa2/`, `docs/adr/005-*`, `docs/adr/006-*`), PDF report, and presentation slides. |
 | **Affected Parts** | `src/backend/`, `src/frontend/`, `tests/test_poc_rls_and_workflow.py`, `docker-compose.yml`, `docs/openapi.yaml`, `docs/adr/005-*`, `docs/adr/006-*`, `docs/pa2/*`, `diagrams/pa2/*`, `reports/pa2/*`. |
-| **Team Verification** | Executed the PoC live against local PostgreSQL 19.0 (`init_db.py`, `17/17 pytest` passed, `ruff check` 0 errors), built `src/frontend/` with Vite (`npm run build`, 0 vulnerabilities), exported live OpenAPI `3.1.0` directly from FastAPI, resolved DDL/annotation/header bugs, and verified all requirement/test/commit cross-references, ADRs, and risk calculations. |
+| **Team Verification** | Executed the PoC live against local PostgreSQL 19.0 (`init_db.py`, `18/18 pytest` passed, `ruff check` 0 errors), built `src/frontend/` with Vite (`npm run build`, 505 ms, 0 vulnerabilities), exported live OpenAPI `3.1.0` (13 routes) directly from FastAPI, resolved DDL/annotation/header bugs, and verified all requirement/test/commit cross-references, ADRs, and risk calculations. |
 
 ### Key Prompts Retained (PA2)
 1. *"Briefly tell me what we need to do in assignment 2. Do we already need a working prototype?"* — Summarized `Assignment 2.docx` deliverables, Week 3 checkpoint vs. Week 4 deliverables, and PoC vs. full MVP boundary.
@@ -35,5 +35,5 @@ In accordance with the Capstone Project syllabus (*Section 6: Academic Integrity
 
 ## 3. Academic Integrity Declaration
 
-- No experimental results, test passes, or literature citations were fabricated. All reported PoC test counts (`17 passed`) and build timings (`478 ms`) come from actual local execution logs reproduced on the submitted branch.
+- No experimental results, test passes, or literature citations were fabricated. All reported PoC test counts (`18 passed`) and build timings (`505 ms`) come from actual local execution logs reproduced on the submitted branch.
 - All engineering decisions, requirements, ADRs, risk calculations, and code are reviewed and owned by the team.

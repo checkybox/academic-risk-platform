@@ -350,7 +350,7 @@ table.l3 tbody tr:nth-child(even) { background: #ffffff; }
   <div class="hero-sub">Practical Assignment 2 · Project Plan, Requirements, Architecture &amp; Executable Proof of Concept</div>
   <div class="hero-meta">
     <strong>Team (SE-2423):</strong> Aruzhan Kartam · Vitaliy Golubenko · Saniya Yerzhan<br/>
-    <strong>Supervisor:</strong> Akbota Rakym &nbsp;·&nbsp; <strong>Branch:</strong> github.com/checkybox/academic-risk-platform (<code>feat/pa2-design-poc-slice</code>)
+    <strong>Supervisor:</strong> Akbota Rakym &nbsp;·&nbsp; <strong>Upstream:</strong> aruzhanimm/academic-risk-platform &nbsp;·&nbsp; <strong>PA2 Fork:</strong> checkybox/academic-risk-platform (<code>feat/pa2-design-poc-slice</code>)
   </div>
   <div class="hero-foot">Astana IT University · Capstone Project · December 2026</div>
 </section>
@@ -373,11 +373,11 @@ table.l3 tbody tr:nth-child(even) { background: #ffffff; }
     </div>
     <div class="card">
       <div class="icon-row"><div class="badge bg-amber"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div><h3>PostgreSQL RLS PoC</h3></div>
-      <p>Executable FastAPI + non-owner <code>arp_app</code> Forced RLS PoC verified with 17/17 passing pytest checks on PG 19.0.</p>
+      <p>Executable FastAPI + non-owner <code>arp_app</code> Forced RLS PoC verified with 18/18 passing pytest checks on PG 19.0.</p>
     </div>
     <div class="card">
       <div class="icon-row"><div class="badge bg-navy"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="18" rx="2"/><line x1="2" y1="9" x2="22" y2="9"/><circle cx="6" cy="6" r="1" fill="#fff"/><circle cx="10" cy="6" r="1" fill="#fff"/></svg></div><h3>Thin React Slice</h3></div>
-      <p>Live Register/Login → Notice → Validated Workload Input → Paginated History → honest <code>model_unavailable</code> status.</p>
+      <p>Prototype-matched 4-view UI: Overview + chart, Input, honest <code>model_unavailable</code> &amp; pending My Data requests.</p>
     </div>
     <div class="card">
       <div class="icon-row"><div class="badge bg-teal"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><h3>Sprint 5 &amp; Roadmap</h3></div>
@@ -522,13 +522,13 @@ table.l3 tbody tr:nth-child(even) { background: #ffffff; }
     <div class="flow-card">
       <div class="badge bg-slate"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
       <h3>FastAPI Monolith</h3>
-      <p>11 live typed routes exported to <code>OpenAPI 3.1.0</code>.<br/><br/>StrictModel rejects forged owner fields; enforces <code>no-store</code>.</p>
+      <p>13 live typed routes exported to <code>OpenAPI 3.1.0</code>.<br/><br/>StrictModel rejects forged owner fields; enforces <code>no-store</code>.</p>
     </div>
     <div class="flow-arrow"><span>&rarr;</span><span class="ret">&larr;</span></div>
     <div class="flow-card card-mint">
       <div class="badge bg-amber"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
       <h3>PostgreSQL RLS</h3>
-      <p>Role <code>arp_app</code> (<code>NOBYPASSRLS</code>).<br/><br/>Forced RLS on 6 tables, append-only triggers &amp; score <code>CHECK</code>.</p>
+      <p>Role <code>arp_app</code> (<code>NOBYPASSRLS</code>).<br/><br/>Forced RLS on 7 tables, append-only triggers &amp; score <code>CHECK</code>.</p>
     </div>
     <div class="flow-arrow"><span style="color:#94a3b8;">&larr;</span></div>
     <div class="flow-card" style="background:#f8fafc; border:2px dashed #cbd5e1;">
@@ -657,8 +657,8 @@ table.l3 tbody tr:nth-child(even) { background: #ffffff; }
         test_poc_rls_fail_closed_cross_user...       PASSED<br/>
         test_poc_pool_transaction_local_context...   PASSED<br/>
         test_poc_immutability_trigger_and_score...   PASSED<br/>
-        test_req_v01..v04_v06_v09_v12 (+9 BVA)       PASSED<br/>
-        <span style="color:#4ade80; font-weight:700;">====== 17 passed in 5.85s · ruff: 0 errors ======</span>
+        test_req_v01..v04_v06_v07_v09_v12 (+9 BVA)   PASSED<br/>
+        <span style="color:#4ade80; font-weight:700;">====== 18 passed in 6.57s · ruff: 0 errors ======</span>
       </div>
       <div class="code-box" style="margin-top:16px;">
         <div class="code-label">REAL ENGINEERING FINDINGS RESOLVED</div>
@@ -684,15 +684,15 @@ table.l3 tbody tr:nth-child(even) { background: #ffffff; }
         <li style="font-size:15.5px;margin-bottom:7px;">Synthetic register, login (<code>HttpOnly</code> cookie) &amp; sign-out clearing client state.</li>
         <li style="font-size:15.5px;margin-bottom:7px;">Reopenable purpose &amp; non-diagnostic notice (<code>v2026-12-v1</code>) recorded per save.</li>
         <li style="font-size:15.5px;margin-bottom:7px;">Validated entry keeping <em>Not provided</em> (<code>null</code>) distinct from <code>0</code> + <code>Idempotency-Key</code>.</li>
-        <li style="font-size:15.5px;margin-bottom:7px;">Paginated personal history &amp; honest <code>model_unavailable</code> panel (score: None).</li>
-        <li style="font-size:15.5px;margin-bottom:0;">Vite build passes in <strong>478 ms</strong> (0 vulnerabilities); 360 px &amp; keyboard focus implemented.</li>
+        <li style="font-size:15.5px;margin-bottom:7px;">4-view botanical UI: Overview + study-hours chart, Input, <code>model_unavailable</code> &amp; pending My Data.</li>
+        <li style="font-size:15.5px;margin-bottom:0;">Vite build passes in <strong>505 ms</strong> (0 vulnerabilities); 360 px &amp; keyboard focus implemented.</li>
       </ul>
     </div>
     <div class="card" style="padding:20px 24px;">
       <div class="icon-row" style="margin-bottom:10px;"><div class="badge bg-slate" style="width:42px;height:42px;min-width:42px;"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><h3>Remaining for Week 5 Midterm (ARP-17C)</h3></div>
       <ul class="clean" style="margin:0;">
         <li style="font-size:15.5px;margin-bottom:7px;">Backend: <code>date_from</code>/<code>date_to</code> filters, <code>GET /observations/{id}/revisions</code> &amp; <code>seed_demo.py</code>.</li>
-        <li style="font-size:15.5px;margin-bottom:7px;">Tests: expand from 17 to <strong>&ge; 22 pytest checks</strong> (filters, revisions, rollback fault).</li>
+        <li style="font-size:15.5px;margin-bottom:7px;">Tests: expand from 18 to <strong>&ge; 22 pytest checks</strong> (filters, revisions, rollback fault).</li>
         <li style="font-size:15.5px;margin-bottom:7px;">Frontend: inline correction drawer (creates revision v2) &amp; date filter bar.</li>
         <li style="font-size:15.5px;margin-bottom:7px;">Frontend: workload-only study-hours chart (<em>"Workload, not burnout"</em>).</li>
         <li style="font-size:15.5px;margin-bottom:0;">UX: run 3–5 voluntary student walkthroughs on the pinned Week 5 build (<code>ARP-11</code>).</li>
@@ -700,9 +700,9 @@ table.l3 tbody tr:nth-child(even) { background: #ffffff; }
     </div>
   </div>
   <div class="code-box" style="margin-top:18px; padding:14px 20px; font-size:14px;">
-    <div class="code-label">REPRODUCE LIVE DEMO IN 2 TERMINALS</div>
-    Terminal 1: cd src/backend &amp;&amp; uv run python scripts/init_db.py &amp;&amp; uv run uvicorn app.main:app --reload --port 8000<br/>
-    Terminal 2: cd src/frontend &amp;&amp; npm install &amp;&amp; npm run dev   # Opens http://localhost:5173 proxied to :8000
+    <div class="code-label">REPRODUCE LIVE DEMO (DOCKER COMPOSE OR NATIVE)</div>
+    Docker (1 command): docker compose up --build   # UI :5173 · API :8000 · Postgres :5432<br/>
+    Tests in Docker:    docker compose exec backend pytest -v /tests/test_poc_rls_and_workflow.py
   </div>
   <div class="footer"><span>SE-2423 · Academic Risk Platform · PA2 Design Review</span><span>12</span></div>
 </section>
@@ -765,8 +765,8 @@ table.l3 tbody tr:nth-child(even) { background: #ffffff; }
       <div class="icon-row"><div class="badge bg-teal">VG</div><h3>Vitaliy Golubenko<br/><span style="font-size:13.5px;font-weight:500;color:#475569;">36 h · Arch / Backend / QA</span></h3></div>
       <ul class="clean">
         <li>Architecture views, <code>ADR-005</code> &amp; <code>ADR-006</code>.</li>
-        <li>PostgreSQL Forced RLS schema, triggers &amp; 11-route FastAPI backend.</li>
-        <li>17-test <code>pytest</code> PoC suite, OpenAPI 3.1.0, Docker/native scripts &amp; <code>api.js</code> fix.</li>
+        <li>PostgreSQL Forced RLS schema, triggers &amp; 13-route FastAPI backend.</li>
+        <li>18-test <code>pytest</code> PoC suite, OpenAPI 3.1.0, Docker/native scripts &amp; <code>api.js</code> fix.</li>
         <li>Technical risk quantification (<code>R-03</code>, <code>R-04</code>, <code>R-08</code>, <code>R-10</code>).</li>
       </ul>
     </div>
@@ -790,7 +790,7 @@ table.l3 tbody tr:nth-child(even) { background: #ffffff; }
     </div>
   </div>
   <div class="takeaway" style="margin-top:20px;">
-    <strong>AI Use Statement (logged in <code>docs/ai-log.md</code>):</strong> Google Antigravity (Gemini) assisted with document structuring, PoC/slice scaffolding, diagrams, report &amp; slides. All 17 PostgreSQL RLS tests, Vite build, OpenAPI export, bug fixes, and calculations were executed and verified locally by the team.
+    <strong>AI Use Statement (logged in <code>docs/ai-log.md</code>):</strong> Google Antigravity (Gemini) assisted with document structuring, PoC/slice scaffolding, diagrams, report &amp; slides. All 18 PostgreSQL RLS tests, Vite build, OpenAPI export, bug fixes, and calculations were executed and verified locally by the team.
   </div>
   <div class="footer"><span>SE-2423 · Academic Risk Platform · PA2 Design Review</span><span>15</span></div>
 </section>
@@ -801,7 +801,7 @@ table.l3 tbody tr:nth-child(even) { background: #ffffff; }
   <h1>Thank you! Questions?</h1>
   <div class="hero-sub">Next milestone: Week 5 Midterm — core workload workflow, follow-up walkthroughs &amp; O2 data gate.</div>
   <div class="hero-meta">
-    <strong>Fork (PA2):</strong> github.com/checkybox/academic-risk-platform (<code>feat/pa2-design-poc-slice</code>)<br/>
+    <strong>Upstream:</strong> github.com/aruzhanimm/academic-risk-platform &nbsp;·&nbsp; <strong>PA2 Fork:</strong> github.com/checkybox/academic-risk-platform (<code>feat/pa2-design-poc-slice</code>)<br/>
     <strong>YouTrack:</strong> academic-risk-platform.youtrack.cloud/issues/ARP
   </div>
   <div class="hero-foot">Astana IT University · Software Engineering · SE-2423</div>

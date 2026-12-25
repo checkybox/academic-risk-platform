@@ -63,9 +63,9 @@ The [task register](docs/10_project_management/task_register.md) links delivered
 
 Building on the prior-work baseline pinned at commit `0e96922` (`prob-period-1`), the PA2 branch introduces runnable software and automated verification under `src/` and `tests/`:
 
-- **Backend & PostgreSQL Forced RLS PoC (`src/backend/`):** FastAPI modular monolith (11 routes, exported to [docs/openapi.yaml](docs/openapi.yaml)), Argon2id + `HttpOnly` cookie sessions ([ADR-005](docs/adr/005-authentication-session-management.md)), least-privilege non-owner role `arp_app` (`NOBYPASSRLS`) with Forced Row-Level Security, transaction-local `set_config()`, append-only revision/snapshot immutability triggers, `Idempotency-Key` deduplication (`201`/`200`/`409`), and DB-enforced `model_unavailable` score checks ([ADR-006](docs/adr/006-rls-ownership-and-immutable-provenance.md)).
-- **Automated Verification (`tests/`):** 17 passing `pytest` tests against live PostgreSQL covering role privileges, fail-closed raw SQL, single-connection pool hygiene, immutability, BVA/equivalence validation, pagination, access matrix, and logout revocation.
-- **Thin End-to-End React Slice (`src/frontend/`):** React 18 + Vite UI wired live to FastAPI + PostgreSQL for synthetic register/login, reopenable notice (`v2026-12-v1`), validated workload entry (`null` distinct from `0`), paginated personal history, honest `model_unavailable` status, and sign-out state clearing.
+- **Backend & PostgreSQL Forced RLS PoC (`src/backend/`):** FastAPI modular monolith (13 routes, exported to [docs/openapi.yaml](docs/openapi.yaml)), Argon2id + `HttpOnly` cookie sessions ([ADR-005](docs/adr/005-authentication-session-management.md)), least-privilege non-owner role `arp_app` (`NOBYPASSRLS`) with Forced Row-Level Security across 7 student-owned tables, transaction-local `set_config()`, append-only revision/snapshot immutability triggers, `Idempotency-Key` deduplication (`201`/`200`/`409`), DB-enforced `model_unavailable` score checks ([ADR-006](docs/adr/006-rls-ownership-and-immutable-provenance.md)), and pending `data_requests` tracking.
+- **Automated Verification (`tests/`):** 18 passing `pytest` tests against live PostgreSQL covering role privileges, fail-closed raw SQL, single-connection pool hygiene, immutability, BVA/equivalence validation, pagination, access matrix, pending data-request RLS isolation, and logout revocation.
+- **Thin End-to-End React Slice (`src/frontend/`):** React 18 + Vite 4-view UI matching the botanical prototype design, wired live to FastAPI + PostgreSQL (Overview + study-hours chart, Add observation, `model_unavailable` Estimate view, and pending My Data requests).
 - **PA2 Specifications & Reports:** [docs/pa2/README.md](docs/pa2/README.md), [diagrams/pa2/](diagrams/pa2/), [docs/ai-log.md](docs/ai-log.md), and [reports/pa2/](reports/pa2/).
 
 ### Run the PA2 PoC & Thin Slice
@@ -74,7 +74,7 @@ Building on the prior-work baseline pinned at commit `0e96922` (`prob-period-1`)
 
 ```sh
 docker compose up --build
-# Run the 17 PostgreSQL RLS PoC & acceptance tests in a second terminal:
+# Run the 18 PostgreSQL RLS PoC & acceptance tests in a second terminal:
 docker compose exec backend pytest -v /tests/test_poc_rls_and_workflow.py
 ```
 

@@ -17,17 +17,17 @@
   <!-- FastAPI Monolith -->
   <rect x="255" y="14" width="250" height="138" rx="6" fill="#e8f0f7" stroke="#5b7ea6" stroke-width="1.3"/>
   <text x="380" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#000">FastAPI Modular Monolith</text>
-  <text x="380" y="57" text-anchor="middle" font-size="10.5" fill="#1f2937">Python 3.12 · OpenAPI 3.1.0 (11 routes)</text>
+  <text x="380" y="57" text-anchor="middle" font-size="10.5" fill="#1f2937">Python 3.12 · OpenAPI 3.1.0 (13 routes)</text>
   <text x="380" y="77" text-anchor="middle" font-size="11" fill="#111827">Auth &amp; Sessions (Argon2id · ADR-005)</text>
-  <text x="380" y="95" text-anchor="middle" font-size="11" fill="#111827">Notice &amp; StrictModel Validation</text>
-  <text x="380" y="113" text-anchor="middle" font-size="11" fill="#111827">Observations, Revisions &amp; Idempotency</text>
-  <text x="380" y="131" text-anchor="middle" font-size="11" fill="#111827">Estimate Adapter (model_unavailable)</text>
+  <text x="380" y="95" text-anchor="middle" font-size="11" fill="#111827">Notice, Observations &amp; Idempotency</text>
+  <text x="380" y="113" text-anchor="middle" font-size="11" fill="#111827">Estimate Adapter (model_unavailable)</text>
+  <text x="380" y="131" text-anchor="middle" font-size="11" fill="#111827">Data Requests (pending export/deletion)</text>
 
   <!-- PostgreSQL -->
   <rect x="580" y="14" width="224" height="138" rx="6" fill="#e8f3e8" stroke="#5b8a67" stroke-width="1.3"/>
   <text x="692" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#000">PostgreSQL 16 / 19</text>
   <text x="692" y="57" text-anchor="middle" font-size="10.5" fill="#1f2937">Role: arp_app (NOBYPASSRLS)</text>
-  <text x="692" y="77" text-anchor="middle" font-size="10.5" fill="#111827">Forced RLS on 6 student tables</text>
+  <text x="692" y="77" text-anchor="middle" font-size="10.5" fill="#111827">Forced RLS on 7 student tables</text>
   <text x="692" y="95" text-anchor="middle" font-size="10.5" fill="#111827">Transaction-local set_config()</text>
   <text x="692" y="113" text-anchor="middle" font-size="10.5" fill="#111827">BEFORE UPDATE immutability</text>
   <text x="692" y="131" text-anchor="middle" font-size="10.5" fill="#111827">CHECK: score IS NULL uncomputed</text>

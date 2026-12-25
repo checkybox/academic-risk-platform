@@ -16,8 +16,8 @@
 | **Exported OpenAPI 3.1.0 Contract** | [../openapi.yaml](../openapi.yaml) · [../openapi.json](../openapi.json) | Auto-exported from FastAPI |
 | **Editable Architecture & Schedule SVG Diagrams** | [../../diagrams/pa2/](../../diagrams/pa2/) | 4 SVGs generated |
 | **Executable PoC & FastAPI Backend** | [../../src/backend/](../../src/backend/) + [../../docker-compose.yml](../../docker-compose.yml) | Live on PostgreSQL |
-| **Automated PoC & Acceptance Tests (`pytest`)** | [../../tests/test_poc_rls_and_workflow.py](../../tests/test_poc_rls_and_workflow.py) | 17 / 17 passing |
-| **Thin React End-to-End Slice** | [../../src/frontend/](../../src/frontend/) | Builds cleanly (`469ms`) |
+| **Automated PoC & Acceptance Tests (`pytest`)** | [../../tests/test_poc_rls_and_workflow.py](../../tests/test_poc_rls_and_workflow.py) | 18 / 18 passing |
+| **Thin React End-to-End Slice** | [../../src/frontend/](../../src/frontend/) | Builds cleanly (`505ms`) |
 | **AI Use Statement & Key Prompts** | [../ai-log.md](../ai-log.md) | Logged (PA1 + PA2) |
 | **Final Week 4 PDF Report (Moodle Upload)** | [../../reports/pa2/SE-2423_PA2_Project_Plan_Requirements_and_Design.pdf](../../reports/pa2/SE-2423_PA2_Project_Plan_Requirements_and_Design.pdf) | Compiled |
 | **Week 3 Standalone Checkpoint PDF** | [../../reports/pa2/SE-2423_PA2_Week3_Checkpoint_SRS_and_Risks.pdf](../../reports/pa2/SE-2423_PA2_Week3_Checkpoint_SRS_and_Risks.pdf) | Compiled |

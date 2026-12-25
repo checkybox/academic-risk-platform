@@ -115,7 +115,7 @@ th { font-weight: 700; }
   <div class="toc-title">Table of Contents</div>
   <div class="toc-row"><span class="label">1 Objective and Continuity</span><span class="dots"></span><span class="pg">3</span></div>
 <div class="toc-row"><span class="label">2 Software Requirements Specification and Product Backlog</span><span class="dots"></span><span class="pg">3</span></div>
-<div class="toc-row"><span class="label">3 Risk Register, Quantitative Assessment and Evaluation Protocol</span><span class="dots"></span><span class="pg">7</span></div>
+<div class="toc-row"><span class="label">3 Risk Register, Quantitative Assessment and Evaluation Protocol</span><span class="dots"></span><span class="pg">8</span></div>
 <div class="toc-row"><span class="label">4 Software Architecture and Design Decisions</span><span class="dots"></span><span class="pg">10</span></div>
 <div class="toc-row"><span class="label">5 Standards and National Requirements Applicability</span><span class="dots"></span><span class="pg">12</span></div>
 <div class="toc-row"><span class="label">6 Proof of Concept Results and Thin End-to-End Implementation</span><span class="dots"></span><span class="pg">12</span></div>
@@ -123,7 +123,8 @@ th { font-weight: 700; }
 <div class="toc-row"><span class="label">8 Repository Evidence, Contributions and AI Use Statement</span><span class="dots"></span><span class="pg">15</span></div>
 <div class="toc-row"><span class="label">9 References</span><span class="dots"></span><span class="pg">16</span></div>
   <div class="toc-links">
-    <p><a href="https://github.com/checkybox/academic-risk-platform/tree/feat/pa2-design-poc-slice">Working repository (fork, branch feat/pa2-design-poc-slice)</a></p>
+    <p><a href="https://github.com/aruzhanimm/academic-risk-platform">Team repository (upstream: aruzhanimm/academic-risk-platform)</a></p>
+    <p><a href="https://github.com/checkybox/academic-risk-platform/tree/feat/pa2-design-poc-slice">Working PA2 fork (checkybox/academic-risk-platform, branch feat/pa2-design-poc-slice)</a></p>
     <p><a href="https://github.com/aruzhanimm/academic-risk-platform/tree/0e9692246ec17ac3ab5a9667a8b6467bfbaa1618">Prior-work snapshot (24 October 2026, tag prob-period-1)</a></p>
     <p><a href="https://academic-risk-platform.youtrack.cloud/issues/ARP">YouTrack board (ARP)</a></p>
     <p><a href="https://github.com/checkybox/academic-risk-platform/blob/feat/pa2-design-poc-slice/docs/openapi.yaml">Exported OpenAPI 3.1.0 specification (docs/openapi.yaml)</a></p>
@@ -133,7 +134,7 @@ th { font-weight: 700; }
 <h1>1 Objective and Continuity</h1>
 <h2>1.1 Continuity from Practical Assignment 1 and prior-work boundary</h2>
 <p>Practical Assignment 2 (PA2) develops an implementation-ready design, quantitative risk register, executable Proof of Concept (PoC), initial thin end-to-end vertical slice, and detailed project schedule for our approved graduation project. In line with Assignment 2 instructions, the problem definition, objectives (O1 to O5), five-source literature and product comparison (S1 to S5), dual-track baseline, technology stack comparison (FastAPI, PostgreSQL, OpenAPI, React), MVP scope, and measurable success criteria (SC-01 to SC-10) established in Practical Assignment 1 (<i>SE-2423_PA1_Problem_Definition_and_Related_Work.pdf</i>, 19 December 2026) are used as inputs and are not reproduced here.</p>
-<p>To preserve a clear boundary between previously assessed material and new work completed during this course, our October 2026 preparation package remains pinned to commit <code>0e9692246ec17ac3ab5a9667a8b6467bfbaa1618</code> (tag <code>prob-period-1</code>). All artefacts documented in this report—including the updated requirements, quantitative risk register, ADR-005, ADR-006, exported OpenAPI 3.1.0 contract, PostgreSQL Row-Level Security PoC, 17 automated tests, and thin React vertical slice—are new course work committed on branch <code>feat/pa2-design-poc-slice</code> of our working fork (<code>https://github.com/checkybox/academic-risk-platform</code>).</p>
+<p>To preserve a clear boundary between previously assessed material and new work completed during this course, our October 2026 preparation package remains pinned to commit <code>0e9692246ec17ac3ab5a9667a8b6467bfbaa1618</code> (tag <code>prob-period-1</code>) in the upstream team repository (<code>https://github.com/aruzhanimm/academic-risk-platform</code>). All artefacts documented in this report—including the updated requirements, quantitative risk register, ADR-005, ADR-006, exported OpenAPI 3.1.0 contract, PostgreSQL Row-Level Security PoC, 18 automated tests, and thin React vertical slice—are new course work committed on branch <code>feat/pa2-design-poc-slice</code> of our working PA2 fork (<code>https://github.com/checkybox/academic-risk-platform</code>) prior to PR integration into upstream.</p>
 
 <h2>1.2 Justified design refinements since PA1</h2>
 <p>No major scope or baseline changes were requested at the PA1 defence, and the O2 data/instrument gate remains scheduled for Week 5. Three targeted design refinements were introduced in PA2 to close decisions explicitly left open in PA1:</p>
@@ -182,7 +183,7 @@ th { font-weight: 700; }
   <thead><tr><th style="width:10%">ID</th><th style="width:33%">Actionable backlog item</th><th style="width:14%">Linked reqs</th><th style="width:9%">Priority</th><th style="width:7%">Est. h</th><th style="width:14%">Owner(s)</th><th style="width:13%">Status (Wk 4)</th></tr></thead>
   <tbody>
     <tr><td>CAP-04A/B</td><td>PA2 SRS, RTM, quantitative risks, architecture views, ADR-005/006, OpenAPI 3.1.0, ISO/KZ mapping</td><td>All FR/NFR</td><td>Critical</td><td>46</td><td>Vitaliy, Aruzhan, Saniya</td><td>Done (PA2)</td></tr>
-    <tr><td>ARP-17A</td><td>PostgreSQL RLS PoC (<code>001_schema_and_rls.sql</code>, FastAPI 11 routes) + 17 automated <code>pytest</code> checks</td><td>FR-001–003/005/007, NFR-001/003</td><td>Critical</td><td>24</td><td>Vitaliy</td><td>Done (17/17)</td></tr>
+    <tr><td>ARP-17A</td><td>PostgreSQL RLS PoC (<code>001_schema_and_rls.sql</code>, FastAPI 13 routes) + 18 automated <code>pytest</code> checks</td><td>FR-001–003/005–007, NFR-001/003</td><td>Critical</td><td>24</td><td>Vitaliy</td><td>Done (18/18)</td></tr>
     <tr><td>ARP-17B</td><td>Thin React vertical slice (Auth, Notice, Input, History, <code>model_unavailable</code>, Vite build)</td><td>FR-001–003/005/007, NFR-004</td><td>High</td><td>16</td><td>Saniya, Vitaliy</td><td>Done (Builds)</td></tr>
     <tr><td>ARP-11</td><td>3 to 5 follow-up voluntary student walkthroughs with recorded dates and build commit SHA</td><td>FR-001/005, NFR-004</td><td>High</td><td>12</td><td>Saniya</td><td>In Progress</td></tr>
     <tr><td>ARP-17C</td><td>Week 5 MTR core workflow polish: date filters, revision drawer, workload chart, demo seed</td><td>FR-002/003, NFR-003/004</td><td>Critical</td><td>28</td><td>Vitaliy, Saniya</td><td>Sprint 5</td></tr>
@@ -207,7 +208,7 @@ th { font-weight: 700; }
     <tr><td><b>NFR-001</b></td><td><code>001_schema_and_rls.sql</code>, <code>db.py</code>, <code>arp_app</code></td><td><b>REQ-V04</b></td><td>Anonymous/User A/User B access matrix over list, direct ID, revision, estimate; raw SQL as <code>arp_app</code> with unset/User B context sees 0 rows and fails cross-owner INSERT (<code>InsufficientPrivilege</code>); single-connection pool clears context.</td><td>Passed (PoC 1–2)</td></tr>
     <tr><td><b>FR-004</b></td><td><code>estimates</code>, <code>input_snapshots</code>, <code>src/ml/</code></td><td><b>REQ-V05</b></td><td>Labelled synthetic estimator fixture verifies provenance fields, horizon, and non-causal limits.</td><td>Planned Wk 7</td></tr>
     <tr><td><b>FR-005</b></td><td><code>POST /estimates</code>, <code>chk_no_score_...</code></td><td><b>REQ-V06</b></td><td>Default disabled model returns <code>model_unavailable</code> with <code>numeric_score=null</code>; DB <code>CHECK</code> rejects forced score (<code>CheckViolation</code>).</td><td>Passed (core)</td></tr>
-    <tr><td><b>FR-006</b></td><td>Planned <code>/data-requests</code> + Data Control UI</td><td><b>REQ-V07</b></td><td>Two-user pending, completed, failed, duplicate, and expired export/deletion scope checks.</td><td>Planned Wk 7</td></tr>
+    <tr><td><b>FR-006</b></td><td><code>/api/v1/data-requests</code>, <code>data_requests</code> (RLS), My Data UI</td><td><b>REQ-V07</b></td><td>Submit unacked request (422); submit pending export/deletion (201); verify User B sees 0 of User A's requests under Forced RLS; full fulfilment/download in Wk 7.</td><td>Partial (Pending/RLS pass)</td></tr>
     <tr><td><b>NFR-002</b></td><td><code>.gitignore</code>, <code>security.py</code>, error handlers</td><td><b>REQ-V08</b></td><td>Inspect repo, logs, and errors for secrets or student answers; full OWASP/dependency scan in Wk 7–8.</td><td>Partial (Clean)</td></tr>
     <tr><td><b>NFR-003</b></td><td><code>observation_revisions</code>, immutability trigger</td><td><b>REQ-V09</b></td><td>Append revision 2 (<code>revision_number=2</code>); direct SQL <code>UPDATE</code> on revision 1 raises <code>CheckViolation</code>.</td><td>Passed</td></tr>
     <tr><td><b>NFR-004</b></td><td><code>App.jsx</code>, <code>styles.css</code></td><td><b>REQ-V10</b></td><td>Keyboard traversal, focus rings, explicit labels, 360 CSS px viewport + 3–5 walkthroughs (ARP-11).</td><td>Partial (Wk 5/8)</td></tr>
@@ -253,14 +254,14 @@ th { font-weight: 700; }
 <h2>3.4 Evaluation protocol</h2>
 <p>Grounded in the PA1 baseline and SC-01 to SC-10, evaluation separates three independent evidence tracks:</p>
 <ul>
-  <li><b>Software and security verification (SC-01 to SC-07):</b> Baseline is students' fragmented manual tracking plus the static in-memory October prototype. Automated <code>pytest</code> checks execute against live PostgreSQL under <code>arp_app</code> on synthetic fixtures (17/17 passing in Week 4; expanded to full REQ-V01 to V12, OWASP/dependency scanning, and the REQ-V11 10-session 1,000-op monotonic latency benchmark in Weeks 7–8).</li>
+  <li><b>Software and security verification (SC-01 to SC-07):</b> Baseline is students' fragmented manual tracking plus the static in-memory October prototype. Automated <code>pytest</code> checks execute against live PostgreSQL under <code>arp_app</code> on synthetic fixtures (18/18 passing in Week 4; expanded to full REQ-V01 to V12, OWASP/dependency scanning, and the REQ-V11 10-session 1,000-op monotonic latency benchmark in Weeks 7–8).</li>
   <li><b>Follow-up student walkthroughs (SC-08 / ARP-11):</b> Three to five voluntary AITU undergraduates complete four structured synthetic tasks on a commit-pinned build; results report exact denominators (e.g., understanding of missing vs. zero and <code>model_unavailable</code> vs. low risk), session dates, and anonymised notes.</li>
   <li><b>Conditional offline ML and explainability protocol (SC-09 to SC-10, gated on O2):</b> Before experiments, freeze dataset provenance, licence, primary instrument, language, horizon <i>h</i>, and split manifest. Enforce <code>feature.available_at &le; t</code>, <code>label.available_at &le; c</code>, student-disjoint and/or chronological splits (no random row splits), and in-fold <code>Pipeline</code> preprocessing (Kapoor &amp; Narayanan, 2023). Compare regularised linear and one nonlinear candidate against student-weighted constant and persistence baselines on identical eligible records using student-weighted MAE (continuous) or student-weighted AP (binary), paired 95% intervals from 2,000 student-cluster bootstrap resamples (fixed seed), and SHAP reproducibility/scale checks. Negative results are reported honestly.</li>
 </ul>
 
 <h1>4 Software Architecture and Design Decisions</h1>
 <h2>4.1 Architecture views and interface contract</h2>
-<p>Following Richards and Ford (2020, Chapters 8, 18 and 21) and ISO/IEC/IEEE 42010:2022, the system uses a modular monolith architecture comprising a React 18 SPA, a FastAPI backend exposing 11 typed HTTP endpoints auto-exported to OpenAPI 3.1.0 (<code>docs/openapi.yaml</code>), a PostgreSQL database with forced Row-Level Security, and an air-gapped offline research boundary. Only views required to communicate boundaries, data design, runtime flows, and security controls are included; all match the executable implementation.</p>
+<p>Following Richards and Ford (2020, Chapters 8, 18 and 21) and ISO/IEC/IEEE 42010:2022, the system uses a modular monolith architecture comprising a React 18 SPA, a FastAPI backend exposing 13 typed HTTP endpoints auto-exported to OpenAPI 3.1.0 (<code>docs/openapi.yaml</code>), a PostgreSQL database with forced Row-Level Security across 7 student-owned tables, and an air-gapped offline research boundary. Only views required to communicate boundaries, data design, runtime flows, and security controls are included; all match the executable implementation.</p>
 <div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 275" font-family="Times New Roman, Georgia, serif">
   <defs>
     <marker id="pa1-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
@@ -280,17 +281,17 @@ th { font-weight: 700; }
   <!-- FastAPI Monolith -->
   <rect x="255" y="14" width="250" height="138" rx="6" fill="#e8f0f7" stroke="#5b7ea6" stroke-width="1.3"/>
   <text x="380" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#000">FastAPI Modular Monolith</text>
-  <text x="380" y="57" text-anchor="middle" font-size="10.5" fill="#1f2937">Python 3.12 · OpenAPI 3.1.0 (11 routes)</text>
+  <text x="380" y="57" text-anchor="middle" font-size="10.5" fill="#1f2937">Python 3.12 · OpenAPI 3.1.0 (13 routes)</text>
   <text x="380" y="77" text-anchor="middle" font-size="11" fill="#111827">Auth &amp; Sessions (Argon2id · ADR-005)</text>
-  <text x="380" y="95" text-anchor="middle" font-size="11" fill="#111827">Notice &amp; StrictModel Validation</text>
-  <text x="380" y="113" text-anchor="middle" font-size="11" fill="#111827">Observations, Revisions &amp; Idempotency</text>
-  <text x="380" y="131" text-anchor="middle" font-size="11" fill="#111827">Estimate Adapter (model_unavailable)</text>
+  <text x="380" y="95" text-anchor="middle" font-size="11" fill="#111827">Notice, Observations &amp; Idempotency</text>
+  <text x="380" y="113" text-anchor="middle" font-size="11" fill="#111827">Estimate Adapter (model_unavailable)</text>
+  <text x="380" y="131" text-anchor="middle" font-size="11" fill="#111827">Data Requests (pending export/deletion)</text>
 
   <!-- PostgreSQL -->
   <rect x="580" y="14" width="224" height="138" rx="6" fill="#e8f3e8" stroke="#5b8a67" stroke-width="1.3"/>
   <text x="692" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#000">PostgreSQL 16 / 19</text>
   <text x="692" y="57" text-anchor="middle" font-size="10.5" fill="#1f2937">Role: arp_app (NOBYPASSRLS)</text>
-  <text x="692" y="77" text-anchor="middle" font-size="10.5" fill="#111827">Forced RLS on 6 student tables</text>
+  <text x="692" y="77" text-anchor="middle" font-size="10.5" fill="#111827">Forced RLS on 7 student tables</text>
   <text x="692" y="95" text-anchor="middle" font-size="10.5" fill="#111827">Transaction-local set_config()</text>
   <text x="692" y="113" text-anchor="middle" font-size="10.5" fill="#111827">BEFORE UPDATE immutability</text>
   <text x="692" y="131" text-anchor="middle" font-size="10.5" fill="#111827">CHECK: score IS NULL uncomputed</text>
@@ -462,8 +463,8 @@ th { font-weight: 700; }
       <td><b>ADR-006</b><br/><i>Forced RLS &amp; provenance</i></td>
       <td>Prevent cross-user leakage from missed filters or pool bleed, duplicate retries, and retroactive mutation of past inputs.<br/><i>Reqs:</i> FR-002/003/005, NFR-001/003, SC-02/05/06</td>
       <td>(A) Forced PG RLS under non-owner <code>arp_app</code> + transaction-local <code>set_config(..., true)</code> + append-only triggers &amp; idempotency keys; (B) App-layer <code>WHERE</code> filters + mutable rows; (C) Session-level <code>SET</code> + soft-delete flags (pool bleed risk).</td>
-      <td><b>Option A:</b> Separate migration owner vs. <code>arp_app</code> (<code>NOBYPASSRLS</code>); fail-closed forced RLS on 6 tables; transaction-local <code>set_config</code> auto-clears on commit/rollback; <code>BEFORE UPDATE</code> trigger blocks edits; <code>idempotency_keys</code> (200/409).</td>
-      <td><b>Positive:</b> Verified 17/17 in Week 4 PoC including raw-SQL &amp; single-connection pool tests; lowered R-03 (2.75&rarr;0.75) and R-04 (1.80&rarr;0.60).<br/><b>Negative:</b> Dual DB URLs (migrations vs. runtime); Week 6 Alembic migrations must preserve role grants.</td>
+      <td><b>Option A:</b> Separate migration owner vs. <code>arp_app</code> (<code>NOBYPASSRLS</code>); fail-closed forced RLS on 7 tables; transaction-local <code>set_config</code> auto-clears on commit/rollback; <code>BEFORE UPDATE</code> trigger blocks edits; <code>idempotency_keys</code> (200/409).</td>
+      <td><b>Positive:</b> Verified 18/18 in Week 4 PoC including raw-SQL &amp; single-connection pool tests; lowered R-03 (2.75&rarr;0.75) and R-04 (1.80&rarr;0.60).<br/><b>Negative:</b> Dual DB URLs (migrations vs. runtime); Week 6 Alembic migrations must preserve role grants.</td>
     </tr>
   </tbody>
 </table>
@@ -487,11 +488,11 @@ th { font-weight: 700; }
 <table>
   <thead><tr><th style="width:28%">Verification command / suite</th><th style="width:58%">Actual observed output and evidence</th><th style="width:14%">Outcome</th></tr></thead>
   <tbody>
-    <tr><td><code>uv run python scripts/init_db.py</code></td><td>Bootstrapped <code>academic_risk_poc</code>, role <code>arp_app</code> (<code>NOSUPERUSER NOBYPASSRLS</code>), 7 tables, 2 immutability triggers, 6 forced RLS policies, and 5 <code>SECURITY DEFINER</code> auth functions.</td><td>Passed</td></tr>
-    <tr><td><code>uv run pytest -v</code><br/>(<code>tests/test_poc_rls_and_workflow.py</code>)</td><td><b>17 passed in 5.85 s</b> (0 failures): PoC-1 (role privilege &amp; forced RLS), PoC-2 (fail-closed SQL, cross-owner <code>InsufficientPrivilege</code>, single-connection pool reuse), PoC-3 (<code>CheckViolation</code> on revision UPDATE and forged <code>model_unavailable</code> score), REQ-V01, REQ-V02 (9 BVA cases + forged owner + idempotency 200/409), REQ-V03 (empty + pagination), REQ-V04/V06/V09/V12.</td><td>17 / 17 Passed</td></tr>
-    <tr><td><code>uv run python scripts/export_openapi.py</code></td><td>Exported valid OpenAPI 3.1.0 contract (11 live endpoints) to <code>docs/openapi.yaml</code> and <code>docs/openapi.json</code>.</td><td>Passed</td></tr>
+    <tr><td><code>uv run python scripts/init_db.py</code></td><td>Bootstrapped <code>academic_risk_poc</code>, role <code>arp_app</code> (<code>NOSUPERUSER NOBYPASSRLS</code>), 8 tables, 2 immutability triggers, 7 forced RLS policies, and 5 <code>SECURITY DEFINER</code> auth functions.</td><td>Passed</td></tr>
+    <tr><td><code>uv run pytest -v</code><br/>(<code>tests/test_poc_rls_and_workflow.py</code>)</td><td><b>18 passed in 6.57 s</b> (0 failures): PoC-1 (role privilege &amp; forced RLS on 7 tables), PoC-2 (fail-closed SQL, cross-owner <code>InsufficientPrivilege</code>, single-connection pool reuse), PoC-3 (<code>CheckViolation</code> on revision UPDATE and forged <code>model_unavailable</code> score), REQ-V01, REQ-V02 (9 BVA cases + forged owner + idempotency 200/409), REQ-V03, REQ-V04/V06/V07/V09/V12.</td><td>18 / 18 Passed</td></tr>
+    <tr><td><code>uv run python scripts/export_openapi.py</code></td><td>Exported valid OpenAPI 3.1.0 contract (13 live endpoints) to <code>docs/openapi.yaml</code> and <code>docs/openapi.json</code>.</td><td>Passed</td></tr>
     <tr><td><code>uv run ruff check ...</code></td><td>All checks passed (0 lint errors across backend application, scripts, and tests).</td><td>0 Errors</td></tr>
-    <tr><td><code>npm run build</code> (<code>src/frontend/</code>)</td><td>Vite 6.4.6 production bundle built cleanly in 478 ms (152.62 kB JS, 0 npm audit vulnerabilities).</td><td>Passed</td></tr>
+    <tr><td><code>npm run build</code> (<code>src/frontend/</code>)</td><td>Vite 6.4.6 production bundle built cleanly in 505 ms (178.23 kB JS, 0 npm audit vulnerabilities).</td><td>Passed</td></tr>
   </tbody>
 </table>
 <p><b>Engineering findings, limitations and resulting design decisions:</b> Four concrete engineering issues were discovered and resolved during PoC and thin-slice verification: (1) PostgreSQL rejects bind parameters in <code>CREATE ROLE ... PASSWORD %s</code> utility DDL, resolved via safe <code>psycopg.sql.Identifier</code>/<code>Literal</code> composition; (2) <code>from __future__ import annotations</code> broke FastAPI closure-scoped dependency resolution, resolved by native Python 3.12 typing; (3) during live UI testing, object-spread ordering in <code>src/frontend/src/api.js</code> overwrote <code>Content-Type: application/json</code> whenever <code>Idempotency-Key</code> was passed (triggering HTTP 422), resolved by destructuring custom headers before merging; and (4) because WSL2 virtualization may be unavailable on student Windows laptops, we maintain both <code>docker-compose.yml</code> and native PostgreSQL + <code>uv</code> reproduction paths. Remaining limitations (Alembic migrations, CSRF double-submit hardening, OWASP scan, and load benchmarking) are tracked in Weeks 6–8.</p>
@@ -541,7 +542,7 @@ cd src/frontend &amp;&amp; npm install &amp;&amp; npm run dev        # Terminal 
 
   <text x="22" y="78" font-size="10.5">PA2 SRS, Risks, ADRs, PoC &amp; Slice (92 h)</text>
   <rect x="376" y="66" width="102" height="16" rx="3" fill="#e8f3e8" stroke="#5b8a67"/>
-  <text x="427" y="78" text-anchor="middle" font-size="9.5">Done (17/17)</text>
+  <text x="427" y="78" text-anchor="middle" font-size="9.5">Done (18/18)</text>
 
   <text x="22" y="104" font-size="10.5">W5 MTR Core Scenario &amp; ARP-11 (54 h)</text>
   <rect x="484" y="92" width="48" height="16" rx="3" fill="#e8f0f7" stroke="#5b7ea6"/>
@@ -569,7 +570,7 @@ cd src/frontend &amp;&amp; npm install &amp;&amp; npm run dev        # Terminal 
   <thead><tr><th style="width:17%">Phase (Weeks)</th><th style="width:9%">Team h</th><th style="width:9%">Aruzhan</th><th style="width:9%">Vitaliy</th><th style="width:9%">Saniya</th><th style="width:47%">Milestone, expected evidence and now vs. deferred scope</th></tr></thead>
   <tbody>
     <tr><td>PA1 (Wk 1–2)</td><td>50</td><td>17</td><td>17</td><td>16</td><td>Completed: Charter, 5-source matrix, baseline, stack trade-offs, PA1 defence.</td></tr>
-    <tr><td>PA2 (Wk 3–4)</td><td>92</td><td>28</td><td>36</td><td>28</td><td><b>Implemented now:</b> SRS, RTM, quantitative risks, ADR-005/006, OpenAPI 3.1.0, PostgreSQL RLS PoC (17/17 tests), thin React slice.</td></tr>
+    <tr><td>PA2 (Wk 3–4)</td><td>92</td><td>28</td><td>36</td><td>28</td><td><b>Implemented now:</b> SRS, RTM, quantitative risks, ADR-005/006, OpenAPI 3.1.0, PostgreSQL RLS PoC (18/18 tests), 4-view React slice.</td></tr>
     <tr><td><b>MTR (Wk 5)</b></td><td><b>54</b></td><td>18</td><td>18</td><td>18</td><td><b>Midterm:</b> Working core scenario (ARP-17C), &ge;22 tests, O2 gate (ARP-16), follow-up walkthroughs (ARP-11), plan-vs-actual progress.</td></tr>
     <tr><td>PA3 (Wk 6)</td><td>56</td><td>18</td><td>20</td><td>18</td><td><b>Assignment 3:</b> Priority features, Alembic migrations, GitHub Actions CI, peer code reviews, ARP-18 data audit/protocol, tagged release.</td></tr>
     <tr><td>MVP &amp; PA4 (Wk 7–8)</td><td>110</td><td>38</td><td>36</td><td>36</td><td><b>Assignment 4:</b> <code>/data-requests</code> export/deletion, conditional ML/SHAP (or R-01 contingency), full REQ-V01 to V12, OWASP scan, REQ-V11 latency test, evaluation report.</td></tr>
@@ -595,7 +596,7 @@ cd src/frontend &amp;&amp; npm install &amp;&amp; npm run dev        # Terminal 
 <h1>8 Repository Evidence, Contributions and AI Use Statement</h1>
 <h2>8.1 Repository, task board and submission artefacts</h2>
 <ul>
-  <li><b>Working fork &amp; PA2 branch:</b> <code>https://github.com/checkybox/academic-risk-platform</code> (branch <code>feat/pa2-design-poc-slice</code>; upstream prior work pinned at commit <code>0e96922</code>, tag <code>prob-period-1</code>).</li>
+  <li><b>Repositories (upstream &amp; PA2 working fork):</b> Upstream team repo <code>https://github.com/aruzhanimm/academic-risk-platform</code> (prior work pinned at commit <code>0e96922</code>, tag <code>prob-period-1</code>); active PA2 development fork <code>https://github.com/checkybox/academic-risk-platform</code> (branch <code>feat/pa2-design-poc-slice</code>).</li>
   <li><b>YouTrack board:</b> <code>https://academic-risk-platform.youtrack.cloud/issues/ARP</code> (open ARP-11, ARP-13, ARP-16 to ARP-18 plus CAP-01 to CAP-12).</li>
   <li><b>Executable &amp; design artefacts in repository:</b> <code>src/backend/</code>, <code>src/frontend/</code>, <code>tests/test_poc_rls_and_workflow.py</code>, <code>docker-compose.yml</code>, <code>docs/openapi.yaml</code>, <code>docs/adr/005-*.md</code>, <code>docs/adr/006-*.md</code>, <code>docs/pa2/</code>, <code>diagrams/pa2/</code>, <code>docs/ai-log.md</code>, and <code>reports/pa2/</code>.</li>
 </ul>
@@ -604,7 +605,7 @@ cd src/frontend &amp;&amp; npm install &amp;&amp; npm run dev        # Terminal 
 <table>
   <thead><tr><th style="width:20%">Member</th><th style="width:11%">Wk 3–4 h</th><th style="width:69%">PA2 contributions and responsibilities</th></tr></thead>
   <tbody>
-    <tr><td><b>Vitaliy Golubenko</b><br/>Architecture, backend, DB &amp; QA</td><td>36 h</td><td>Authored architecture views, ADR-005 and ADR-006, PostgreSQL schema/RLS/triggers (<code>001_schema_and_rls.sql</code>), 11-route FastAPI backend, OpenAPI 3.1.0 export, 17-test <code>pytest</code> PoC suite, Docker + native reproduction scripts, header-merge bug fix in <code>api.js</code>, and technical risk quantification (R-03, R-04, R-08, R-10).</td></tr>
+    <tr><td><b>Vitaliy Golubenko</b><br/>Architecture, backend, DB &amp; QA</td><td>36 h</td><td>Authored architecture views, ADR-005 and ADR-006, PostgreSQL schema/RLS/triggers (<code>001_schema_and_rls.sql</code>), 13-route FastAPI backend, OpenAPI 3.1.0 export, 18-test <code>pytest</code> PoC suite, Docker + native reproduction scripts, header-merge bug fix in <code>api.js</code>, and technical risk quantification (R-03, R-04, R-08, R-10).</td></tr>
     <tr><td><b>Aruzhan Kartam</b><br/>Lead, research &amp; evaluation</td><td>28 h</td><td>Led PA1 continuity alignment, quantitative risk methodology and R-01/R-02/R-06 contingency, conditional ML/SHAP evaluation protocol, ISO 29148/42010 and Kazakhstan national standards applicability framing, Weeks 5–10 plan &amp; Sprint 5 coordination, and final PA2 report consolidation.</td></tr>
     <tr><td><b>Saniya Yerzhan</b><br/>UX, measurement &amp; frontend</td><td>28 h</td><td>Led SRS functional/UX acceptance criteria (FR-001 to FR-003, NFR-004), BVA and traceability alignment, thin React vertical slice UI (<code>src/frontend/</code>, 360 px/keyboard accessibility, explicit missing-vs-zero and <code>model_unavailable</code> wording), R-07 mitigation, and ARP-11 walkthrough preparation.</td></tr>
   </tbody>
@@ -615,7 +616,7 @@ cd src/frontend &amp;&amp; npm install &amp;&amp; npm run dev        # Terminal 
 <table>
   <thead><tr><th style="width:16%">Tool</th><th style="width:26%">Purpose</th><th style="width:28%">Affected parts</th><th style="width:30%">Verification by the team</th></tr></thead>
   <tbody>
-    <tr><td>Google Antigravity (Gemini)</td><td>Structuring specifications against Assignment 2 requirements and syllabus readings (B1–B3, S1–S2, W1); scaffolding PoC code, automated tests, thin React slice, SVG figures, documentation, report, and slides.</td><td><code>src/backend/</code>, <code>src/frontend/</code>, <code>tests/</code>, <code>docs/adr/005–006</code>, <code>docs/pa2/</code>, <code>diagrams/pa2/</code>, and <code>reports/pa2/</code>.</td><td>Executed <code>init_db.py</code> and 17 <code>pytest</code> checks live against PostgreSQL 19.0; fixed real DDL, annotation, and header bugs; verified Vite build (478 ms), <code>ruff</code> (0 errors), OpenAPI export, calculations, and citations.</td></tr>
+    <tr><td>Google Antigravity (Gemini)</td><td>Structuring specifications against Assignment 2 requirements and syllabus readings (B1–B3, S1–S2, W1); scaffolding PoC code, automated tests, thin React slice, SVG figures, documentation, report, and slides.</td><td><code>src/backend/</code>, <code>src/frontend/</code>, <code>tests/</code>, <code>docs/adr/005–006</code>, <code>docs/pa2/</code>, <code>diagrams/pa2/</code>, and <code>reports/pa2/</code>.</td><td>Executed <code>init_db.py</code> and 18 <code>pytest</code> checks live against PostgreSQL 19.0; fixed real DDL, annotation, and header bugs; verified Vite build (505 ms), <code>ruff</code> (0 errors), OpenAPI export, calculations, and citations.</td></tr>
   </tbody>
 </table>
 
