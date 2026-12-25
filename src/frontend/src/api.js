@@ -30,6 +30,7 @@ async function request(path, options = {}) {
 }
 
 export const api = {
+  getHealth: () => request("/api/v1/health"),
   getNotice: () => request("/api/v1/notice"),
   getMe: () => request("/api/v1/auth/me"),
   register: (payload) =>
@@ -37,7 +38,7 @@ export const api = {
   login: (payload) =>
     request("/api/v1/auth/login", { method: "POST", body: JSON.stringify(payload) }),
   logout: () => request("/api/v1/auth/logout", { method: "POST" }),
-  listObservations: (limit = 10, offset = 0) =>
+  listObservations: (limit = 50, offset = 0) =>
     request(`/api/v1/observations?limit=${limit}&offset=${offset}`),
   createObservation: (payload, idempotencyKey) =>
     request("/api/v1/observations", {
@@ -45,6 +46,14 @@ export const api = {
       headers: { "Idempotency-Key": idempotencyKey },
       body: JSON.stringify(payload),
     }),
+  createRevision: (observationId, payload) =>
+    request(`/api/v1/observations/${observationId}/revisions`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
   requestEstimate: (observationId) =>
     request(`/api/v1/observations/${observationId}/estimates`, { method: "POST" }),
+  listDataRequests: () => request("/api/v1/data-requests"),
+  createDataRequest: (payload) =>
+    request("/api/v1/data-requests", { method: "POST", body: JSON.stringify(payload) }),
 };

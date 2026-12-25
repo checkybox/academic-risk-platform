@@ -555,6 +555,118 @@
           }
         }
       }
+    },
+    "/api/v1/data-requests": {
+      "get": {
+        "tags": [
+          "Data Control"
+        ],
+        "summary": "List Data Requests",
+        "description": "List authenticated student's own export/deletion requests (FR-006, RLS isolated).",
+        "operationId": "list_data_requests_api_v1_data_requests_get",
+        "parameters": [
+          {
+            "name": "arp_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Arp Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DataRequestResponse"
+                  },
+                  "title": "Response List Data Requests Api V1 Data Requests Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Data Control"
+        ],
+        "summary": "Create Data Request",
+        "description": "Register a pending personal export or deletion request (FR-006).\n\nPending is strictly distinct from completed; full fulfilment runs in Week 7 (CAP-06).",
+        "operationId": "create_data_request_api_v1_data_requests_post",
+        "parameters": [
+          {
+            "name": "arp_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Arp Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DataRequestCreateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataRequestResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -582,6 +694,80 @@
           "display_name"
         ],
         "title": "AccountResponse"
+      },
+      "DataRequestCreateRequest": {
+        "properties": {
+          "request_type": {
+            "type": "string",
+            "enum": [
+              "export",
+              "deletion"
+            ],
+            "title": "Request Type"
+          },
+          "acknowledged_scope": {
+            "type": "boolean",
+            "title": "Acknowledged Scope",
+            "description": "Student confirmed the scope and understands pending is distinct from completed."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "request_type",
+          "acknowledged_scope"
+        ],
+        "title": "DataRequestCreateRequest"
+      },
+      "DataRequestResponse": {
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Request Id"
+          },
+          "owner_account_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Owner Account Id"
+          },
+          "request_type": {
+            "type": "string",
+            "enum": [
+              "export",
+              "deletion"
+            ],
+            "title": "Request Type"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "completed",
+              "failed"
+            ],
+            "title": "Status"
+          },
+          "scope_summary": {
+            "type": "string",
+            "title": "Scope Summary"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "request_id",
+          "owner_account_id",
+          "request_type",
+          "status",
+          "scope_summary",
+          "created_at"
+        ],
+        "title": "DataRequestResponse"
       },
       "EstimateResponse": {
         "properties": {

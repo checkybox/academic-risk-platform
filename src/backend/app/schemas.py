@@ -147,3 +147,20 @@ class EstimateResponse(BaseModel):
     message: str
     non_diagnostic_disclaimer: str
     created_at: datetime
+
+
+class DataRequestCreateRequest(StrictModel):
+    request_type: Literal["export", "deletion"]
+    acknowledged_scope: bool = Field(
+        ...,
+        description="Student confirmed the scope and understands pending is distinct from completed.",
+    )
+
+
+class DataRequestResponse(BaseModel):
+    request_id: UUID
+    owner_account_id: UUID
+    request_type: Literal["export", "deletion"]
+    status: Literal["pending", "completed", "failed"]
+    scope_summary: str
+    created_at: datetime

@@ -14,6 +14,8 @@ from app.config import Settings, get_settings
 from app.db import DatabaseManager
 from app.schemas import (
     AccountResponse,
+    DataRequestCreateRequest,
+    DataRequestResponse,
     EstimateResponse,
     HealthResponse,
     HistoryPageResponse,
@@ -129,7 +131,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     WHERE n.nspname = 'public'
                       AND c.relname IN (
                           'observations', 'observation_revisions',
-                          'idempotency_keys', 'input_snapshots', 'estimates'
+                          'idempotency_keys', 'input_snapshots', 'estimates', 'data_requests'
                       )
                     """
             )
@@ -590,6 +592,63 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             non_diagnostic_disclaimer=NON_DIAGNOSTIC_TEXT,
             created_at=est["created_at"],
         )
+
+    @app.get(
+        "/api/v1/data-requests",
+        response_model=list[DataRequestResponse],
+        tags=["Data Control"],
+    )
+    def list_data_requests(
+        current: Annotated[AccountResponse, Depends(get_current_account)],
+    ) -> list[DataRequestResponse]:
+        """List authenticated student's own export/deletion requests (FR-006, RLS isolated)."""
+        with db.rls_transaction(current.account_id) as conn, conn.cursor() as cur:
+            cur.execute(
+                """
+                SELECT request_id, owner_account_id, request_type, status, scope_summary, created_at
+                FROM data_requests
+                ORDER BY created_at DESC
+                LIMIT 25
+                """
+            )
+            rows = cur.fetchall()
+        return [DataRequestResponse(**r) for r in rows]
+
+    @app.post(
+        "/api/v1/data-requests",
+        response_model=DataRequestResponse,
+        status_code=status.HTTP_201_CREATED,
+        tags=["Data Control"],
+    )
+    def create_data_request(
+        payload: DataRequestCreateRequest,
+        current: Annotated[AccountResponse, Depends(get_current_account)],
+    ) -> DataRequestResponse:
+        """Register a pending personal export or deletion request (FR-006).
+
+        Pending is strictly distinct from completed; full fulfilment runs in Week 7 (CAP-06).
+        """
+        if not payload.acknowledged_scope:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+                detail="Please confirm the request scope before submitting.",
+            )
+        scope_text = (
+            "Owned workload observations, revisions, and associated estimate records (export package)."
+            if payload.request_type == "export"
+            else "Owned workload observations, revisions, snapshots, and associated estimates (deletion scope)."
+        )
+        with db.rls_transaction(current.account_id) as conn, conn.cursor() as cur:
+            cur.execute(
+                """
+                INSERT INTO data_requests (owner_account_id, request_type, status, scope_summary)
+                VALUES (%s, %s, 'pending', %s)
+                RETURNING request_id, owner_account_id, request_type, status, scope_summary, created_at
+                """,
+                (current.account_id, payload.request_type, scope_text),
+            )
+            row = cur.fetchone()
+        return DataRequestResponse(**row)
 
     return app
 

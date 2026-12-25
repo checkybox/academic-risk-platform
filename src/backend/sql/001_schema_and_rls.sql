@@ -95,6 +95,18 @@ CREATE TABLE IF NOT EXISTS estimates (
     )
 );
 
+CREATE TABLE IF NOT EXISTS data_requests (
+    request_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    owner_account_id UUID NOT NULL REFERENCES accounts(account_id) ON DELETE CASCADE,
+    request_type TEXT NOT NULL CHECK (request_type IN ('export', 'deletion')),
+    status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'completed', 'failed')),
+    scope_summary TEXT NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS idx_data_requests_owner_created
+    ON data_requests (owner_account_id, created_at DESC);
+
 -- 2. Immutability guard triggers (NFR-003 / SC-06):
 --    Past observation revisions and input snapshots cannot be mutated in place.
 
@@ -169,6 +181,13 @@ ALTER TABLE estimates ENABLE ROW LEVEL SECURITY;
 ALTER TABLE estimates FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS estimates_owner_isolation ON estimates;
 CREATE POLICY estimates_owner_isolation ON estimates
+    USING (owner_account_id = current_app_account_id())
+    WITH CHECK (owner_account_id = current_app_account_id());
+
+ALTER TABLE data_requests ENABLE ROW LEVEL SECURITY;
+ALTER TABLE data_requests FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS data_requests_owner_isolation ON data_requests;
+CREATE POLICY data_requests_owner_isolation ON data_requests
     USING (owner_account_id = current_app_account_id())
     WITH CHECK (owner_account_id = current_app_account_id());
 
@@ -266,6 +285,7 @@ GRANT SELECT, INSERT, DELETE ON observation_revisions TO arp_app;
 GRANT SELECT, INSERT, DELETE ON idempotency_keys TO arp_app;
 GRANT SELECT, INSERT, DELETE ON input_snapshots TO arp_app;
 GRANT SELECT, INSERT, DELETE ON estimates TO arp_app;
+GRANT SELECT, INSERT, DELETE ON data_requests TO arp_app;
 
 GRANT EXECUTE ON FUNCTION current_app_account_id() TO arp_app;
 GRANT EXECUTE ON FUNCTION auth_register_account(TEXT, TEXT, TEXT) TO arp_app;

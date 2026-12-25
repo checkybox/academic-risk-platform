@@ -50,7 +50,7 @@ def clean_tables() -> None:
     with psycopg.connect(target_admin_url, autocommit=True) as conn, conn.cursor() as cur:
         cur.execute(
             """
-                TRUNCATE TABLE estimates, input_snapshots, idempotency_keys,
+                TRUNCATE TABLE data_requests, estimates, input_snapshots, idempotency_keys,
                                observation_revisions, observations, sessions, accounts
                 CASCADE
                 """
@@ -125,12 +125,12 @@ def test_poc_non_privileged_role_and_forced_rls(app) -> None:
                 WHERE n.nspname = 'public'
                   AND c.relname IN (
                       'accounts', 'observations', 'observation_revisions',
-                      'idempotency_keys', 'input_snapshots', 'estimates'
+                      'idempotency_keys', 'input_snapshots', 'estimates', 'data_requests'
                   )
                 """
         )
         rows = cur.fetchall()
-        assert len(rows) == 6
+        assert len(rows) == 7
         for table_name, owner_name, rls_on, rls_forced in rows:
             assert owner_name != "arp_app", f"{table_name} must not be owned by arp_app"
             assert rls_on is True, f"RLS must be enabled on {table_name}"
@@ -548,3 +548,28 @@ def test_req_v04_v06_v09_v12_access_matrix_revisions_estimate_and_logout(app) ->
 
     replay_client = TestClient(app, cookies={"arp_session": saved_cookie})
     assert replay_client.get("/api/v1/auth/me").status_code == 401
+
+
+def test_req_v07_data_requests_pending_and_rls_isolation(app) -> None:
+    """FR-006 / NFR-001: Pending export/deletion requests persist under Forced RLS per owner."""
+    client_a, _ = _register_and_login(app, "reqa@stu.example.edu", "Requester A")
+    client_b, _ = _register_and_login(app, "reqb@stu.example.edu", "Requester B")
+
+    unacked = client_a.post(
+        "/api/v1/data-requests",
+        json={"request_type": "export", "acknowledged_scope": False},
+    )
+    assert unacked.status_code == 422
+
+    created = client_a.post(
+        "/api/v1/data-requests",
+        json={"request_type": "export", "acknowledged_scope": True},
+    )
+    assert created.status_code == 201
+    body = created.json()
+    assert body["status"] == "pending"
+    assert body["request_type"] == "export"
+
+    # Owner A sees 1 request; User B sees 0 requests (RLS isolated)
+    assert len(client_a.get("/api/v1/data-requests").json()) == 1
+    assert len(client_b.get("/api/v1/data-requests").json()) == 0
