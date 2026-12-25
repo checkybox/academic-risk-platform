@@ -1,13 +1,14 @@
 const API_BASE = import.meta.env.VITE_API_BASE || "";
 
 async function request(path, options = {}) {
+  const { headers: customHeaders, ...restOptions } = options;
   const response = await fetch(`${API_BASE}${path}`, {
     credentials: "include",
+    ...restOptions,
     headers: {
       "Content-Type": "application/json",
-      ...(options.headers || {}),
+      ...(customHeaders || {}),
     },
-    ...options,
   });
 
   if (response.status === 204) {

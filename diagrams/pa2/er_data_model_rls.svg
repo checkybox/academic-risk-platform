@@ -1,90 +1,77 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" font-family="Segoe UI, Arial, sans-serif">
-  <rect width="920" height="420" fill="#ffffff" rx="8"/>
-  <text x="20" y="28" font-size="15" font-weight="700" fill="#111827">Figure 2. Relational Data Model with Forced RLS Policies &amp; Immutability Guards (001_schema_and_rls.sql)</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 315" font-family="Times New Roman, Georgia, serif">
+  <rect width="820" height="315" fill="#ffffff"/>
 
   <!-- accounts -->
-  <rect x="20" y="50" width="215" height="122" rx="6" fill="#ffffff" stroke="#1a4b8c" stroke-width="1.5"/>
-  <rect x="20" y="50" width="215" height="26" rx="6" fill="#1a4b8c"/>
-  <text x="30" y="67" font-size="11.5" font-weight="700" fill="#ffffff">accounts  [RLS: self-only]</text>
-  <text x="30" y="92" font-size="10" font-weight="700" fill="#111827">PK account_id UUID</text>
-  <text x="30" y="108" font-size="10" fill="#374151">UNIQUE email TEXT</text>
-  <text x="30" y="124" font-size="10" fill="#374151">password_hash TEXT (Argon2id)</text>
-  <text x="30" y="140" font-size="10" fill="#374151">display_name TEXT</text>
-  <text x="30" y="156" font-size="10" fill="#374151">created_at TIMESTAMPTZ</text>
+  <rect x="14" y="14" width="195" height="106" rx="4" fill="#e8f0f7" stroke="#475569" stroke-width="1.1"/>
+  <text x="24" y="33" font-size="11.5" font-weight="700" fill="#000">accounts [Forced RLS]</text>
+  <line x1="14" y1="40" x2="209" y2="40" stroke="#94a3b8"/>
+  <text x="24" y="56" font-size="10" font-weight="700">PK account_id UUID</text>
+  <text x="24" y="71" font-size="10">UNIQUE email TEXT</text>
+  <text x="24" y="86" font-size="10">password_hash (Argon2id)</text>
+  <text x="24" y="101" font-size="10">display_name, created_at</text>
 
   <!-- sessions -->
-  <rect x="20" y="210" width="215" height="118" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
-  <rect x="20" y="210" width="215" height="26" rx="6" fill="#475569"/>
-  <text x="30" y="227" font-size="11.5" font-weight="700" fill="#ffffff">sessions  [SEC DEFINER]</text>
-  <text x="30" y="252" font-size="10" font-weight="700" fill="#111827">PK session_token_hash BYTEA</text>
-  <text x="30" y="268" font-size="10" fill="#374151">FK account_id → accounts</text>
-  <text x="30" y="284" font-size="10" fill="#374151">created_at TIMESTAMPTZ</text>
-  <text x="30" y="300" font-size="10" fill="#374151">expires_at TIMESTAMPTZ</text>
-  <text x="30" y="316" font-size="10" fill="#374151">revoked_at TIMESTAMPTZ NULL</text>
+  <rect x="14" y="152" width="195" height="106" rx="4" fill="#f4f5f7" stroke="#475569" stroke-width="1.1"/>
+  <text x="24" y="171" font-size="11.5" font-weight="700" fill="#000">sessions [SEC DEFINER]</text>
+  <line x1="14" y1="178" x2="209" y2="178" stroke="#94a3b8"/>
+  <text x="24" y="194" font-size="10" font-weight="700">PK session_token_hash</text>
+  <text x="24" y="209" font-size="10">FK account_id → accounts</text>
+  <text x="24" y="224" font-size="10">created_at, expires_at</text>
+  <text x="24" y="239" font-size="10">revoked_at TIMESTAMPTZ</text>
 
   <!-- observations -->
-  <rect x="285" y="50" width="230" height="90" rx="6" fill="#ffffff" stroke="#065f46" stroke-width="1.5"/>
-  <rect x="285" y="50" width="230" height="26" rx="6" fill="#065f46"/>
-  <text x="295" y="67" font-size="11.5" font-weight="700" fill="#ffffff">observations  [Forced RLS]</text>
-  <text x="295" y="92" font-size="10" font-weight="700" fill="#111827">PK observation_id UUID</text>
-  <text x="295" y="108" font-size="10" fill="#374151">FK owner_account_id → accounts</text>
-  <text x="295" y="124" font-size="10" fill="#374151">created_at TIMESTAMPTZ</text>
+  <rect x="255" y="14" width="225" height="82" rx="4" fill="#e8f3e8" stroke="#475569" stroke-width="1.1"/>
+  <text x="265" y="33" font-size="11.5" font-weight="700" fill="#000">observations [Forced RLS]</text>
+  <line x1="255" y1="40" x2="480" y2="40" stroke="#94a3b8"/>
+  <text x="265" y="56" font-size="10" font-weight="700">PK observation_id UUID</text>
+  <text x="265" y="71" font-size="10">FK owner_account_id → accounts</text>
+  <text x="265" y="86" font-size="10">created_at TIMESTAMPTZ</text>
 
   <!-- observation_revisions -->
-  <rect x="285" y="175" width="265" height="215" rx="6" fill="#ffffff" stroke="#065f46" stroke-width="1.6"/>
-  <rect x="285" y="175" width="265" height="26" rx="6" fill="#065f46"/>
-  <text x="295" y="192" font-size="11" font-weight="700" fill="#ffffff">observation_revisions [RLS · NO UPDATE]</text>
-  <text x="295" y="216" font-size="10" font-weight="700" fill="#111827">PK revision_id UUID</text>
-  <text x="295" y="232" font-size="10" fill="#374151">FK observation_id → observations</text>
-  <text x="295" y="248" font-size="10" fill="#374151">FK owner_account_id → accounts</text>
-  <text x="295" y="264" font-size="10" fill="#374151">UNIQUE(observation_id, revision_number)</text>
-  <text x="295" y="280" font-size="10" fill="#374151">schema_version, notice_version TEXT</text>
-  <text x="295" y="296" font-size="10" fill="#374151">observation_date DATE</text>
-  <text x="295" y="312" font-size="10" fill="#374151">study_hours_7d NUMERIC(5,2) NULL (0..168)</text>
-  <text x="295" y="328" font-size="10" fill="#374151">deadlines_14d INT NULL (0..100)</text>
-  <text x="295" y="344" font-size="10" fill="#374151">recorded_at, available_at TIMESTAMPTZ</text>
-  <rect x="295" y="356" width="245" height="24" rx="4" fill="#fef3c7" stroke="#d97706"/>
-  <text x="417" y="372" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">TRIGGER: prevent_immutable_update()</text>
+  <rect x="255" y="124" width="248" height="176" rx="4" fill="#e8f3e8" stroke="#475569" stroke-width="1.2"/>
+  <text x="265" y="143" font-size="11" font-weight="700" fill="#000">observation_revisions [RLS · NO UPDATE]</text>
+  <line x1="255" y1="150" x2="503" y2="150" stroke="#94a3b8"/>
+  <text x="265" y="166" font-size="10" font-weight="700">PK revision_id UUID</text>
+  <text x="265" y="181" font-size="10">FK observation_id, owner_account_id</text>
+  <text x="265" y="196" font-size="10">UNIQUE(observation_id, revision_number)</text>
+  <text x="265" y="211" font-size="10">schema_version, notice_version TEXT</text>
+  <text x="265" y="226" font-size="10">observation_date DATE</text>
+  <text x="265" y="241" font-size="10">study_hours_7d NULL (0..168)</text>
+  <text x="265" y="256" font-size="10">deadlines_14d INT NULL (0..100)</text>
+  <text x="265" y="271" font-size="10">recorded_at, available_at TIMESTAMPTZ</text>
+  <text x="265" y="288" font-size="9.5" font-style="italic">Trigger: prevent_immutable_update()</text>
 
   <!-- idempotency_keys -->
-  <rect x="595" y="50" width="305" height="106" rx="6" fill="#ffffff" stroke="#065f46" stroke-width="1.5"/>
-  <rect x="595" y="50" width="305" height="26" rx="6" fill="#065f46"/>
-  <text x="605" y="67" font-size="11" font-weight="700" fill="#ffffff">idempotency_keys  [Forced RLS]</text>
-  <text x="605" y="92" font-size="10" font-weight="700" fill="#111827">PK (owner_account_id, idempotency_key)</text>
-  <text x="605" y="108" font-size="10" fill="#374151">request_hash TEXT (SHA-256 fingerprint)</text>
-  <text x="605" y="124" font-size="10" fill="#374151">FK observation_id, revision_id</text>
-  <text x="605" y="140" font-size="10" fill="#374151">response_status INT · created_at TIMESTAMPTZ</text>
+  <rect x="542" y="14" width="264" height="86" rx="4" fill="#f4f5f7" stroke="#475569" stroke-width="1.1"/>
+  <text x="552" y="33" font-size="11.5" font-weight="700" fill="#000">idempotency_keys [Forced RLS]</text>
+  <line x1="542" y1="40" x2="806" y2="40" stroke="#94a3b8"/>
+  <text x="552" y="56" font-size="10" font-weight="700">PK (owner_account_id, idempotency_key)</text>
+  <text x="552" y="71" font-size="10">request_hash (SHA-256) · response_status</text>
+  <text x="552" y="86" font-size="10">FK observation_id, revision_id</text>
 
   <!-- input_snapshots -->
-  <rect x="595" y="175" width="305" height="90" rx="6" fill="#ffffff" stroke="#065f46" stroke-width="1.5"/>
-  <rect x="595" y="175" width="305" height="26" rx="6" fill="#065f46"/>
-  <text x="605" y="192" font-size="11" font-weight="700" fill="#ffffff">input_snapshots  [RLS · NO UPDATE]</text>
-  <text x="605" y="216" font-size="10" font-weight="700" fill="#111827">PK snapshot_id UUID</text>
-  <text x="605" y="232" font-size="10" fill="#374151">FK owner_account_id, revision_id (RESTRICT)</text>
-  <text x="605" y="248" font-size="10" fill="#374151">prediction_at TIMESTAMPTZ · payload_json JSONB</text>
+  <rect x="542" y="114" width="264" height="78" rx="4" fill="#fdf2e6" stroke="#475569" stroke-width="1.1"/>
+  <text x="552" y="133" font-size="11" font-weight="700" fill="#000">input_snapshots [RLS · NO UPDATE]</text>
+  <line x1="542" y1="140" x2="806" y2="140" stroke="#94a3b8"/>
+  <text x="552" y="156" font-size="10" font-weight="700">PK snapshot_id UUID</text>
+  <text x="552" y="171" font-size="10">FK owner_account_id, revision_id (RESTRICT)</text>
+  <text x="552" y="185" font-size="10">prediction_at, payload_json JSONB</text>
 
   <!-- estimates -->
-  <rect x="595" y="282" width="305" height="122" rx="6" fill="#ffffff" stroke="#7c2d12" stroke-width="1.6"/>
-  <rect x="595" y="282" width="305" height="26" rx="6" fill="#7c2d12"/>
-  <text x="605" y="299" font-size="11" font-weight="700" fill="#ffffff">estimates  [Forced RLS · Score CHECK]</text>
-  <text x="605" y="324" font-size="10" font-weight="700" fill="#111827">PK estimate_id UUID</text>
-  <text x="605" y="340" font-size="10" fill="#374151">FK owner_account_id, observation_id, revision_id</text>
-  <text x="605" y="356" font-size="10" fill="#374151">result_state ∈ {model_unavailable, insufficient_data, available}</text>
-  <text x="605" y="372" font-size="10" fill="#374151">explanation_state · numeric_score DOUBLE NULL</text>
-  <text x="605" y="391" font-size="9.5" font-weight="700" fill="#991b1b">CHECK (result_state = 'available' OR numeric_score IS NULL)</text>
+  <rect x="542" y="206" width="264" height="94" rx="4" fill="#fdf2e6" stroke="#475569" stroke-width="1.2"/>
+  <text x="552" y="225" font-size="11" font-weight="700" fill="#000">estimates [Forced RLS · Score CHECK]</text>
+  <line x1="542" y1="232" x2="806" y2="232" stroke="#94a3b8"/>
+  <text x="552" y="248" font-size="10" font-weight="700">PK estimate_id UUID</text>
+  <text x="552" y="263" font-size="10">FK owner, observation_id, revision_id, snapshot_id</text>
+  <text x="552" y="278" font-size="10">result_state, explanation_state, numeric_score NULL</text>
+  <text x="552" y="293" font-size="9.5" font-style="italic">CHECK (result_state='available' OR numeric_score IS NULL)</text>
 
-  <!-- Relationship lines -->
-  <line x1="127" y1="172" x2="127" y2="210" stroke="#475569" stroke-width="1.5"/>
-  <text x="134" y="195" font-size="9.5" fill="#475569">1 : N</text>
-
-  <line x1="235" y1="95" x2="285" y2="95" stroke="#1a4b8c" stroke-width="1.5"/>
-  <text x="249" y="88" font-size="9.5" fill="#1a4b8c">1 : N</text>
-
-  <line x1="400" y1="140" x2="400" y2="175" stroke="#065f46" stroke-width="1.5"/>
-  <text x="408" y="162" font-size="9.5" fill="#065f46">1 : N</text>
-
-  <line x1="515" y1="95" x2="595" y2="95" stroke="#065f46" stroke-width="1.5"/>
-  <line x1="550" y1="220" x2="595" y2="220" stroke="#065f46" stroke-width="1.5"/>
-  <line x1="550" y1="335" x2="595" y2="335" stroke="#7c2d12" stroke-width="1.5"/>
-  <line x1="747" y1="265" x2="747" y2="282" stroke="#7c2d12" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <!-- Connectors -->
+  <line x1="112" y1="120" x2="112" y2="152" stroke="#475569" stroke-width="1.1"/>
+  <line x1="209" y1="55" x2="255" y2="55" stroke="#475569" stroke-width="1.1"/>
+  <line x1="368" y1="96" x2="368" y2="124" stroke="#475569" stroke-width="1.1"/>
+  <line x1="480" y1="55" x2="542" y2="55" stroke="#475569" stroke-width="1.1"/>
+  <line x1="503" y1="154" x2="542" y2="154" stroke="#475569" stroke-width="1.1"/>
+  <line x1="503" y1="252" x2="542" y2="252" stroke="#475569" stroke-width="1.1"/>
+  <line x1="674" y1="192" x2="674" y2="206" stroke="#475569" stroke-width="1.1" stroke-dasharray="3 2"/>
 </svg>

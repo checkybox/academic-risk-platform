@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>SE-2423 PA2 Design Review Slides</title><style>
+@page {
+  size: 1280px 720px;
+  margin: 0;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 1280px;
+  background: #ffffff;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  color: #1f2937;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.slide {
+  width: 1280px;
+  height: 720px;
+  position: relative;
+  overflow: hidden;
+  page-break-after: always;
+  background: #ffffff;
+  padding: 46px 64px 56px 64px;
+  display: flex;
+  flex-direction: column;
+}
+.slide:last-child { page-break-after: auto; }
+
+/* Dark cover & closing slides */
+.slide-dark {
+  background: #0c1b2a;
+  color: #ffffff;
+  justify-content: center;
+  padding: 64px 86px;
+}
+.slide-dark .hero-badge {
+  position: absolute;
+  top: 56px;
+  right: 76px;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: #f29e38;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.slide-dark h1 {
+  font-family: Georgia, Cambria, "Times New Roman", serif;
+  font-size: 56px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.15;
+  margin-bottom: 18px;
+  max-width: 980px;
+}
+.slide-dark .hero-sub {
+  font-size: 23px;
+  color: #93a8bc;
+  line-height: 1.45;
+  max-width: 940px;
+  margin-bottom: 40px;
+}
+.slide-dark .hero-meta {
+  font-size: 16px;
+  color: #cbd5e1;
+  line-height: 1.65;
+}
+.slide-dark .hero-foot {
+  position: absolute;
+  bottom: 44px;
+  left: 86px;
+  font-size: 16px;
+  color: #7c92a8;
+}
+
+/* Teal section divider slides */
+.slide-section {
+  background: #0c7c7b;
+  color: #ffffff;
+  flex-direction: row;
+  align-items: center;
+  gap: 54px;
+  padding: 0 92px;
+}
+.sec-circle {
+  width: 156px;
+  height: 156px;
+  min-width: 156px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 52px;
+  font-weight: 800;
+}
+.sec-text h1 {
+  font-family: Georgia, Cambria, "Times New Roman", serif;
+  font-size: 50px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 14px;
+}
+.sec-text p {
+  font-size: 22px;
+  color: #d6efef;
+  line-height: 1.4;
+}
+
+/* Content slide title & footer */
+.title {
+  font-family: Georgia, Cambria, "Times New Roman", serif;
+  font-size: 38px;
+  font-weight: 700;
+  color: #0f2336;
+  margin-bottom: 28px;
+  letter-spacing: -0.3px;
+}
+.footer {
+  position: absolute;
+  bottom: 22px;
+  left: 64px;
+  right: 64px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #7c8a99;
+}
+
+/* Cards & Icon Badges */
+.card {
+  background: #f1f5f8;
+  border-radius: 14px;
+  padding: 24px 26px;
+}
+.card-mint { background: #e2f1f1; }
+.card-dark { background: #0c1b2a; color: #ffffff; }
+.card-cream { background: #fdf3e2; }
+.card-blush { background: #fce8eb; }
+
+.icon-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.badge {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 19px;
+}
+.bg-teal { background: #0c7c7b; }
+.bg-slate { background: #3d5a80; }
+.bg-amber { background: #f29e38; }
+.bg-coral { background: #d1495b; }
+.bg-navy { background: #0f2336; }
+.bg-green { background: #1e7a56; }
+
+.c-teal { color: #0c7c7b; }
+.c-slate { color: #3d5a80; }
+.c-amber { color: #c77715; }
+.c-coral { color: #c53045; }
+.c-green { color: #166534; }
+
+.card h3 { font-size: 20px; font-weight: 700; color: #0f2336; }
+.card-dark h3 { color: #f29e38; font-size: 19px; margin-bottom: 4px; }
+.card p { font-size: 16.5px; line-height: 1.48; color: #334155; }
+.card-dark p { color: #e2e8f0; font-size: 16px; }
+
+ul.clean { list-style: none; padding: 0; }
+ul.clean li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 17px;
+  line-height: 1.48;
+  color: #1f2937;
+  margin-bottom: 10px;
+}
+ul.clean li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: #0f2336;
+  font-weight: 700;
+}
+
+/* Grids & Layouts */
+.grid-3x2 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 24px;
+  flex: 1;
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  flex: 1;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.split-main {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 32px;
+  flex: 1;
+}
+
+/* Code / Terminal Blocks */
+.code-box {
+  background: #182534;
+  border-radius: 12px;
+  padding: 18px 22px;
+  color: #e2e8f0;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+.code-label {
+  font-family: "Segoe UI", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: #67b7b7;
+  margin-bottom: 8px;
+}
+
+/* Bottom Takeaway Bar */
+.takeaway {
+  margin-top: 22px;
+  background: #fdf3e2;
+  border-radius: 12px;
+  padding: 16px 24px;
+  font-size: 16.5px;
+  line-height: 1.42;
+  color: #1f2937;
+}
+.takeaway-blush { background: #fce8eb; }
+.takeaway-mint { background: #e2f1f1; }
+
+/* Tables (Lecture 3 style: crisp teal header, soft zebra rows, subtle dividers) */
+table.l3 {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15.5px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+table.l3 th {
+  background: #0c7c7b;
+  color: #ffffff;
+  text-align: left;
+  padding: 13px 16px;
+  font-weight: 700;
+  border-right: 1px solid rgba(255,255,255,0.2);
+}
+table.l3 th:last-child { border-right: none; }
+table.l3 td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #e2e8f0;
+  border-right: 1px solid #e2e8f0;
+  vertical-align: top;
+  line-height: 1.38;
+}
+table.l3 td:last-child { border-right: none; }
+table.l3 tbody tr:nth-child(odd) { background: #f8fafc; }
+table.l3 tbody tr:nth-child(even) { background: #ffffff; }
+
+/* Architecture 4-card flow */
+.flow-row {
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  flex: 1;
+}
+.flow-card {
+  flex: 1;
+  background: #f1f5f8;
+  border-radius: 14px;
+  padding: 28px 20px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.flow-card .badge { width: 62px; height: 62px; margin-bottom: 18px; }
+.flow-card h3 { font-size: 20px; color: #0f2336; margin-bottom: 10px; }
+.flow-card p { font-size: 15px; color: #475569; line-height: 1.45; }
+.flow-arrow {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-size: 24px;
+  color: #0f2336;
+  width: 28px;
+}
+.flow-arrow span.ret { color: #94a3b8; margin-top: 8px; }
+
+/* Step list */
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+.step-item .badge { width: 42px; height: 42px; min-width: 42px; font-size: 17px; }
+.step-item .step-txt { font-size: 17px; color: #1f2937; line-height: 1.35; }
+
+/* Chevron roadmap */
+.chevrons {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 24px;
+}
+.chev {
+  flex: 1;
+  color: #ffffff;
+  text-align: center;
+  padding: 18px 10px 18px 22px;
+  font-weight: 700;
+  font-size: 16px;
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%, 18px 50%);
+}
+.chev:first-child {
+  padding-left: 12px;
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%);
+}
+.chev small { display: block; font-weight: 400; font-size: 13px; opacity: 0.92; margin-top: 3px; }
+</style></head>
+<body>
+
+<!-- SLIDE 1: Dark Navy Cover -->
+<section class="slide slide-dark">
+  <div class="hero-badge"><svg viewBox="0 0 24 24" width="52" height="52" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+  <h1>Academic Risk Platform</h1>
+  <div class="hero-sub">Practical Assignment 2 · Project Plan, Requirements, Architecture &amp; Executable Proof of Concept</div>
+  <div class="hero-meta">
+    <strong>Team (SE-2423):</strong> Aruzhan Kartam · Vitaliy Golubenko · Saniya Yerzhan<br/>
+    <strong>Supervisor:</strong> Akbota Rakym &nbsp;·&nbsp; <strong>Branch:</strong> github.com/checkybox/academic-risk-platform (<code>feat/pa2-design-poc-slice</code>)
+  </div>
+  <div class="hero-foot">Astana IT University · Capstone Project · December 2026</div>
+</section>
+
+<!-- SLIDE 2: 6-Card Icon Grid (Overview) -->
+<section class="slide">
+  <div class="title">What we delivered in Assignment 2</div>
+  <div class="grid-3x2">
+    <div class="card">
+      <div class="icon-row"><div class="badge bg-teal"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></div><h3>SRS &amp; Traceability</h3></div>
+      <p>7 functional &amp; 6 non-functional requirements with unique IDs, YouTrack backlog, and full Req → Design → Test matrix.</p>
+    </div>
+    <div class="card">
+      <div class="icon-row"><div class="badge bg-coral"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div><h3>Quantitative Risks</h3></div>
+      <p>10 risks with probability × cost/effort exposure, PoC risk reductions, and full R-01 dataset contingency plan.</p>
+    </div>
+    <div class="card">
+      <div class="icon-row"><div class="badge bg-slate"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div><h3>Architecture &amp; ADRs</h3></div>
+      <p>4 coherent views, auto-exported OpenAPI 3.1.0 contract, 2 new design ADRs (ADR-005, ADR-006), and ISO/KZ mapping.</p>
+    </div>
+    <div class="card">
+      <div class="icon-row"><div class="badge bg-amber"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div><h3>PostgreSQL RLS PoC</h3></div>
+      <p>Executable FastAPI + non-owner <code>arp_app</code> Forced RLS PoC verified with 17/17 passing pytest checks on PG 19.0.</p>
+    </div>
+    <div class="card">
+      <div class="icon-row"><div class="badge bg-navy"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="18" rx="2"/><line x1="2" y1="9" x2="22" y2="9"/><circle cx="6" cy="6" r="1" fill="#fff"/><circle cx="10" cy="6" r="1" fill="#fff"/></svg></div><h3>Thin React Slice</h3></div>
+      <p>Live Register/Login → Notice → Validated Workload Input → Paginated History → honest <code>model_unavailable</code> status.</p>
+    </div>
+    <div class="card">
+      <div class="icon-row"><div class="badge bg-teal"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><h3>Sprint 5 &amp; Roadmap</h3></div>
+      <p>Feasible 450-hour ten-week plan (0 KZT cash) and 54-hour Week 5 Sprint Plan targeting the Midterm demo.</p>
+    </div>
+  </div>
+  <div class="footer"><span>SE-2423 · Academic Risk Platform · PA2 Design Review</span><span>2</span></div>
+</section>
+
+<!-- SLIDE 3: Section 01 Divider -->
+<section class="slide slide-section">
+  <div class="sec-circle c-teal">01</div>
+  <div class="sec-text">
+    <h1>Requirements, risks &amp; continuity</h1>
+    <p>Refinements since PA1, measurable SRS, traceability and quantitative risk exposure</p>
+  </div>
+</section>
+
+<!-- SLIDE 4: Split Layout + Dark Right Panel -->
+<section class="slide">
+  <div class="title">PA1 continuity &amp; SRS refinements</div>
+  <div class="split-main">
+    <div style="display:flex; flex-direction:column; justify-content:space-between;">
+      <div class="card card-mint" style="margin-bottom:22px;">
+        <p style="font-size:18px; color:#0f2336;"><strong>Clean course boundary:</strong> Prior work stays pinned at commit <code>0e96922</code> (<code>prob-period-1</code>). PA1 scope, baseline and SC-01..SC-10 are referenced as inputs — only 3 justified design refinements were added.</p>
+      </div>
+      <ul class="clean">
+        <li><strong>FR-007 (Auth &amp; Sessions):</strong> Argon2id passwords + server-side opaque <code>HttpOnly</code> cookie sessions with immediate DB revocation on logout.</li>
+        <li><strong>SEC-01 / SEC-02 (Forced RLS):</strong> Promoted PostgreSQL Row-Level Security from optional to mandatory under least-privilege role <code>arp_app</code>.</li>
+        <li><strong>BR-04 / BR-05 (Integrity):</strong> Added <code>Idempotency-Key</code> deduplication (200 replay / 409 conflict) and DB triggers blocking historical <code>UPDATE</code>.</li>
+        <li><strong>End-to-end trace example:</strong> <code>FR-002</code> → <code>schemas.py</code> + <code>idempotency_keys</code> → <code>ARP-17A</code> → <code>REQ-V02</code> (9 BVA cases + idempotency — all pass).</li>
+      </ul>
+    </div>
+    <div class="card card-dark" style="display:flex; flex-direction:column; justify-content:space-around; padding:32px 28px;">
+      <div style="display:flex; align-items:center; gap:18px;">
+        <div class="badge bg-amber"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></div>
+        <div><h3>7 FRs · 6 NFRs</h3><p>Plus 7 business rules &amp; 6 security constraints (ISO 29148)</p></div>
+      </div>
+      <div style="display:flex; align-items:center; gap:18px;">
+        <div class="badge bg-amber"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div><h3>12 Acceptance Checks</h3><p>REQ-V01 to REQ-V12 linked to design &amp; YouTrack ARP</p></div>
+      </div>
+      <div style="display:flex; align-items:center; gap:18px;">
+        <div class="badge bg-amber"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <div><h3>BVA &amp; Equivalence</h3><p>9 boundary tests (0, 168, null ≠ 0, out-of-range) per B3 Ch. 5–6</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>SE-2423 · Academic Risk Platform · PA2 Design Review</span><span>4</span></div>
+</section>
+
+<!-- SLIDE 5: Teal-Header Quantitative Risk Table + Cream Contingency Bar -->
+<section class="slide">
+  <div class="title">Quantitative risk register &amp; R-01 contingency</div>
+  <table class="l3">
+    <thead>
+      <tr>
+        <th style="width:8%">ID</th>
+        <th style="width:31%">Top Project Risks</th>
+        <th style="width:10%">P × I</th>
+        <th style="width:14%">Rating</th>
+        <th style="width:19%">Expected Exposure</th>
+        <th style="width:18%">Post-PoC Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>R-01</strong></td>
+        <td>No permitted longitudinal burnout dataset by Wk 5 (O2 gate)</td>
+        <td>0.70 × 5</td>
+        <td class="c-coral"><strong>3.50 Critical</strong></td>
+        <td>23.8 h / 71,400 KZT opp.</td>
+        <td>Open (Contingency ready)</td>
+      </tr>
+      <tr>
+        <td><strong>R-05</strong></td>
+        <td>Weeks 5–7 FastAPI / React / CI integration overload</td>
+        <td>0.45 × 4</td>
+        <td class="c-amber"><strong>1.80 Medium</strong></td>
+        <td>13.5 h / 40,500 KZT opp.</td>
+        <td>Active (Wk 4 slice helps)</td>
+      </tr>
+      <tr>
+        <td><strong>R-06</strong></td>
+        <td>ML data leakage (random splits or pre-split scaling)</td>
+        <td>0.35 × 4</td>
+        <td>1.40 Medium</td>
+        <td>7.0 h / 21,000 KZT opp.</td>
+        <td>Conditional on O2</td>
+      </tr>
+      <tr>
+        <td><strong>R-02</strong></td>
+        <td>Commercial burnout scale fee (MBI-SS vs. open BAT-S)</td>
+        <td>0.30 × 4</td>
+        <td>1.20 Medium</td>
+        <td><strong>19,500 KZT direct cash</strong></td>
+        <td>Avoid via open BAT-S</td>
+      </tr>
+      <tr>
+        <td><strong>R-03</strong></td>
+        <td>Cross-user leak via missed filter, RLS bypass, or pool bleed</td>
+        <td>0.15 × 5</td>
+        <td class="c-green"><strong>0.75 Low</strong> (↓2.75)</td>
+        <td>4.2 h / 12,600 KZT opp.</td>
+        <td class="c-green"><strong>Mitigated by Wk 4 PoC</strong></td>
+      </tr>
+      <tr>
+        <td><strong>R-04</strong></td>
+        <td>Duplicate retry writes or in-place historical overwrite</td>
+        <td>0.15 × 4</td>
+        <td class="c-green"><strong>0.60 Low</strong> (↓1.80)</td>
+        <td>2.4 h / 7,200 KZT opp.</td>
+        <td class="c-green"><strong>Mitigated by Wk 4 PoC</strong></td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="takeaway">
+    <strong>R-01 Contingency (auto-triggers Week 5 Day 3 if O2 fails):</strong> Keep web app 100% unchanged in honest <code>model_unavailable</code>; pivot research to a reproducible negative-audit &amp; synthetic leakage-prevention harness (<code>ARP-18</code>); reallocate <code>CAP-08</code>'s <strong>34 h</strong> into audit (14 h), PA4 security/load tests (12 h), and buffer (8 h) → <strong>0 days slip, 0 KZT extra cash</strong>.
+  </div>
+  <div class="footer"><span>SE-2423 · Academic Risk Platform · PA2 Design Review</span><span>5</span></div>
+</section>
+
+<!-- SLIDE 6: Section 02 Divider -->
+<section class="slide slide-section">
+  <div class="sec-circle c-slate">02</div>
+  <div class="sec-text">
+    <h1>Architecture, design ADRs &amp; standards</h1>
+    <p>Modular monolith boundary, ADR-005, ADR-006, ISO 29148/42010 and national law</p>
+  </div>
+</section>
+
+<!-- SLIDE 7: 4-Card Connected Architecture Flow -->
+<section class="slide">
+  <div class="title">System architecture &amp; security boundary</div>
+  <div class="flow-row">
+    <div class="flow-card">
+      <div class="badge bg-teal"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="18" rx="2"/><line x1="2" y1="9" x2="22" y2="9"/><circle cx="6" cy="6" r="1" fill="#fff"/><circle cx="10" cy="6" r="1" fill="#fff"/></svg></div>
+      <h3>React 18 SPA</h3>
+      <p>Notice, Input, History &amp; Estimate states.<br/><br/>Zero tokens in JS (<code>HttpOnly</code> cookie only); clears state on sign-out.</p>
+    </div>
+    <div class="flow-arrow"><span>&rarr;</span><span class="ret">&larr;</span></div>
+    <div class="flow-card">
+      <div class="badge bg-slate"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+      <h3>FastAPI Monolith</h3>
+      <p>11 live typed routes exported to <code>OpenAPI 3.1.0</code>.<br/><br/>StrictModel rejects forged owner fields; enforces <code>no-store</code>.</p>
+    </div>
+    <div class="flow-arrow"><span>&rarr;</span><span class="ret">&larr;</span></div>
+    <div class="flow-card card-mint">
+      <div class="badge bg-amber"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
+      <h3>PostgreSQL RLS</h3>
+      <p>Role <code>arp_app</code> (<code>NOBYPASSRLS</code>).<br/><br/>Forced RLS on 6 tables, append-only triggers &amp; score <code>CHECK</code>.</p>
+    </div>
+    <div class="flow-arrow"><span style="color:#94a3b8;">&larr;</span></div>
+    <div class="flow-card" style="background:#f8fafc; border:2px dashed #cbd5e1;">
+      <div class="badge bg-coral"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg></div>
+      <h3>Offline ML (O2)</h3>
+      <p>Air-gapped research pipeline (<code>src/ml/</code>).<br/><br/>Never writes to live DB; runtime defaults to <code>model_unavailable</code>.</p>
+    </div>
+  </div>
+  <div class="takeaway">
+    <strong>Why a modular monolith?</strong> (Richards &amp; Ford, Ch. 18): Fits 3 students &amp; 150 h each without distributed-transaction overhead; the internal estimation adapter can split into its own service later if ML isolation demands it.
+  </div>
+  <div class="footer"><span>SE-2423 · Academic Risk Platform · PA2 Design Review</span><span>7</span></div>
+</section>
+
+<!-- SLIDE 8: Side-by-Side Design ADRs with Dark Code Snippets -->
+<section class="slide">
+  <div class="title">Two new design decisions (ADR-005 &amp; ADR-006)</div>
+  <div class="grid-2">
+    <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+      <div>
+        <div class="icon-row"><div class="badge bg-slate"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><h3>ADR-005 · HttpOnly Cookie Sessions</h3></div>
+        <ul class="clean">
+          <li><strong>Rejected:</strong> JWT in <code>localStorage</code> (XSS theft, no instant revoke) and university SSO (external IT blocker).</li>
+          <li><strong>Chosen:</strong> Argon2id password hash + 256-bit CSPRNG token stored only as SHA-256 hash in <code>sessions</code>.</li>
+          <li><strong>Trade-off:</strong> 1 indexed DB lookup/request (&lt;1 ms) in exchange for instant logout revocation (<code>REQ-V12</code>).</li>
+        </ul>
+      </div>
+      <div class="code-box">
+        <div class="code-label">LOGIN &amp; LOGOUT CONTRACT</div>
+        Set-Cookie: arp_session=&lt;opaque&gt;; HttpOnly; SameSite=Lax<br/>
+        Cache-Control: no-store  # Logout sets revoked_at = now()
+      </div>
+    </div>
+
+    <div class="card card-mint" style="display:flex; flex-direction:column; justify-content:space-between;">
+      <div>
+        <div class="icon-row"><div class="badge bg-teal"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>ADR-006 · Forced RLS &amp; Immutability</h3></div>
+        <ul class="clean">
+          <li><strong>Rejected:</strong> App-only <code>WHERE</code> filters (single point of failure) and session-level <code>SET</code> (connection-pool bleed).</li>
+          <li><strong>Chosen:</strong> Non-owner <code>arp_app</code> + Forced RLS + transaction-local <code>set_config(..., true)</code> + <code>BEFORE UPDATE</code> trigger.</li>
+          <li><strong>Trade-off:</strong> Dual DB URLs (migrations vs. runtime); cut <code>R-03</code> (2.75→0.75) and <code>R-04</code> (1.80→0.60).</li>
+        </ul>
+      </div>
+      <div class="code-box">
+        <div class="code-label">TRANSACTION-LOCAL POOL SAFETY (DB.PY)</div>
+        SELECT set_config('app.current_account_id', $1, true);<br/>
+        -- Auto-clears on COMMIT/ROLLBACK; unset sees 0 rows
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>SE-2423 · Academic Risk Platform · PA2 Design Review</span><span>8</span></div>
+</section>
+
+<!-- SLIDE 9: Standards & National Law Matrix -->
+<section class="slide">
+  <div class="title">Standards &amp; national requirements applicability</div>
+  <table class="l3">
+    <thead>
+      <tr>
+        <th style="width:27%">Standard / Regulation</th>
+        <th style="width:25%">Mapped Artefacts</th>
+        <th style="width:48%">How Applied &amp; Verifiable Evidence</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>ISO/IEC/IEEE 29148:2018</strong><br/><span style="color:#64748b;font-size:13.5px;">Requirements engineering</span></td>
+        <td>FR-001..007, NFR-001..006,<br/>BR-01..07, SEC-01..06, RTM</td>
+        <td>Uniquely numbered, singular, unambiguous requirements with exact bounds (0–168 h, 0–100 deadlines, p95 &le; 2 s) and full Req ↔ Design ↔ Test traceability.</td>
+      </tr>
+      <tr>
+        <td><strong>ISO/IEC/IEEE 42010:2022</strong><br/><span style="color:#64748b;font-size:13.5px;">Architecture description</span></td>
+        <td>4 Architecture Views,<br/>ADR-005, ADR-006, OpenAPI</td>
+        <td>Stakeholder privacy &amp; honesty concerns mapped to minimal tailored views and ADRs; view-to-code correspondence checked via live OpenAPI export &amp; <code>/health</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>KZ Law No. 94-V (2013)</strong><br/><span style="color:#64748b;font-size:13.5px;">On Personal Data &amp; Protection</span></td>
+        <td>FR-001 (notice/consent),<br/>FR-006 (export/delete), SEC-06</td>
+        <td>Addresses informed consent version logging, purpose limitation, isolation, and deletion readiness; <strong>flagged for confirmation with supervisor Akbota Rakym</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>KZ Law No. 418-V &amp; ST RK</strong><br/><span style="color:#64748b;font-size:13.5px;">Informatization · ST RK ISO 29148/27001</span></td>
+        <td>Security controls, Audit trail,<br/><code>docs/ai-log.md</code></td>
+        <td>Least-privilege DB role, zero committed secrets, append-only revision audit trail, prior work pinned at <code>0e96922</code>. Formal certification is not required.</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="takeaway">
+    <strong>Governance boundary:</strong> Only synthetic fixtures (<code>@stu.example.edu</code>) are used during Weeks 3–6; real student records cannot be collected until supervisor sign-off and <code>FR-006</code> deletion controls pass testing.
+  </div>
+  <div class="footer"><span>SE-2423 · Academic Risk Platform · PA2 Design Review</span><span>9</span></div>
+</section>
+
+<!-- SLIDE 10: Section 03 Divider -->
+<section class="slide slide-section">
+  <div class="sec-circle c-amber">03</div>
+  <div class="sec-text">
+    <h1>Executable PoC &amp; thin vertical slice</h1>
+    <p>Real PostgreSQL 19.0 test results, engineering findings &amp; live end-to-end demo</p>
+  </div>
+</section>
+
+<!-- SLIDE 11: Numbered Steps + Dark Code/Terminal Blocks (Lecture 3 p. 12 style) -->
+<section class="slide">
+  <div class="title">PoC: PostgreSQL Forced RLS, verified step by step</div>
+  <div class="grid-2" style="gap:34px;">
+    <div style="display:flex; flex-direction:column; justify-content:space-between;">
+      <div class="code-box" style="margin-bottom:20px;">
+        <div class="code-label">TECHNICAL QUESTION</div>
+        Can FastAPI + non-owner arp_app enforce fail-closed RLS with 0 pool bleed, immutable revisions &amp; 0 fake scores?
+      </div>
+      <div>
+        <div class="step-item"><div class="badge bg-teal">1</div><div class="step-txt"><strong>Role check:</strong> <code>arp_app</code> has <code>rolsuper=false</code>, <code>rolbypassrls=false</code>, owns 0 tables</div></div>
+        <div class="step-item"><div class="badge bg-amber">2</div><div class="step-txt"><strong>Fail-closed SQL:</strong> Unset context returns 0 rows; cross-user INSERT raises <code>InsufficientPrivilege</code></div></div>
+        <div class="step-item"><div class="badge bg-coral">3</div><div class="step-txt"><strong>Pool hygiene:</strong> Single-conn pool (<code>max_size=1</code>) clears context immediately on commit</div></div>
+        <div class="step-item"><div class="badge bg-slate">4</div><div class="step-txt"><strong>DB invariants:</strong> <code>UPDATE</code> on revision &amp; score on <code>model_unavailable</code> raise <code>CheckViolation</code></div></div>
+        <div class="step-item"><div class="badge bg-teal">5</div><div class="step-txt"><strong>API matrix:</strong> 9 BVA cases, idempotency 200/409, pagination &amp; logout replay (401)</div></div>
+      </div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; justify-content:space-between;">
+      <div class="code-box">
+        <div class="code-label">OBSERVED TEST RUN (POSTGRESQL 19.0 · PYTHON 3.12)</div>
+        &gt; cd src/backend &amp;&amp; uv run pytest -v<br/>
+        test_poc_non_privileged_role_and_forced_rls  PASSED<br/>
+        test_poc_rls_fail_closed_cross_user...       PASSED<br/>
+        test_poc_pool_transaction_local_context...   PASSED<br/>
+        test_poc_immutability_trigger_and_score...   PASSED<br/>
+        test_req_v01..v04_v06_v09_v12 (+9 BVA)       PASSED<br/>
+        <span style="color:#4ade80; font-weight:700;">====== 17 passed in 5.85s · ruff: 0 errors ======</span>
+      </div>
+      <div class="code-box" style="margin-top:16px;">
+        <div class="code-label">REAL ENGINEERING FINDINGS RESOLVED</div>
+        1. PG DDL rejects %s in CREATE ROLE → psycopg.sql<br/>
+        2. Postponed annotations broke closure Depends() → Py3.12<br/>
+        3. JS spread order wiped Content-Type header → fixed api.js
+      </div>
+      <div class="takeaway" style="margin-top:16px;">
+        <strong>Decision:</strong> Accepted <code>ADR-005</code> &amp; <code>ADR-006</code>; maintain both <code>docker-compose.yml</code> and native Postgres + <code>uv</code> setup.
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>SE-2423 · Academic Risk Platform · PA2 Design Review</span><span>11</span></div>
+</section>
+
+<!-- SLIDE 12: Thin Slice Today vs Midterm + Live Demo Command -->
+<section class="slide">
+  <div class="title" style="margin-bottom:20px;">Thin end-to-end slice: live today vs. Week 5 Midterm</div>
+  <div class="grid-2" style="flex:1; gap:24px;">
+    <div class="card card-mint" style="padding:20px 24px;">
+      <div class="icon-row" style="margin-bottom:10px;"><div class="badge bg-teal" style="width:42px;height:42px;min-width:42px;"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><h3>Working End-to-End Today (Week 4)</h3></div>
+      <ul class="clean" style="margin:0;">
+        <li style="font-size:15.5px;margin-bottom:7px;">Synthetic register, login (<code>HttpOnly</code> cookie) &amp; sign-out clearing client state.</li>
+        <li style="font-size:15.5px;margin-bottom:7px;">Reopenable purpose &amp; non-diagnostic notice (<code>v2026-12-v1</code>) recorded per save.</li>
+        <li style="font-size:15.5px;margin-bottom:7px;">Validated entry keeping <em>Not provided</em> (<code>null</code>) distinct from <code>0</code> + <code>Idempotency-Key</code>.</li>
+        <li style="font-size:15.5px;margin-bottom:7px;">Paginated personal history &amp; honest <code>model_unavailable</code> panel (score: None).</li>
+        <li style="font-size:15.5px;margin-bottom:0;">Vite build passes in <strong>478 ms</strong> (0 vulnerabilities); 360 px &amp; keyboard focus ready.</li>
+      </ul>
+    </div>
+    <div class="card" style="padding:20px 24px;">
+      <div class="icon-row" style="margin-bottom:10px;"><div class="badge bg-slate" style="width:42px;height:42px;min-width:42px;"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><h3>Remaining for Week 5 Midterm (ARP-17C)</h3></div>
+      <ul class="clean" style="margin:0;">
+        <li style="font-size:15.5px;margin-bottom:7px;">Backend: <code>date_from</code>/<code>date_to</code> filters, <code>GET /observations/{id}/revisions</code> &amp; <code>seed_demo.py</code>.</li>
+        <li style="font-size:15.5px;margin-bottom:7px;">Tests: expand from 17 to <strong>&ge; 22 pytest checks</strong> (filters, revisions, rollback fault).</li>
+        <li style="font-size:15.5px;margin-bottom:7px;">Frontend: inline correction drawer (creates revision v2) &amp; date filter bar.</li>
+        <li style="font-size:15.5px;margin-bottom:7px;">Frontend: workload-only study-hours chart (<em>"Workload, not burnout"</em>).</li>
+        <li style="font-size:15.5px;margin-bottom:0;">UX: run 3–5 voluntary student walkthroughs on the pinned Week 5 build (<code>ARP-11</code>).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="code-box" style="margin-top:18px; padding:14px 20px; font-size:14px;">
+    <div class="code-label">REPRODUCE LIVE DEMO IN 2 TERMINALS</div>
+    Terminal 1: cd src/backend &amp;&amp; uv run python scripts/init_db.py &amp;&amp; uv run uvicorn app.main:app --reload --port 8000<br/>
+    Terminal 2: cd src/frontend &amp;&amp; npm install &amp;&amp; npm run dev   # Opens http://localhost:5173 proxied to :8000
+  </div>
+  <div class="footer"><span>SE-2423 · Academic Risk Platform · PA2 Design Review</span><span>12</span></div>
+</section>
+
+<!-- SLIDE 13: Section 04 Divider -->
+<section class="slide slide-section">
+  <div class="sec-circle c-coral">04</div>
+  <div class="sec-text">
+    <h1>Project plan, Sprint 5 &amp; team</h1>
+    <p>450-hour schedule, Week 5 Midterm tasks, contributions &amp; AI disclosure</p>
+  </div>
+</section>
+
+<!-- SLIDE 14: Horizontal Chevron Roadmap + 3 Sprint 5 Cards -->
+<section class="slide">
+  <div class="title">Ten-week roadmap &amp; Week 5 Midterm sprint (54 h)</div>
+  <div class="chevrons">
+    <div class="chev" style="background:#64748b;">W1–2 · PA1<small>50 h · Done</small></div>
+    <div class="chev" style="background:#0c7c7b;">W3–4 · PA2<small>92 h · Done</small></div>
+    <div class="chev" style="background:#3d5a80;">W5 · MTR<small>54 h · Next</small></div>
+    <div class="chev" style="background:#f29e38;">W6 · PA3<small>56 h · CI/PR</small></div>
+    <div class="chev" style="background:#d1495b;">W7–8 · PA4<small>110 h · Eval</small></div>
+    <div class="chev" style="background:#0f2336;">W9–10 · ETR<small>88 h · Final</small></div>
+  </div>
+  <div class="grid-3" style="flex:1;">
+    <div class="card">
+      <div class="icon-row"><div class="badge bg-teal">VG</div><h3>Vitaliy · 18 h (W5)</h3></div>
+      <ul class="clean" style="margin-top:8px;">
+        <li><strong>S5-01 (6 h):</strong> Date filters, <code>/revisions</code> endpoint &amp; OpenAPI sync.</li>
+        <li><strong>S5-02 (7 h):</strong> &ge;22 <code>pytest</code> checks + <code>seed_demo.py</code>.</li>
+        <li><strong>S5-03 (5 h):</strong> Verify clean Docker + native start &lt;3 min.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="icon-row"><div class="badge bg-amber">SY</div><h3>Saniya · 18 h (W5)</h3></div>
+      <ul class="clean" style="margin-top:8px;">
+        <li><strong>S5-04 (10 h):</strong> React revision drawer, date filter controls &amp; workload-only study-hours chart.</li>
+        <li><strong>S5-05 (8 h):</strong> Run 3–5 dated student walkthroughs (<code>ARP-11</code>) with exact denominators.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="icon-row"><div class="badge bg-slate">AK</div><h3>Aruzhan · 18 h (W5)</h3></div>
+      <ul class="clean" style="margin-top:8px;">
+        <li><strong>S5-06 (10 h):</strong> Execute <code>O2</code> Data/Instrument Gate (<code>ARP-16</code>) with supervisor — confirm BAT-S/data or trigger <code>R-01</code>.</li>
+        <li><strong>S5-07 (8 h):</strong> Sync YouTrack, plan-vs-actual variance &amp; MTR deck.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="takeaway" style="margin-top:18px;">
+    <strong>Workload &amp; cost check:</strong> Exact <strong>450 team hours</strong> (150 h / student) · <strong>0 KZT direct budget</strong> (open-source stack; LMS imports, adviser dashboards, and clinical scope remain deferred post-course).
+  </div>
+  <div class="footer"><span>SE-2423 · Academic Risk Platform · PA2 Design Review</span><span>14</span></div>
+</section>
+
+<!-- SLIDE 15: Individual Contributions & AI Disclosure -->
+<section class="slide">
+  <div class="title">Individual contributions &amp; AI use statement</div>
+  <div class="grid-3" style="flex:1;">
+    <div class="card card-mint">
+      <div class="icon-row"><div class="badge bg-teal">VG</div><h3>Vitaliy Golubenko<br/><span style="font-size:13.5px;font-weight:500;color:#475569;">36 h · Arch / Backend / QA</span></h3></div>
+      <ul class="clean">
+        <li>Architecture views, <code>ADR-005</code> &amp; <code>ADR-006</code>.</li>
+        <li>PostgreSQL Forced RLS schema, triggers &amp; 11-route FastAPI backend.</li>
+        <li>17-test <code>pytest</code> PoC suite, OpenAPI 3.1.0, Docker/native scripts &amp; <code>api.js</code> fix.</li>
+        <li>Technical risk quantification (<code>R-03</code>, <code>R-04</code>, <code>R-08</code>, <code>R-10</code>).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="icon-row"><div class="badge bg-slate">AK</div><h3>Aruzhan Kartam<br/><span style="font-size:13.5px;font-weight:500;color:#475569;">28 h · Lead / Research</span></h3></div>
+      <ul class="clean">
+        <li>PA1 continuity &amp; prior-work boundary tracking.</li>
+        <li>Quantitative risk methodology &amp; <code>R-01</code> contingency plan.</li>
+        <li>Conditional ML/SHAP protocol &amp; ISO / KZ legal applicability framing.</li>
+        <li>Weeks 5–10 plan, Sprint 5 &amp; report assembly.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="icon-row"><div class="badge bg-amber">SY</div><h3>Saniya Yerzhan<br/><span style="font-size:13.5px;font-weight:500;color:#475569;">28 h · UX / Frontend</span></h3></div>
+      <ul class="clean">
+        <li>SRS functional &amp; UX acceptance criteria (<code>FR-001</code>–<code>003</code>, <code>NFR-004</code>).</li>
+        <li>BVA &amp; traceability matrix alignment.</li>
+        <li>Thin React vertical slice (360 px, keyboard focus, missing vs. zero UX).</li>
+        <li><code>R-07</code> mitigation &amp; <code>ARP-11</code> walkthrough setup.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="takeaway" style="margin-top:20px;">
+    <strong>AI Use Statement (logged in <code>docs/ai-log.md</code>):</strong> Google Antigravity (Gemini) assisted with rubric cross-checks, PoC/slice scaffolding, diagrams, report &amp; slides. All 17 PostgreSQL RLS tests, Vite build, OpenAPI export, bug fixes, and calculations were executed and verified locally by the team.
+  </div>
+  <div class="footer"><span>SE-2423 · Academic Risk Platform · PA2 Design Review</span><span>15</span></div>
+</section>
+
+<!-- SLIDE 16: Dark Closing Slide -->
+<section class="slide slide-dark">
+  <div class="hero-badge"><svg viewBox="0 0 24 24" width="52" height="52" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+  <h1>Thank you! Questions?</h1>
+  <div class="hero-sub">Ready for live PoC reproduction (<code>pytest</code> + React/FastAPI), requirement tracing, ADR defense &amp; live requirement-change analysis.</div>
+  <div class="hero-meta">
+    <strong>Fork (PA2):</strong> github.com/checkybox/academic-risk-platform (<code>feat/pa2-design-poc-slice</code>)<br/>
+    <strong>YouTrack:</strong> academic-risk-platform.youtrack.cloud/issues/ARP
+  </div>
+  <div class="hero-foot">Astana IT University · Software Engineering · SE-2423</div>
+</section>
+
+</body></html>

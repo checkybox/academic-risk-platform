@@ -21,4 +21,4 @@
 | **AI Use Statement & Key Prompts** | [../ai-log.md](../ai-log.md) | Logged (PA1 + PA2) |
 | **Final Week 4 PDF Report (Moodle Upload)** | [../../reports/pa2/SE-2423_PA2_Project_Plan_Requirements_and_Design.pdf](../../reports/pa2/SE-2423_PA2_Project_Plan_Requirements_and_Design.pdf) | Compiled |
 | **Week 3 Standalone Checkpoint PDF** | [../../reports/pa2/SE-2423_PA2_Week3_Checkpoint_SRS_and_Risks.pdf](../../reports/pa2/SE-2423_PA2_Week3_Checkpoint_SRS_and_Risks.pdf) | Compiled |
-| **Design Review Presentation Slides** | [../../reports/pa2/SE-2423_PA2_Design_Review_Slides.pptx](../../reports/pa2/SE-2423_PA2_Design_Review_Slides.pptx) | 11 slides (16:9) |
+| **Design Review Presentation Slides (PDF)** | [../../reports/pa2/SE-2423_PA2_Design_Review_Slides.pdf](../../reports/pa2/SE-2423_PA2_Design_Review_Slides.pdf) | 16 slides (16:9) |
