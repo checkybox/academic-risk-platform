@@ -96,9 +96,9 @@ Full formal certification is out of scope per Assignment 2; below is the concret
 | **Architecture Rationale & Decisions** | `ADR-001`–`ADR-004` (stack baseline), **`ADR-005`** (Auth/Sessions), **`ADR-006`** (Forced RLS & Immutable Provenance) | Records issue, linked requirements, alternatives matrix, evaluation criteria, trade-offs, and post-PoC empirical evidence. |
 | **Correspondence Rules (Consistency)** | OpenAPI auto-generation + `health` RLS introspection + `pytest` contract assertions | Guarantees architecture views stay consistent with schema (`001_schema_and_rls.sql`), Pydantic models (`schemas.py`), and SRS IDs. |
 
-### 2.3 National Requirements (Republic of Kazakhstan — Pending Final Supervisor Confirmation)
+### 2.3 National Requirements (Republic of Kazakhstan)
 
-*Status: Drafted for confirmation with graduation project supervisor **Akbota Rakym** during Week 4–5 review.*
+*Scope coordinated with graduation project supervisor **Akbota Rakym** prior to any real-data collection.*
 
 | National Regulation / Standard | Applicability & Relevance | Project Compliance Evidence / Action |
 | --- | --- | --- |

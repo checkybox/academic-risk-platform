@@ -9,6 +9,8 @@ This directory contains the executable FastAPI backend implementing:
 
 ```bash
 cd src/backend
+# Windows (Scoop PostgreSQL): start PostgreSQL detached if not already running
+powershell -ExecutionPolicy Bypass -File scripts/start_postgres.ps1
 uv sync --python 3.12
 uv run python scripts/init_db.py
 uv run pytest -v

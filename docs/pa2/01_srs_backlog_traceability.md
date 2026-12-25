@@ -75,7 +75,7 @@ Structured per *The Scrum Guide* (Schwaber & Sutherland, 2020) and linked direct
 
 | Backlog ID | Work Item (Actionable) | Linked Reqs | Priority | Est. Effort (h) | Dependencies | Owner(s) | Status (End Wk 4) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **CAP-02** | Commit `docs/ai-log.md`, sync `CAP-01`–`CAP-12` to YouTrack, tag PA1/PA2 milestones | NFR-002 | High | 3 h | PA1 PDF | Aruzhan | Ready to push |
+| **CAP-02** | Commit `docs/ai-log.md`, sync `CAP-01`–`CAP-12` to YouTrack, tag PA1/PA2 milestones | NFR-002 | High | 3 h | PA1 PDF | Aruzhan | In Progress |
 | **CAP-03** | Log PA1 defense outcome and charter alignment note for PA2 | All | High | 2 h | PA1 defense | Aruzhan | Done (no changes) |
 | **CAP-04A** | Finalize PA2 SRS, backlog, traceability matrix & quantitative risk register (Wk 3) | FR-001–007, NFR-001–006 | Critical | 24 h | CAP-03 | Aruzhan, Vitaliy, Saniya | Done (PA2) |
 | **CAP-04B** | Author C4/UML architecture views, `ADR-005`/`ADR-006`, OpenAPI 3.1.0 & ISO/KZ mapping | NFR-001–003, NFR-006 | Critical | 22 h | CAP-04A | Vitaliy, Aruzhan | Done (PA2) |

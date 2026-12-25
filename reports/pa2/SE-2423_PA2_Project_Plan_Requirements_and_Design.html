@@ -92,7 +92,7 @@ th { font-weight: 700; }
 .fig { margin: 10px 0 12px 0; text-align: center; page-break-inside: avoid; }
 .fig svg { width: 100%; height: auto; }
 .fig-cap { font-size: 10pt; font-style: italic; margin-top: 4px; text-align: center; }
-.refs p { font-size: 10pt; margin: 0 0 5px 18px; text-indent: -18px; text-align: left; }
+.refs p { font-size: 9.3pt; line-height: 1.24; margin: 0 0 2.5px 18px; text-indent: -18px; text-align: left; }
 </style></head>
 <body>
 <section class="cover">
@@ -475,7 +475,7 @@ th { font-weight: 700; }
   <tbody>
     <tr><td><b>ISO/IEC/IEEE 29148:2018</b><br/><i>Requirements engineering</i></td><td>FR-001 to FR-007, NFR-001 to NFR-006, BR-01 to BR-07, SEC-01 to SEC-06, RTM</td><td>Every requirement carries a unique ID, explicit priority, unambiguous numeric bounds (0–168 hours, 0–100 deadlines, p95 &le; 2.0 s), bidirectional traceability to design/backlog/tests, and BVA/equivalence verification criteria.</td></tr>
     <tr><td><b>ISO/IEC/IEEE 42010:2022</b><br/><i>Architecture description</i></td><td>Figures 1–3, OpenAPI 3.1.0 (<code>docs/openapi.yaml</code>), ADR-005, ADR-006</td><td>Links stakeholder concerns (student privacy, non-diagnostic honesty, reproducibility) to tailored views and documented decision rationales; view-to-code correspondence is checked via live OpenAPI export and <code>/health</code> RLS introspection.</td></tr>
-    <tr><td><b>Law of the Republic of Kazakhstan No. 94-V (2013)</b><br/><i>On Personal Data and Their Protection</i></td><td>FR-001 (notice/consent), FR-006 (export/deletion), NFR-001/002, SEC-06</td><td>Directly governs consent, purpose limitation, access security, and deletion if real student data are collected. Addressed architecturally while keeping development strictly synthetic; <b>flagged for formal confirmation with supervisor Akbota Rakym</b> alongside Law No. 418-V (<i>On Informatization</i>) and ST RK ISO 29148 / 27001.</td></tr>
+    <tr><td><b>Law of the Republic of Kazakhstan No. 94-V (2013)</b><br/><i>On Personal Data and Their Protection</i></td><td>FR-001 (notice/consent), FR-006 (export/deletion), NFR-001/002, SEC-06</td><td>Directly governs consent, purpose limitation, access security, and deletion if real student data are collected. Addressed architecturally while keeping development strictly synthetic; final scope is coordinated with supervisor Akbota Rakym alongside Law No. 418-V (<i>On Informatization</i>) and ST RK ISO 29148 / 27001.</td></tr>
   </tbody>
 </table>
 
@@ -584,7 +584,7 @@ cd src/frontend &amp;&amp; npm install &amp;&amp; npm run dev        # Terminal 
   <tbody>
     <tr><td>S5-01</td><td>Add <code>date_from</code>/<code>date_to</code> filters &amp; <code>GET /observations/{id}/revisions</code> + OpenAPI sync</td><td>Vitaliy</td><td>6</td><td>RLS-safe date filtering and revision history list; updated <code>docs/openapi.yaml</code>.</td></tr>
     <tr><td>S5-02</td><td>Expand <code>pytest</code> suite (&ge;22 tests incl. rollback fault check) + <code>seed_demo.py</code></td><td>Vitaliy</td><td>7</td><td>&ge;22 passing tests under <code>arp_app</code>; synthetic 2-user demo seeder tested cleanly.</td></tr>
-    <tr><td>S5-03</td><td>Verify clean Docker + native startup and rehearse Midterm backend demo</td><td>Vitaliy</td><td>5</td><td>Clean setup succeeds in &lt;3 min; <code>/health</code> confirms <code>arp_app</code> and <code>rls_enforced: true</code>.</td></tr>
+    <tr><td>S5-03</td><td>Verify clean Docker + native startup and prepare Midterm environment</td><td>Vitaliy</td><td>5</td><td>Clean setup succeeds in &lt;3 min; <code>/health</code> confirms <code>arp_app</code> and <code>rls_enforced: true</code>.</td></tr>
     <tr><td>S5-04</td><td>Build React revision drawer, date filter controls, and workload-only hours chart</td><td>Saniya</td><td>10</td><td>Revisions preserve v1; chart labelled "Workload, not burnout"; usable at 360 CSS px &amp; keyboard.</td></tr>
     <tr><td>S5-05</td><td>Conduct 3–5 voluntary student walkthroughs (ARP-11) on pinned Week 5 build</td><td>Saniya</td><td>8</td><td>Dated anonymised evidence with exact denominators (missing vs. 0, unavailable vs. low risk).</td></tr>
     <tr><td>S5-06</td><td>Execute O2 Data/Instrument Gate (ARP-16) with supervisor Akbota Rakym</td><td>Aruzhan</td><td>10</td><td>Committed decision record: confirmed BAT-S/dataset OR formal activation of R-01 contingency.</td></tr>
@@ -602,7 +602,7 @@ cd src/frontend &amp;&amp; npm install &amp;&amp; npm run dev        # Terminal 
 
 <h2>8.2 Individual contribution statements</h2>
 <table>
-  <thead><tr><th style="width:20%">Member</th><th style="width:11%">Wk 3–4 h</th><th style="width:69%">Demonstrated PA2 contributions and oral defence ownership</th></tr></thead>
+  <thead><tr><th style="width:20%">Member</th><th style="width:11%">Wk 3–4 h</th><th style="width:69%">PA2 contributions and responsibilities</th></tr></thead>
   <tbody>
     <tr><td><b>Vitaliy Golubenko</b><br/>Architecture, backend, DB &amp; QA</td><td>36 h</td><td>Authored architecture views, ADR-005 and ADR-006, PostgreSQL schema/RLS/triggers (<code>001_schema_and_rls.sql</code>), 11-route FastAPI backend, OpenAPI 3.1.0 export, 17-test <code>pytest</code> PoC suite, Docker + native reproduction scripts, header-merge bug fix in <code>api.js</code>, and technical risk quantification (R-03, R-04, R-08, R-10).</td></tr>
     <tr><td><b>Aruzhan Kartam</b><br/>Lead, research &amp; evaluation</td><td>28 h</td><td>Led PA1 continuity alignment, quantitative risk methodology and R-01/R-02/R-06 contingency, conditional ML/SHAP evaluation protocol, ISO 29148/42010 and Kazakhstan national standards applicability framing, Weeks 5–10 plan &amp; Sprint 5 coordination, and final PA2 report consolidation.</td></tr>
@@ -611,11 +611,11 @@ cd src/frontend &amp;&amp; npm install &amp;&amp; npm run dev        # Terminal 
 </table>
 
 <h2>8.3 AI Use Statement</h2>
-<p>In accordance with the Capstone Project syllabus, AI tool usage is disclosed below and key prompts are retained in <code>docs/ai-log.md</code>. All architectural trade-offs, test runs, estimates, and project commitments are owned and independently explainable by the team.</p>
+<p>In accordance with the Capstone Project syllabus, AI tool usage is disclosed below and key prompts are retained in <code>docs/ai-log.md</code>. All architectural trade-offs, test runs, estimates, and project commitments are owned by the team.</p>
 <table>
   <thead><tr><th style="width:16%">Tool</th><th style="width:26%">Purpose</th><th style="width:28%">Affected parts</th><th style="width:30%">Verification by the team</th></tr></thead>
   <tbody>
-    <tr><td>Google Antigravity (Gemini)</td><td>Cross-checking PA2 rubric and syllabus readings (B1–B3, S1–S2, W1); scaffolding PoC code, automated tests, thin React slice, SVG figures, markdown docs, PDF report, and presentation slides.</td><td><code>src/backend/</code>, <code>src/frontend/</code>, <code>tests/</code>, <code>docs/adr/005–006</code>, <code>docs/pa2/</code>, <code>diagrams/pa2/</code>, and <code>reports/pa2/</code>.</td><td>Executed <code>init_db.py</code> and 17 <code>pytest</code> checks live against PostgreSQL 19.0; fixed real DDL, annotation, and header bugs; verified Vite build (478 ms), <code>ruff</code> (0 errors), OpenAPI export, calculations, and citations.</td></tr>
+    <tr><td>Google Antigravity (Gemini)</td><td>Structuring specifications against Assignment 2 requirements and syllabus readings (B1–B3, S1–S2, W1); scaffolding PoC code, automated tests, thin React slice, SVG figures, documentation, report, and slides.</td><td><code>src/backend/</code>, <code>src/frontend/</code>, <code>tests/</code>, <code>docs/adr/005–006</code>, <code>docs/pa2/</code>, <code>diagrams/pa2/</code>, and <code>reports/pa2/</code>.</td><td>Executed <code>init_db.py</code> and 17 <code>pytest</code> checks live against PostgreSQL 19.0; fixed real DDL, annotation, and header bugs; verified Vite build (478 ms), <code>ruff</code> (0 errors), OpenAPI export, calculations, and citations.</td></tr>
   </tbody>
 </table>
 

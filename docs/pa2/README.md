@@ -7,10 +7,10 @@
 
 | Deliverable | File Path | Status |
 | --- | --- | --- |
-| **Week 3 SRS, Backlog & Traceability Matrix** | [01_srs_backlog_traceability.md](01_srs_backlog_traceability.md) | Ready |
-| **Week 3 Quantitative Risk Register, Evaluation Protocol & R-01 Contingency** | [02_risk_register_evaluation.md](02_risk_register_evaluation.md) | Ready |
-| **Week 4 Architecture Views, Standards Mapping, PoC Results & Thin Slice** | [03_architecture_standards_poc.md](03_architecture_standards_poc.md) | Ready |
-| **Week 4 Project Plan (Weeks 5–10), Effort Estimates & Week 5 Sprint Plan** | [04_project_plan_and_sprint5.md](04_project_plan_and_sprint5.md) | Ready |
+| **Week 3 SRS, Backlog & Traceability Matrix** | [01_srs_backlog_traceability.md](01_srs_backlog_traceability.md) | Completed |
+| **Week 3 Quantitative Risk Register, Evaluation Protocol & R-01 Contingency** | [02_risk_register_evaluation.md](02_risk_register_evaluation.md) | Completed |
+| **Week 4 Architecture Views, Standards Mapping, PoC Results & Thin Slice** | [03_architecture_standards_poc.md](03_architecture_standards_poc.md) | Completed |
+| **Week 4 Project Plan (Weeks 5–10), Effort Estimates & Week 5 Sprint Plan** | [04_project_plan_and_sprint5.md](04_project_plan_and_sprint5.md) | Completed |
 | **ADR-005 (Authentication & HttpOnly Cookie Sessions)** | [../adr/005-authentication-session-management.md](../adr/005-authentication-session-management.md) | Accepted & Verified |
 | **ADR-006 (Forced PostgreSQL RLS & Append-Only Provenance)** | [../adr/006-rls-ownership-and-immutable-provenance.md](../adr/006-rls-ownership-and-immutable-provenance.md) | Accepted & Verified |
 | **Exported OpenAPI 3.1.0 Contract** | [../openapi.yaml](../openapi.yaml) · [../openapi.json](../openapi.json) | Auto-exported from FastAPI |
