@@ -5,7 +5,7 @@
 Astana IT University · Software Engineering · SE-2423  
 Supervisor: **Akbota Rakym**
 
-[Interactive prototype](https://aruzhanimm.github.io/academic-risk-platform/) · [Report PDF](reports/prob-period-1/SE-2423_Kartam_ProbPeriod1.pdf) · [Documentation](docs/README.md) · [User research](docs/02_user_interviews.md) · [Task evidence PDF](reports/prob-period-1/SE-2423_Kartam_YouTrack.pdf)
+[PA2 Documentation](docs/pa2/README.md) · [PA2 Report PDF](reports/pa2/SE-2423_PA2_Project_Plan_Requirements_and_Design.pdf) · [PA2 Slides PDF](reports/pa2/SE-2423_PA2_Design_Review_Slides.pdf) · [OpenAPI 3.1.0](docs/openapi.yaml) · [Prior UX Mockup](https://aruzhanimm.github.io/academic-risk-platform/) · [YouTrack](https://academic-risk-platform.youtrack.cloud/issues/ARP)
 
 ## About the project
 
@@ -59,14 +59,39 @@ All three members study in **SE-2423**.
 
 The [task register](docs/10_project_management/task_register.md) links delivered work to issues and pull requests. [Milestones](docs/10_project_management/milestones.md), [risks](docs/10_project_management/risks.md) and the [YouTrack project](https://academic-risk-platform.youtrack.cloud/projects/ARP) track the remaining work. The live YouTrack workspace requires an authorised account; the linked task-evidence PDF provides a self-contained review copy.
 
-## Run and edit locally
+## Current Implementation (PA2 — Executable PoC & Thin End-to-End Slice)
 
-From the repository root, use Python 3:
+Building on the prior-work baseline pinned at commit `0e96922` (`prob-period-1`), the PA2 branch introduces runnable software and automated verification under `src/` and `tests/`:
+
+- **Backend & PostgreSQL Forced RLS PoC (`src/backend/`):** FastAPI modular monolith (11 routes, exported to [docs/openapi.yaml](docs/openapi.yaml)), Argon2id + `HttpOnly` cookie sessions ([ADR-005](docs/adr/005-authentication-session-management.md)), least-privilege non-owner role `arp_app` (`NOBYPASSRLS`) with Forced Row-Level Security, transaction-local `set_config()`, append-only revision/snapshot immutability triggers, `Idempotency-Key` deduplication (`201`/`200`/`409`), and DB-enforced `model_unavailable` score checks ([ADR-006](docs/adr/006-rls-ownership-and-immutable-provenance.md)).
+- **Automated Verification (`tests/`):** 17 passing `pytest` tests against live PostgreSQL covering role privileges, fail-closed raw SQL, single-connection pool hygiene, immutability, BVA/equivalence validation, pagination, access matrix, and logout revocation.
+- **Thin End-to-End React Slice (`src/frontend/`):** React 18 + Vite UI wired live to FastAPI + PostgreSQL for synthetic register/login, reopenable notice (`v2026-12-v1`), validated workload entry (`null` distinct from `0`), paginated personal history, honest `model_unavailable` status, and sign-out state clearing.
+- **PA2 Specifications & Reports:** [docs/pa2/README.md](docs/pa2/README.md), [diagrams/pa2/](diagrams/pa2/), [docs/ai-log.md](docs/ai-log.md), and [reports/pa2/](reports/pa2/).
+
+### Run the PA2 PoC & Thin Slice
+
+**Option A — Docker Compose (Linux / macOS / Docker Desktop, recommended):**
 
 ```sh
-python3 -m http.server 8000 --bind 127.0.0.1 --directory prototypes
+docker compose up --build
+# Run the 17 PostgreSQL RLS PoC & acceptance tests in a second terminal:
+docker compose exec backend pytest -v /tests/test_poc_rls_and_workflow.py
 ```
 
-Open [localhost:8000](http://localhost:8000). Stop with `Ctrl+C`; no installation or build step is needed. Use synthetic values only. Edit the files described in the [prototype guide](prototypes/README.md) and follow [CONTRIBUTING.md](CONTRIBUTING.md) when proposing changes.
+Open [localhost:5173](http://localhost:5173) (React UI) and [localhost:8000/docs](http://localhost:8000/docs) (FastAPI OpenAPI). Stop with `docker compose down`.
 
-The [research directory](research/README.md) contains literature, data assessments and protocols. The `src/` and `tests/` directories currently contain guides for future implementation.
+**Option B — Native (Linux or Windows without Docker):**
+
+See full native PostgreSQL + `uv` + `npm` instructions in [src/backend/README.md](src/backend/README.md) and [src/frontend/README.md](src/frontend/README.md).
+
+---
+
+## Prior Static UX Mockup (`prototypes/`, baseline `0e96922`)
+
+The static HTML/CSS/JS mockup in `prototypes/` dates from the October 2026 prior-work baseline (`prob-period-1`). It runs in browser memory only (resets on refresh, with no backend, authentication, database, or model) and is retained strictly as a historical UX reference:
+
+```sh
+python3 -m http.server 8080 --bind 127.0.0.1 --directory prototypes
+```
+
+The [research directory](research/README.md) contains literature, data assessments, and protocols. Follow [CONTRIBUTING.md](CONTRIBUTING.md) when proposing changes.
